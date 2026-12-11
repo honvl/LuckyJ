@@ -7,6 +7,7 @@ import { SITE } from "@/lib/site-strings";
 import { PRODUCT } from "@/lib/strings";
 import LoginButtons from "@/components/LoginButtons";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { TUTOR_OPEN } from "@/lib/tutor-open";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: `Sign in: ${PRODUCT}`, robots: { index: false } };
@@ -29,7 +30,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <p className="s-gate-lead">{t.signInLead}</p>
           {(await searchParams).error && <p className="login-error" role="alert">{t.signInFailed}</p>}
           <LoginButtons providers={providers} lang={lang} />
-          <p className="s-note s-gate-new">{t.newHere} <a href="/tutor">{t.seeTutor}</a></p>
+          {TUTOR_OPEN && <p className="s-note s-gate-new">{t.newHere} <a href="/tutor">{t.seeTutor}</a></p>}
         </div>
       </main>
       <SiteFooter lang={lang} />

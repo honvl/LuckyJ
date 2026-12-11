@@ -3,6 +3,7 @@
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { SITE } from "@/lib/site-strings";
 import type { Lang } from "@/lib/strings";
+import { TUTOR_OPEN } from "@/lib/tutor-open";
 
 export default function NotFoundBody({ lang }: { lang: Lang }) {
   const s = SITE[lang];
@@ -16,7 +17,7 @@ export default function NotFoundBody({ lang }: { lang: Lang }) {
         <ul className="s-lost-links">
           <li><a href={s.playbookHref}><strong>{s.bookTitle}</strong><span>{s.lostPlaybook}</span></a></li>
           <li><a href="/books"><strong>{s.guides}</strong><span>{s.lostGuides}</span></a></li>
-          <li><a href="/tutor"><strong>{s.tutor}</strong><span>{s.lostTutor}</span></a></li>
+          {TUTOR_OPEN && <li><a href="/tutor"><strong>{s.tutor}</strong><span>{s.lostTutor}</span></a></li>}
         </ul>
       </main>
       <SiteFooter lang={lang} />

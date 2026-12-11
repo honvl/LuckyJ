@@ -6,6 +6,7 @@ import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import Subscribe from "@/components/Subscribe";
 import { SITE } from "@/lib/site-strings";
 import { STRINGS, type Lang } from "@/lib/strings";
+import { TUTOR_OPEN } from "@/lib/tutor-open";
 
 export default function StartBody({ lang, waiting, canSubscribe, ended }: { lang: Lang; waiting: boolean; canSubscribe: boolean; ended: boolean }) {
   const t = STRINGS[lang];
@@ -17,7 +18,7 @@ export default function StartBody({ lang, waiting, canSubscribe, ended }: { lang
         <div className="s-gate-text">
           <p className="s-kicker">{s.tutor}</p>
           <h1 className="s-h1 s-gate-h1">{waiting ? t.waitingTitle : t.subscribeTitle}</h1>
-          <p className="s-lead">{waiting ? t.waitingLead : canSubscribe ? t.subscribeLead : t.notLinked}</p>
+          <p className="s-lead">{waiting ? t.waitingLead : canSubscribe ? t.subscribeLead : TUTOR_OPEN ? t.notLinked : t.tutorClosed}</p>
           {waiting && <p className="s-note"><AutoRefresh seconds={60} />{t.waitingChecks}</p>}
           {canSubscribe && (
             <div className="s-gate-plan">

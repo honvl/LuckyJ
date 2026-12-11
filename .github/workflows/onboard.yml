@@ -17,8 +17,9 @@ on:
         description: "Only check the fetch accounts: each downloads one game already public on the site"
         type: boolean
         default: false
-  schedule:
-    - cron: "17 * * * *"
+  # Hourly run stopped 11 Dec 2026: the tutor is closed to new players (web/lib/tutor-open.ts).
+  # schedule:
+  #   - cron: "17 * * * *"
 
 permissions:
   contents: read

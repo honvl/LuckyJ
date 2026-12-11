@@ -7,6 +7,7 @@ import { chapterLead, rankLabel } from "@/lib/books-rules.mjs";
 import { STATIC_GUIDE_OWNER, libraryItems } from "@/lib/library";
 import { STRINGS, pageLang } from "@/lib/lang";
 import { SITE } from "@/lib/site-strings";
+import { TUTOR_OPEN } from "@/lib/tutor-open";
 
 export const dynamic = "force-dynamic";
 
@@ -97,7 +98,7 @@ export default async function BookPage({ params }: Params) {
               <a className="s-strong-link" href="/books">{s.browseAll}</a>
             </div>
           )}
-          <p className="s-note">{s.writtenWithTutor} <a href="/tutor">{s.aboutTutor}</a></p>
+          <p className="s-note">{s.writtenWithTutor}{TUTOR_OPEN && <> <a href="/tutor">{s.aboutTutor}</a></>}</p>
         </aside>
       </div>
       <SiteFooter lang={lang} note={s.publishedBy(book.name)} />

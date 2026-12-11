@@ -10,6 +10,7 @@ import { authOptions } from "@/lib/auth";
 import { accessFor, billingEnabled } from "@/lib/billing";
 import { pageLang } from "@/lib/lang";
 import { PRODUCT } from "@/lib/strings";
+import { TUTOR_OPEN } from "@/lib/tutor-open";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: PRODUCT, robots: { index: false } };
@@ -24,6 +25,6 @@ export default async function StartPage() {
   const paying = PAYING.includes(access.subscription?.status || "");
   // Paid with no thread yet: the games are being fetched and the tutor set up.
   const waiting = !access.thread && paying;
-  const canSubscribe = !waiting && billingEnabled;
+  const canSubscribe = !waiting && billingEnabled && TUTOR_OPEN;
   return <StartBody lang={await pageLang()} waiting={waiting} canSubscribe={canSubscribe} ended={Boolean(access.thread)} />;
 }

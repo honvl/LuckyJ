@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { pageLang } from "@/lib/lang";
 import { SITE } from "@/lib/site-strings";
 import type { Lang } from "@/lib/strings";
+import { TUTOR_OPEN } from "@/lib/tutor-open";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "AI Tutor: The LuckyJ Playbook", robots: { index: true } };
@@ -37,6 +39,7 @@ const EXAMPLE = {
 } satisfies Record<Lang, unknown>;
 
 export default async function TutorPage() {
+  if (!TUTOR_OPEN) redirect("/books");
   const lang = await pageLang();
   const s = SITE[lang];
   const ex = EXAMPLE[lang];

@@ -129,12 +129,13 @@ def notices(name):
 
 
 class NavTests(unittest.TestCase):
-    def test_book_pages_link_the_guides_and_the_tutor(self):
+    def test_book_pages_link_the_guides_not_the_closed_tutor(self):
+        # The AI Tutor closed to new players on 11 Dec 2026 (web/lib/tutor-open.ts).
         for name in ("index.html", "points.html", "ja.html", "honver.html", "honver-ja.html"):
             html = (SITE / name).read_text(encoding="utf-8")
             nav = re.search(r'<nav class="running-nav".*?</nav>', html, re.S).group(0)
             self.assertIn('href="/books"', nav, name)
-            self.assertIn('<a class="nav-tertiary nav-quiet" href="/tutor">', nav, name)
+            self.assertNotIn('href="/tutor"', html, name)
 
 
 class JapaneseGuideTests(unittest.TestCase):

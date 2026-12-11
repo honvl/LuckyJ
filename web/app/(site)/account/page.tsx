@@ -10,6 +10,7 @@ import { STRINGS, pageLang } from "@/lib/lang";
 import { getProfile } from "@/lib/profile";
 import { SITE } from "@/lib/site-strings";
 import { PRODUCT } from "@/lib/strings";
+import { TUTOR_OPEN } from "@/lib/tutor-open";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: `Account: ${PRODUCT}`, robots: { index: false } };
@@ -36,7 +37,7 @@ export default async function AccountPage() {
         <AccountPanel
           lang={lang}
           email={access.email}
-          billing={billingEnabled}
+          billing={billingEnabled && TUTOR_OPEN}
           subscription={{
             comp: access.comp && !!access.thread,
             status: sub?.status ?? null,

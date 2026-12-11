@@ -4,6 +4,7 @@ import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { libraryItems } from "@/lib/library";
 import { pageLang } from "@/lib/lang";
 import { SITE } from "@/lib/site-strings";
+import { TUTOR_OPEN } from "@/lib/tutor-open";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Personal Guides: The LuckyJ Playbook", robots: { index: true } };
@@ -26,7 +27,7 @@ export default async function BooksPage() {
           <p className="s-muted">{s.libraryCount(items.length, chapters)}</p>
         </div>
         <LibraryGrid lang={lang} items={items} />
-        <p className="s-note">{s.libraryNote} <a href="/tutor">{s.aboutTutor}</a></p>
+        <p className="s-note">{s.libraryNote}{TUTOR_OPEN && <> <a href="/tutor">{s.aboutTutor}</a></>}</p>
       </main>
       <SiteFooter lang={lang} />
     </div>
