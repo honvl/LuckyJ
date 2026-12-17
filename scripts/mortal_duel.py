@@ -17,6 +17,7 @@ A challenger as strong as the champion averages rank 2.5. Rerunning continues wh
 ``.github/workflows/duel.yml`` does this) and the rows are put together afterwards.
 
 ``policy`` in place of a checkpoint path is the local policy model. Engines are built in ``mortal_engines.py``.
+``mikiri:BOT`` (or ``mikiri:BOT:H`` for the H weights) seats Mikiri (``mikiri_engine.py``) instead.
 """
 
 from __future__ import annotations
@@ -47,8 +48,14 @@ def init(specs):
 
 def engine_for(name):
     if name not in ENGINES:
-        import mortal_engines
-        ENGINES[name] = mortal_engines.engine(SPECS[name], name=name, quick_eval=True)
+        spec = SPECS[name]
+        if spec.startswith("mikiri:"):  # mikiri:BOT, or mikiri:BOT:WEIGHTS (main or H)
+            import mikiri_engine
+            parts = spec.split(":")
+            ENGINES[name] = mikiri_engine.MikiriArenaEngine(parts[1], parts[2] if len(parts) > 2 else None, name=name)
+        else:
+            import mortal_engines
+            ENGINES[name] = mortal_engines.engine(spec, name=name, quick_eval=True)
     return ENGINES[name]
 
 

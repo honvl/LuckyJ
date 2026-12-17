@@ -19,6 +19,12 @@ on:
       chunk:
         description: Seeds per output row
         default: "10"
+      champion:
+        description: Champion spec (policy, a kit path such as kit/q/s42-inference.pth, or mikiri:BOT)
+        default: policy
+      challengers:
+        description: Space-separated NAME=SPEC challengers
+        default: "m298k=kit/q/mortal_298k.pth m582k=kit/q/mortal_582500.pth s42=kit/q/s42-inference.pth"
 
 permissions:
   contents: read
@@ -26,6 +32,7 @@ permissions:
 env:
   MORTAL_COMMIT: 0cff2b52982be5b1163aa9a62fb01f03ce91e0d2 # Equim-chan/Mortal; the local libriichi is built from it
   TORCH_VERSION: "2.12.1"
+  MIKIRI_COMMIT: b60a57b7db9b3b7c559ee2616c01f5b613d0826f # nanomena/mikiri; weights from its v2612 release
 
 jobs:
   kit:
@@ -69,6 +76,22 @@ jobs:
           738e0d6e3c0ce9671629554ad39abd147d2ffbac676e80b194c83f2acc0fea20  kit/q/mortal_582500.pth
           e5f6955b6f19007fd65315e53291b36994493046bc118b991b959e9dc596d660  kit/q/s42-inference.pth
           EOF
+      - name: Build Mikiri, fetch its weights
+        run: |
+          git clone https://github.com/nanomena/mikiri.git mikiri-src
+          git -C mikiri-src checkout "$MIKIRI_COMMIT"
+          cmake -S mikiri-src -B mikiri-src/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build mikiri-src/build -j "$(nproc)"
+          mkdir -p kit/mikiri
+          cp mikiri-src/build/libmikiri_c.so mikiri-src/build/mikiri.json kit/mikiri/
+          cp -R mikiri-src/bindings/python/mikiri kit/mikiri/
+          for f in riichi-4p-2612.safetensors riichi-4p-H-2612.safetensors; do
+            curl -sSfL -o "kit/mikiri/$f" "https://github.com/nanomena/mikiri/releases/download/v2612/$f"
+          done
+          sha256sum -c <<'EOF'
+          00c647edef44bccef45b5df36ee5f2181fc6070bd26253968461dcb3892bae04  kit/mikiri/riichi-4p-2612.safetensors
+          e3dc3a42cfdb15eca6837c9053090e36d111e9603b9b308d05cf6581f870c46d  kit/mikiri/riichi-4p-H-2612.safetensors
+          EOF
       - uses: actions/upload-artifact@v4
         with:
           name: duel-kit
@@ -111,6 +134,9 @@ jobs:
       - name: Play
         env:
           MORTAL_POLICY_DIR: ${{ github.workspace }}/kit/policy
+          MIKIRI_DIR: ${{ github.workspace }}/kit/mikiri
+          CHAMPION: ${{ inputs.champion }}
+          CHALLENGERS: ${{ inputs.challengers }}
           PYTHONPATH: ${{ github.workspace }}/kit
           SEED_START: ${{ matrix.start }}
           SEEDS: ${{ inputs.seeds }}
@@ -122,10 +148,8 @@ jobs:
           left=$(( FIRST + SEEDS - SEED_START ))
           n=$(( left < PER_JOB ? left : PER_JOB ))
           nproc
-          python scripts/mortal_duel.py rows.jsonl --champion policy \
-            --challenger m298k=kit/q/mortal_298k.pth \
-            --challenger m582k=kit/q/mortal_582500.pth \
-            --challenger s42=kit/q/s42-inference.pth \
+          ch=(); for c in $CHALLENGERS; do ch+=(--challenger "$c"); done
+          python scripts/mortal_duel.py rows.jsonl --champion "$CHAMPION" "${ch[@]}" \
             --seed-start "$SEED_START" --seeds "$n" --chunk "$CHUNK" --procs "$(nproc)"
           wc -l rows.jsonl
       - uses: actions/upload-artifact@v4
