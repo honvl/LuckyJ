@@ -182,7 +182,7 @@ def call_actual_after(events: list[dict[str, Any]], start: int, actor: int) -> l
 
 
 def replay_opportunities(log_id: str, events: list[dict[str, Any]], actor: int, engine) -> list[Opportunity]:
-    from libriichi.mjai import Bot
+    from mortal_engines import new_bot as Bot  # libriichi's Bot for Mortal, MikiriBot for Mikiri
 
     bot = Bot(engine, actor)
     opportunities: list[Opportunity] = []

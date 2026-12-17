@@ -142,6 +142,106 @@ class MikiriArenaEngine:
         return out
 
 
+# Mortal's 46 actions: 0-33 discards 1m..9m 1p..9p 1s..9s E S W N P F C, 34-36 red fives, then these.
+_TILES = [f"{n}{s}" for s in "mps" for n in range(1, 10)] + list("ESWNPFC") + ["5mr", "5pr", "5sr"]
+_TILE_ID = {t: i for i, t in enumerate(_TILES)}
+RIICHI, CHI_LOW, CHI_MID, CHI_HIGH, PON, KAN, HORA, RYUKYOKU, PASS = range(37, 46)
+_CHI = {"chi_low": CHI_LOW, "chi_mid": CHI_MID, "chi_high": CHI_HIGH}
+ALL = 256  # top_k large enough to list every legal option
+
+
+def mortal_action(option: dict) -> int:
+    """The Mortal action an option of Mikiri's falls under (a riichi's discard counts as the riichi)."""
+    mj, lab = option["mjai"], option["label"]
+    t = mj.get("type")
+    if t == "dahai":
+        return _TILE_ID[mj["pai"]]
+    if t == "reach_dahai":
+        return RIICHI
+    if t == "chi":
+        return _CHI[lab.split()[0]]
+    if t == "pon":
+        return PON
+    if t in ("daiminkan", "ankan", "kakan"):
+        return KAN
+    if t == "hora":
+        return HORA
+    if t == "ryukyoku":
+        return RYUKYOKU
+    if t == "none":
+        return PASS
+    raise ValueError(f"unknown Mikiri option {option}")
+
+
+def _reaction(seat: int, options: list[dict]) -> dict:
+    """A reaction shaped like libriichi Bot's: the top option as MJAI, ``meta.q_values`` (here probabilities)
+    in the order of the set bits of ``meta.mask_bits`` over Mortal's 46 actions, and Mikiri's own options."""
+    probs: dict[int, float] = {}
+    for o in options:
+        a = mortal_action(o)
+        probs[a] = probs.get(a, 0.0) + float(o["prob"])
+    total = sum(probs.values()) or 1.0
+    legal = sorted(probs)
+    best = max(options, key=lambda o: o["prob"])
+    mj = dict(best["mjai"])
+    if mj["type"] == "reach_dahai":
+        mj = {"type": "reach", "actor": seat}
+    elif mj["type"] == "none":
+        mj = {"type": "none"}
+    return {**mj, "meta": {
+        "q_values": [probs[a] / total for a in legal],
+        "mask_bits": sum(1 << a for a in legal),
+        "mikiri": [{"mjai": o["mjai"], "prob": o["prob"], "label": o["label"]} for o in options],
+    }}
+
+
+class MikiriReviewer:
+    """What ``mortal_engines.default_engine()`` returns when Mikiri reviews: ``mortal_engines.new_bot(engine, seat)``
+    turns it into a ``MikiriBot`` where a Mortal engine would become a ``libriichi.mjai.Bot``."""
+
+    def __init__(self, bot: str = DEFAULT_BOT, weights: str | None = None):
+        self.bot, self.weights = bot, weights
+        self.name = f"mikiri-{bot}"
+        model(weights or weights_for(bot))  # load now, so a missing install fails here
+
+    def new_bot(self, seat: int) -> "MikiriBot":
+        return MikiriBot(seat, self.bot, self.weights)
+
+
+class MikiriBot:
+    """A stand-in for ``libriichi.mjai.Bot`` that asks Mikiri: ``react(event_json)`` returns a JSON reaction string
+    in Mortal's format, or None where the seat has no decision.
+
+    Mikiri decides a riichi together with its discard. At the draw, the riichi's probability is the sum over its
+    discards. When the seat's own ``reach`` event follows, the reaction is the choice of discard: Mikiri's riichi
+    options from the draw, renormalised.
+    """
+
+    def __init__(self, seat: int, bot: str = DEFAULT_BOT, weights: str | None = None):
+        self.seat = seat
+        self.session = model(weights or weights_for(bot)).new_mjai_session(seat=seat, bot=bot, top_k=ALL)
+        self.riichi_options: list[dict] = []
+
+    def react(self, line: str, can_act: bool = True) -> str | None:
+        ev = json.loads(line)
+        t = ev.get("type")
+        if t in ("end_kyoku", "end_game", "hora", "ryukyoku"):
+            return None
+        result = self.session.feed(mask(ev, self.seat))
+        if t == "reach" and ev.get("actor") == self.seat:
+            opts = [dict(o, mjai={**o["mjai"], "type": "dahai"}) for o in self.riichi_options]
+            self.riichi_options = []
+            return json.dumps(_reaction(self.seat, opts)) if opts and can_act else None
+        if not (result.get("acted") and result.get("top_k")):
+            return None
+        options = result["top_k"]
+        self.riichi_options = [o for o in options if o["mjai"].get("type") == "reach_dahai"]
+        return json.dumps(_reaction(self.seat, options)) if can_act else None
+
+    def close(self):
+        self.session.close()
+
+
 def review(events: list[dict], seat: int, bot: str = DEFAULT_BOT, top_k: int = 8, weights: str | None = None):
     """Mikiri's options at each decision of ``seat`` in a recorded game (full MJAI log, any seat's view).
 

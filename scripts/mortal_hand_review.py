@@ -66,7 +66,7 @@ def actual_action(events: list[dict], idx: int, seat: int, kind: str) -> int | N
 
 def review(prefix: str, hands: list[str]) -> list[dict]:
     mortal_run.init()  # loads the model and registers the libriichi submodules
-    from libriichi.mjai import Bot
+    from mortal_engines import new_bot as Bot  # libriichi's Bot for Mortal, MikiriBot for Mikiri
 
     manifest = json.loads((ROOT / "data/self_games/majsoul/index.json").read_text())
     g = next(x for x in manifest if x["uuid"].startswith(prefix))

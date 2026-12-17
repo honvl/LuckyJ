@@ -445,7 +445,7 @@ def sample(job):
 
 
 def play_sample(case, i, tiles):
-    from libriichi.mjai import Bot
+    from mortal_engines import new_bot as Bot  # libriichi's Bot for Mortal, MikiriBot for Mikiri
 
     out = {"i": i}
     for tile in tiles:

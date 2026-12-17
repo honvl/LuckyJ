@@ -120,7 +120,7 @@ def mortal_at(game: dict, hand_idx: int, target: int, drop=(), edits=()) -> list
 
     if _ENGINE is None:
         _ENGINE = br.load_engine()  # puts libriichi on the path
-    from libriichi.mjai import Bot
+    from mortal_engines import new_bot as Bot  # libriichi's Bot for Mortal, MikiriBot for Mikiri
 
     g = copy.deepcopy(game)
     h = g["hands"][hand_idx]

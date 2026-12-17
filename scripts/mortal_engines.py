@@ -28,23 +28,30 @@ S42_WEIGHTS = os.path.expanduser(os.environ.get("MORTAL_S42_WEIGHTS", "~/Downloa
 # 0.363 against 0.369, and the total variation between the two models' distributions is at its lowest (0.132).
 # See analysis/mortal-s42-switch-2026-11-20.md.
 TEMPERATURE = 0.6
+# Mikiri's bot when it reviews (mikiri_engine.py): B plays for +45 / +15 / -15 / -45, the shape of Celestial points.
+MIKIRI_BOT = os.environ.get("MIKIRI_BOT", "B")
 _MOD = None
+
+
+def install_libriichi_aliases():
+    """Make libriichi's submodules importable by name (``from libriichi.mjai import Bot``)."""
+    import libriichi
+    for name in ["mjai", "consts", "dataset", "state", "arena", "stat"]:
+        if hasattr(libriichi, name):
+            sys.modules[f"libriichi.{name}"] = getattr(libriichi, name)
 
 
 def model_module():
     """The local model.py as a module (Brain, DQN, MortalEngine), with libriichi's submodules importable by name."""
     global _MOD
     if _MOD is None:
-        import libriichi
         import torch
         torch.set_num_threads(1)
         # PyTorch hands convolutions on batches of 16 or more to NNPACK, which is about 37 times slower per sample
         # for this network (measured on Apple silicon, torch 2.12). The arena plays many games at once, so it
         # reaches those batches; replays through Bot are batches of one and never did.
         torch.backends.nnpack.set_flags(False)
-        for name in ["mjai", "consts", "dataset", "state", "arena", "stat"]:
-            if hasattr(libriichi, name):
-                sys.modules[f"libriichi.{name}"] = getattr(libriichi, name)
+        install_libriichi_aliases()
         spec = importlib.util.spec_from_file_location("mortal_policy_model", POLICY_MODEL)
         _MOD = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(_MOD)
@@ -125,7 +132,7 @@ def reviewer() -> str:
     as Saint 3 and the Houou dans do; Celestials get Mortal-S42, whose reward (6 / 4 / 2 / 0) counts only the average
     place, as Celestial points do (guide chapter 56). Elsewhere, S42."""
     chosen = os.environ.get("MORTAL_REVIEWER", "").strip().lower()
-    if chosen in ("policy", "s42"):
+    if chosen in ("policy", "s42", "mikiri"):
         return chosen
     rank = tutor_rank()
     if rank is not None and rank < CELESTIAL:
@@ -137,6 +144,10 @@ def default_engine(quick_eval: bool = False):
     """The reviewer (``reviewer()``) with probabilities. Where S42's weights are not on disk (a tutor thread started
     before the switch), the earlier policy model answers and a line on stderr says so."""
     pick = reviewer()
+    if pick == "mikiri":
+        import mikiri_engine
+        install_libriichi_aliases()
+        return mikiri_engine.MikiriReviewer(MIKIRI_BOT)
     if pick == "s42" and not os.path.exists(S42_WEIGHTS):
         print(f"mortal_engines: {S42_WEIGHTS} not found, using the earlier policy model", file=sys.stderr)
         pick = "policy"
@@ -156,9 +167,23 @@ POLICY_LABEL = "Mortal policy model (local weights)"
 
 def default_label() -> str:
     """What ``default_engine()`` is, for files that record which model made their numbers."""
+    if reviewer() == "mikiri":
+        import mikiri_engine
+        return mikiri_engine.label(MIKIRI_BOT)
     if reviewer() == "policy" or not os.path.exists(S42_WEIGHTS):
         return POLICY_LABEL
     return f"Mortal-S42 (softmax of Q at {TEMPERATURE})"
+
+
+def new_bot(engine, seat: int):
+    """A reviewer for one seat: ``libriichi.mjai.Bot(engine, seat)`` for a Mortal engine, a ``MikiriBot`` for Mikiri.
+    Both answer ``react(event_json, can_act=True)`` with a reaction whose ``meta`` holds ``q_values`` (probabilities)
+    in the order of the set bits of ``mask_bits`` over Mortal's 46 actions."""
+    if hasattr(engine, "new_bot"):
+        return engine.new_bot(seat)
+    install_libriichi_aliases()
+    from libriichi.mjai import Bot
+    return Bot(engine, seat)
 
 
 def engine(spec: str, name: str | None = None, quick_eval: bool = False):

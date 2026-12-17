@@ -7,6 +7,7 @@ after own call) or 'call' (another seat's discard), n counts that kind per seat 
 import gzip, json, os, sys, importlib.util
 from multiprocessing import Pool
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # scripts/, for mortal_engines
 MJAI_DIR = os.path.expanduser('~/Downloads/mjlog_combined_local_mjai')
 MODEL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'mortal_model.py')  # Mortal-S42
 ENGINE = None
@@ -39,7 +40,7 @@ def probs_of(reaction):
 
 
 def work(g):
-    from libriichi.mjai import Bot
+    from mortal_engines import new_bot as Bot  # libriichi's Bot for Mortal, MikiriBot for Mikiri
     uuid = g['uuid'].split('#')[0]
     log_id = json.load(open(g['file']))['title'][1]
     path = os.path.join(MJAI_DIR, log_id + '.json.gz')

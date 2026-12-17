@@ -591,7 +591,7 @@ def load_engine():
 
 def annotate(game: dict, engine) -> None:
     """Attach Mortal's probabilities to each of the hero's decisions with a real choice."""
-    from libriichi.mjai import Bot
+    from mortal_engines import new_bot as Bot  # libriichi's Bot for Mortal, MikiriBot for Mikiri
 
     hero = game["hero"]
     bot = Bot(engine, hero)

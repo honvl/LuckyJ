@@ -41,7 +41,7 @@ def by_tile(p):
 
 def ask(spot):
     import mortal_run
-    from libriichi.mjai import Bot
+    from mortal_engines import new_bot as Bot  # libriichi's Bot for Mortal, MikiriBot for Mikiri
 
     log_id = json.load(open(spot["file"]))["title"][1]
     path = os.path.join(MJAI_DIR, log_id + ".json.gz")

@@ -226,7 +226,7 @@ def whatif(row: dict, game: dict, targets: list[tuple[int, int]]) -> dict:
     import build_replays as br
 
     engine = br.load_engine()
-    from libriichi.mjai import Bot
+    from mortal_engines import new_bot as Bot  # libriichi's Bot for Mortal, MikiriBot for Mikiri
 
     out = {}
     for h_target, i_target in targets:
