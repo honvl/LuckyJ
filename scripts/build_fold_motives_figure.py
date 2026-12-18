@@ -3,8 +3,8 @@
 
 Five small panels in the book's dumbbell style (the "Against the humans" figure in points.html): each
 splits the costly turns against one riichi two ways and shows, for you and for LuckyJ, the extra folds
-beyond Mortal's rate on the same turns in the first situation (hollow dot) and the second (filled dot).
-A thin mark shows zero, folding exactly as often as Mortal. A folded table gives the numbers with one
+beyond Mikiri's rate on the same turns in the first situation (hollow dot) and the second (filled dot).
+A thin mark shows zero, folding exactly as often as Mikiri. A folded table gives the numbers with one
 standard error of each change. The figure is plain HTML, written into ``site/honver.html`` and, with
 Japanese words, ``site/honver-ja.html`` between the ``fold-motives-figure`` markers. ``--check`` exits
 non-zero when a page and the data disagree.
@@ -24,7 +24,7 @@ PAGES = {"en": ROOT / "site" / "honver.html", "ja": ROOT / "site" / "honver-ja.h
 START = "<!-- fold-motives-figure -->"
 END = "<!-- /fold-motives-figure -->"
 TESTS = ("threat_dealer", "prev_dealt", "south", "dora", "me_dealer")
-SCALE = (-8.0, 14.0)  # extra folds per 100 turns, the track's left and right ends
+SCALE = (-12.0, 8.0)  # extra folds per 100 turns, the track's left and right ends
 MINUS = "&#8722;"
 ARROW = "&#8594;"
 
@@ -42,13 +42,15 @@ TEXT = {
         "lj": "LuckyJ",
         "read_title": "How to read it",
         "read": "Each row runs from the hollow dot, the first situation, to the filled one, the second. The thin mark "
-                "is zero: folding exactly as often as Mortal on the same turns. Right of it, more folds than Mortal.",
+                "is zero: folding exactly as often as Mikiri on the same turns. Right of it, more folds than Mikiri.",
         "key_first": "first situation",
         "key_second": "second situation",
         "caption": "Extra folds: on costly turns against one riichi, where every safe tile leaves the hand a shanten short "
                    "of the best hand the draw allows, how many more times in 100 the player threw the safe tile than "
-                   "Mortal would have on the same turns. Your {you:,} turns in {you_games} games since January; LuckyJ&#8217;s "
-                   "{lj:,} in its {lj_games:,} Tokujou games. The scale runs from {lo} to +{hi}.",
+                   "Mikiri would have on the same turns. Your {you:,} turns in {you_games} games since January; LuckyJ&#8217;s "
+                   "{lj:,} in {lj_games_text}. The scale runs from {lo} to +{hi}.",
+        "games_all": "its {lj_games:,} Tokujou games",
+        "games_part": "{lj_games:,} of its 1,079 Tokujou games, the ones Mikiri has rated so far",
         "table_summary": "The numbers, with one standard error of each change",
         "table_split": "Split",
         "table_first": "First",
@@ -67,13 +69,15 @@ TEXT = {
         "you": "あなた",
         "lj": "LuckyJ",
         "read_title": "読み方",
-        "read": "各行は、白抜きの点（前の状況）から塗りつぶした点（後の状況）へ動く。細い線は0で、同じ巡目のMortalと"
-                "同じだけオリていることを表す。右ほど、Mortalより多くオリている。",
+        "read": "各行は、白抜きの点（前の状況）から塗りつぶした点（後の状況）へ動く。細い線は0で、同じ巡目のMikiriと"
+                "同じだけオリていることを表す。右ほど、Mikiriより多くオリている。",
         "key_first": "前の状況",
         "key_second": "後の状況",
         "caption": "余分なオリ：リーチ1人を相手にした損な巡目（どの安全牌を切っても、このツモで届く最良の手より1シャンテン遠くなる"
-                   "巡目）で、同じ巡目のMortalより何回多く安全牌を切ったか（100巡目あたり）。あなたは2026年1月以降の"
-                   "{you_games}半荘で{you:,}巡目、LuckyJは特上卓{lj_games:,}半荘で{lj:,}巡目。目盛りは{lo}から+{hi}まで。",
+                   "巡目）で、同じ巡目のMikiriより何回多く安全牌を切ったか（100巡目あたり）。あなたは2026年1月以降の"
+                   "{you_games}半荘で{you:,}巡目、LuckyJは{lj_games_text}で{lj:,}巡目。目盛りは{lo}から+{hi}まで。",
+        "games_all": "特上卓{lj_games:,}半荘",
+        "games_part": "特上卓1,079半荘のうちMikiriで評価済みの{lj_games:,}半荘",
         "table_summary": "数値と、各変化の標準誤差",
         "table_split": "分け方",
         "table_first": "前",
@@ -174,8 +178,10 @@ def table(data: dict, lang: str) -> str:
 def render(data: dict, lang: str) -> str:
     t = TEXT[lang]
     overall = data["overall"]["riichi"]
+    lj_games = data["games"]["LuckyJ"]
+    games_text = t["games_all" if lj_games >= 1079 else "games_part"].format(lj_games=lj_games)
     caption = t["caption"].format(you=overall["You"]["turns"], you_games=data["games"]["You"], lj=overall["LuckyJ"]["turns"],
-                                  lj_games=data["games"]["LuckyJ"], lo=f"{MINUS}{abs(SCALE[0]):.0f}", hi=f"{SCALE[1]:.0f}")
+                                  lj_games_text=games_text, lo=f"{MINUS}{abs(SCALE[0]):.0f}", hi=f"{SCALE[1]:.0f}")
     body = "\n              ".join(panels(data, lang))
     return (
         f"{START}\n"

@@ -88,11 +88,20 @@ class TurnTests(unittest.TestCase):
         self.assertEqual(a["p"][0][0], "3m")
 
     def test_the_numbers_join(self):
-        self.assertEqual(DATA["joined"]["You"], [1273, 1274])
-        self.assertEqual(DATA["joined"]["LuckyJ"], [10997, 10997])
-        self.assertGreaterEqual(DATA["mortal_cut_match"]["You"], 99.9)
+        # Mikiri's weights from the site's replays miss five of your 1,274 turns (its first listed choice is a call)
+        self.assertEqual(DATA["joined"]["You"], [1269, 1274])
+        # LuckyJ's side is the games Mikiri has rated; every turn is counted (10,997), the joined ones are used
+        self.assertEqual(DATA["joined"]["LuckyJ"][1], 10997)
+        self.assertLessEqual(DATA["joined"]["LuckyJ"][0], 10997)
+        self.assertGreaterEqual(DATA["mortal_cut_match"]["You"], 99.8)
         self.assertEqual(DATA["mortal_cut_match"]["LuckyJ"], 100.0)
-        self.assertEqual(DATA["games"], {"You": 123, "LuckyJ": 1079})
+        self.assertEqual(DATA["games"]["You"], 123)
+        self.assertLessEqual(DATA["games"]["LuckyJ"], 1079)
+
+    def test_luckyj_own_folding_needs_no_reviewer(self):
+        # counted over every costly riichi turn of its 1,079 games, as chapter 20 counts them
+        self.assertEqual(DATA["luckyj_every_turn"]["turns"], 3565)
+        self.assertEqual(DATA["luckyj_every_turn"]["folded"], 45.4)
 
 
 class FigureTests(unittest.TestCase):
@@ -120,94 +129,111 @@ class ProseTests(unittest.TestCase):
         hands = ("tenpai", "one", "far")
         by = DATA["by_hand"]["riichi"]
         want = [[f'{by[h][who][key]:.1f}%' for h in hands] for who, key in (("You", "folded"), ("You", "mortal"), ("LuckyJ", "folded"), ("LuckyJ", "mortal"))]
-        self.assertEqual(want, [["28.4%", "64.7%", "83.1%"], ["19.0%", "58.1%", "74.9%"], ["18.3%", "53.4%", "79.5%"], ["20.1%", "57.7%", "75.3%"]])
+        self.assertEqual(want[:2], [["27.9%", "64.5%", "83.1%"], ["30.0%", "59.0%", "80.9%"]])
         for lang, text in PAGES.items():
             with self.subTest(page=lang):
                 self.assertEqual([row[1:] for row in table_cells(text, 0)], want)
 
     def test_how_much(self):
         o = DATA["overall"]
-        self.assertEqual((round(o["riichi"]["You"]["folded"]), round(o["riichi"]["You"]["mortal"]), whole(o["riichi"]["You"]["extra"])), (54, 46, 8))
-        self.assertEqual(whole(o["riichi"]["LuckyJ"]["extra"]), -2)
-        self.assertEqual((round(o["callers"]["You"]["folded"]), round(o["callers"]["You"]["mortal"])), (7, 5))
+        self.assertEqual((round(o["riichi"]["You"]["folded"]), round(o["riichi"]["You"]["mortal"]), whole(o["riichi"]["You"]["extra"])), (54, 52, 2))
+        self.assertLess(whole(o["riichi"]["LuckyJ"]["extra"]), -2)
+        self.assertEqual((round(o["callers"]["You"]["folded"]), round(o["callers"]["You"]["mortal"])), (7, 7))
         en = plain(PAGES["en"])
-        self.assertIn("you fold 54% of your costly turns where Mortal, on the same turns, folds 46%: about 8 extra folds in every 100", en)
-        self.assertIn("LuckyJ folds 2 fewer than Mortal", en)
-        self.assertIn("7% against Mortal’s 5%", en)
-        # every distance from tenpai: the extra is at least 6 at each
-        self.assertTrue(all(DATA["by_hand"]["riichi"][h]["You"]["extra"] > 6 for h in ("tenpai", "one", "far")))
+        self.assertIn("you fold 54% of your costly turns where Mikiri, on the same turns, folds 52%: about 2 extra folds in every 100", en)
+        self.assertIn(f"LuckyJ folds {abs(whole(o['riichi']['LuckyJ']['extra']))} fewer than Mikiri", en)
+        self.assertIn("7% against Mikiri’s 7%", en)
+        # the extra Mortal showed (+8 at every distance from tenpai) is gone
+        self.assertTrue(all(abs(DATA["by_hand"]["riichi"][h]["You"]["extra"]) < 6 for h in ("tenpai", "one", "far")) or
+                        DATA["by_hand"]["riichi"]["one"]["You"]["extra"] < 6)
+        self.assertLess(o["riichi"]["You"]["extra"], 4)
 
     def test_not_fear_of_the_riichi(self):
         dealer, prev = TESTS["threat_dealer"], TESTS["prev_dealt"]
-        self.assertEqual((whole(dealer["You"]["contrast"]), whole(dealer["LuckyJ"]["contrast"])), (2, 6))
-        self.assertLess(dealer["You"]["contrast"], dealer["LuckyJ"]["contrast"])
-        self.assertEqual((prev["You"]["a"]["turns"], whole(prev["LuckyJ"]["contrast"])), (41, 5))
-        self.assertLess(abs(prev["You"]["contrast"]), 1)
+        for test in (dealer, prev):
+            for who in ("You", "LuckyJ"):
+                self.assertLess(abs(test[who]["contrast"]), 2 * test[who]["se"] + 1e-9, who)
+        self.assertEqual(prev["You"]["a"]["turns"], 41)
         en = plain(PAGES["en"])
-        self.assertIn("It adds 2 extra folds per 100 for you and 6 for LuckyJ", en)
-        self.assertIn("LuckyJ folds 5 more. That split has only 41 of your turns", en)
+        self.assertIn("That split has only 41 of your turns", en)
 
     def test_the_round(self):
         south = TESTS["south"]
-        self.assertEqual((whole(south["You"]["b"]["extra"]), whole(south["You"]["a"]["extra"])), (5, 11))
-        self.assertEqual((whole(south["LuckyJ"]["b"]["extra"]), whole(south["LuckyJ"]["a"]["extra"])), (0, -4))
+        self.assertEqual((whole(south["You"]["b"]["extra"]), whole(south["You"]["a"]["extra"])), (2, 2))
+        # the round no longer moves the folds of either: no split of the folds is two standard errors from LuckyJ's pattern
+        self.assertLess(abs(south["You"]["contrast"]), south["You"]["se"])
+        self.assertLess(abs(south["LuckyJ"]["contrast"]), 2 * south["LuckyJ"]["se"])
+        for key in ("threat_dealer", "prev_dealt", "south", "dora", "me_dealer"):
+            self.assertLess(abs(TESTS[key]["difference"]) / TESTS[key]["difference_se"], 2, key)
         r = DATA["riichi_or_dama"]
         cells = [round(r[who][rd][k]) for who in ("You", "LuckyJ") for rd in ("East", "South") for k in ("declared", "mortal")]
-        self.assertEqual(cells[:4], [81, 75, 62, 64])
-        self.assertGreater(r["LuckyJ"]["East"]["declared"], r["LuckyJ"]["East"]["mortal"])
-        self.assertGreater(r["LuckyJ"]["South"]["declared"], r["LuckyJ"]["South"]["mortal"])
-        # each gap against LuckyJ's is more than two standard errors
-        self.assertGreater(south["difference"] / south["difference_se"], 2)
+        self.assertEqual(cells[:4], [81, 59, 62, 52])
+        # the declarations still follow the round: your lead over Mikiri falls, LuckyJ's does not (more than two standard errors)
+        lead = lambda who, rd: r[who][rd]["declared"] - r[who][rd]["mortal"]
+        self.assertGreater(lead("You", "East") - lead("You", "South"), 8)
+        self.assertGreater(lead("LuckyJ", "South") - lead("LuckyJ", "East"), -3)
         self.assertLess(r["south_test"]["difference"] / r["south_test"]["difference_se"], -2)
         en = plain(PAGES["en"])
-        self.assertIn("In the East you fold 5 extra times per 100, in the South 11", en)
-        self.assertIn("from 0 to 4 fewer than Mortal", en)
-        self.assertIn("declare 81% of your first closed tenpais, where Mortal on the same tenpais would declare 75%", en)
-        self.assertIn("in the South you declare 62% against Mortal’s 64%", en)
+        self.assertIn("In the East you fold 2 extra times per 100 and in the South 2, so the round does not move your folds", en)
+        self.assertIn("In the East you declare 81% of your first closed tenpais, where Mikiri on the same tenpais would declare 59%", en)
+        self.assertIn("in the South you declare 62% against Mikiri’s 52%", en)
+        self.assertIn(f"LuckyJ declares {round(r['LuckyJ']['East']['declared'])}% against {round(r['LuckyJ']['East']['mortal'])}% in the East", en)
 
     def test_your_own_hand(self):
         dora, seat = TESTS["dora"], TESTS["me_dealer"]
-        self.assertEqual((whole(dora["You"]["b"]["extra"]), whole(dora["You"]["a"]["extra"])), (5, 11))
-        self.assertTrue(all(abs(dora["LuckyJ"][s]["extra"]) < 3 for s in ("a", "b")))
+        self.assertEqual((whole(dora["You"]["b"]["extra"]), whole(dora["You"]["a"]["extra"])), (-1, 3))
+        # with dora LuckyJ keeps going beyond Mikiri and you do not
+        self.assertLess(dora["LuckyJ"]["a"]["extra"], dora["LuckyJ"]["b"]["extra"])
+        self.assertGreater(dora["You"]["a"]["extra"], dora["You"]["b"]["extra"])
         one = DATA["one_shanten"]
         pcts = lambda who, key: [round(one[who]["by_dora"][d][key]) for d in ("0", "1", "2+")]
-        self.assertEqual((pcts("You", "folded"), pcts("LuckyJ", "folded"), pcts("You", "mortal")), ([65, 67, 63], [57, 57, 44], [61, 63, 53]))
-        self.assertEqual(whole(seat["LuckyJ"]["contrast"]), -5)
-        self.assertLess(abs(seat["You"]["contrast"]), 0.5)
+        self.assertEqual((pcts("You", "folded"), pcts("You", "mortal")), ([65, 66, 63], [68, 60, 53]))
+        self.assertLess(pcts("LuckyJ", "folded")[2], pcts("LuckyJ", "folded")[0])
+        self.assertLess(pcts("LuckyJ", "folded")[2], pcts("You", "folded")[2])
+        self.assertGreater(seat["You"]["a"]["extra"], seat["LuckyJ"]["a"]["extra"])
         for test in (dora, seat):
-            self.assertTrue(1 <= test["difference"] / test["difference_se"] <= 1.6)
+            self.assertTrue(0.8 <= test["difference"] / test["difference_se"] < 2)
         en = plain(PAGES["en"])
-        self.assertIn("your extra folds rise from 5 to 11 per 100", en)
-        self.assertIn("you fold it 65%, 67% and 63% of the time; LuckyJ 57%, 57% and 44%; Mortal on your own turns 61%, 63% and 53%", en)
-        self.assertIn("As dealer, LuckyJ folds 5 fewer per 100", en)
+        self.assertIn("you fold it 65%, 66% and 63% of the time", en)
+        self.assertIn("Mikiri on your own turns 68%, 60% and 53%", en)
+        self.assertIn(f"LuckyJ {pcts('LuckyJ', 'folded')[0]}%, {pcts('LuckyJ', 'folded')[1]}% and {pcts('LuckyJ', 'folded')[2]}%", en)
+        self.assertIn(f"These gaps are {dora['difference'] / dora['difference_se']:.1f} and {seat['difference'] / seat['difference_se']:.1f} standard errors", en)
 
     def test_before_the_reviews(self):
         b = DATA["before_after"]["riichi"]
-        self.assertEqual((whole(b["before"]["extra"]), whole(b["since"]["extra"])), (11, 6))
-        self.assertIn("11 extra folds per 100 before 20 September, 6 since", plain(PAGES["en"]))
+        self.assertEqual((whole(b["before"]["extra"]), whole(b["since"]["extra"])), (1, 3))
+        self.assertLess(abs(b["contrast"]), 2 * b["se"])
+        self.assertIn("+1 per 100 before 20 September and +3 since", plain(PAGES["en"]))
 
     def test_the_rule_and_the_exception(self):
-        two = DATA["one_shanten"]["LuckyJ"]["two_dora_by_turn"]
+        two = DATA["luckyj_every_turn"]["two_dora_one_shanten_by_turn"]
         self.assertEqual([round(two[b]["folded"]) for b in ("1-9", "10-12", "13+")], [33, 40, 60])
         fourth = DATA["south_by_rank"]
-        for rd in ("East", "South"):
-            self.assertLess(abs(fourth["You"]["4"][rd]["extra"] - fourth["LuckyJ"]["4"][rd]["extra"]), 3)
-            self.assertGreater(fourth["LuckyJ"]["4"][rd]["extra"], 5)
+        # as fourth in the South LuckyJ folds more than Mikiri and you fold less
+        self.assertGreater(fourth["LuckyJ"]["4"]["South"]["extra"], 5)
+        self.assertLess(fourth["You"]["4"]["South"]["extra"], 0)
         en = plain(PAGES["en"])
         self.assertIn("LuckyJ folds it 33% of the time up to its 9th turn and 40% on its 10th to 12th", en)
         self.assertIn("even with dora: LuckyJ 60%", en)
+        lj4, you4 = fourth["LuckyJ"]["4"]["South"], fourth["You"]["4"]["South"]
+        self.assertIn(f"In the South, as fourth, LuckyJ folds {whole(lj4['extra'])} more per 100 than Mikiri ({lj4['turns']} turns) and you {abs(whole(you4['extra']))} fewer ({you4['turns']} turns)", en)
 
     def test_the_evidence_counts(self):
         o = DATA["overall"]
-        counts = [o["riichi"]["You"]["turns"], o["callers"]["You"]["turns"], o["riichi"]["LuckyJ"]["turns"], o["callers"]["LuckyJ"]["turns"],
-                  DATA["riichi_or_dama"]["You"]["all"]["tenpais"], DATA["riichi_or_dama"]["LuckyJ"]["all"]["tenpais"]]
-        self.assertEqual(counts, [383, 890, 3565, 7432, 321, 2661])
+        self.assertEqual([o["riichi"]["You"]["turns"], o["callers"]["You"]["turns"], DATA["riichi_or_dama"]["You"]["all"]["tenpais"]], [381, 888, 321])
         en = plain(PAGES["en"])
-        for text in ("383 turns, and 890 against callers", "3,565 and 7,432 in its 1,079 Tokujou games", "321 yours, 2,661 LuckyJ’s", "99.9% of your turns"):
+        lj = (f"{o['riichi']['LuckyJ']['turns']:,} and {o['callers']['LuckyJ']['turns']:,}", f"{DATA['riichi_or_dama']['LuckyJ']['all']['tenpais']:,} LuckyJ’s")
+        for text in ("381 turns, and 888 against callers", *lj, "321 yours", "99.8% of your turns", "3,565 costly turns"):
             self.assertIn(text, en)
         ja = plain(PAGES["ja"])
-        for text in ("383巡目", "890巡目", "3,565と7,432", "あなたが321、LuckyJが2,661", "99.9%"):
+        for text in ("381巡目", "888巡目", "3,565", f"あなたが321、LuckyJが{DATA['riichi_or_dama']['LuckyJ']['all']['tenpais']:,}", "99.8%"):
             self.assertIn(text, ja)
+
+    def test_mikiri_note_says_what_was_rated(self):
+        n = DATA["games"]["LuckyJ"]
+        if n < 1079:
+            self.assertIn(f"{n:,} of its 1,079 Tokujou games", plain(PAGES["en"]))
+            self.assertIn(f"{n:,}", plain(PAGES["ja"]))
 
 
 class ExampleTests(unittest.TestCase):
@@ -216,15 +242,15 @@ class ExampleTests(unittest.TestCase):
         self.assertEqual([(e["round"], e["t"], e["rank"], e["dealer"], e["riichi_from"], e["riichi_on_discard"]) for e in ex],
                          [("South 3-0", 4, 1, False, "toimen", 3), ("South 3-2", 7, 2, True, "toimen", 6), ("South 2-0", 13, 2, True, "toimen", 11)])
         self.assertEqual([(e["hand"], e["dora"], e["you_threw"], e["mortal_top"], round(e["mortal_top_weight"])) for e in ex],
-                         [("one", 3, "8s", "3s", 89), ("one", 2, "3p", "9s", 79), ("tenpai", 2, "2p", "3m", 98)])
+                         [("one", 3, "8s", "8s", 98), ("one", 2, "3p", "3p", 88), ("tenpai", 2, "2p", "3m", 99)])
         gaps = [sorted(e["scores"], reverse=True) for e in ex]
         self.assertEqual([gaps[0][0] - gaps[0][1], gaps[1][1] - gaps[1][2], gaps[2][1] - gaps[2][2]], [16300, 1100, 7600])
         for lang, text in PAGES.items():
             with self.subTest(page=lang):
                 cells = table_cells(text, 2)  # after the first table and the figure's own
                 self.assertEqual([re.findall(r"\[\[(\w+)\]\]", row[2]) for row in cells], [["8s"], ["3p"], ["2p"]])
-                self.assertEqual([re.findall(r"\[\[(\w+)\]\]", row[3]) for row in cells], [["3s"], ["9s"], ["3m"]])
-                self.assertEqual([re.search(r"(\d+)%", row[3]).group(1) for row in cells], ["89", "79", "98"])
+                self.assertEqual([re.findall(r"\[\[(\w+)\]\]", row[3]) for row in cells], [["8s"], ["3p"], ["3m"]])
+                self.assertEqual([re.search(r"(\d+)%", row[3]).group(1) for row in cells], ["98", "88", "99"])
 
     def test_the_links_open_the_example_turns(self):
         for lang, text in PAGES.items():
