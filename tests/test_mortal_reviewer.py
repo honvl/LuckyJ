@@ -1,6 +1,7 @@
 """The AI Tutor's Mortal follows the player's rank: the earlier policy model below Celestial, Mortal-S42 for a Celestial
 (guide chapter 56: the earlier model's reward prices a fourth like Saint 3 and Houou, S42's counts only the average
-place, as Celestial points do). Outside a tutor sandbox the project's model stays S42."""
+place, as Celestial points do). Outside a tutor sandbox the project's model is Mikiri since 17 December 2026, or S42
+where Mikiri is not installed."""
 
 import json
 import os
@@ -52,14 +53,28 @@ class ReviewerTests(unittest.TestCase):
         self.assertEqual(self.pick(folder([10503]), MORTAL_REVIEWER="s42")[1], "s42")
         self.assertEqual(self.pick(folder([10701]), MORTAL_REVIEWER="policy")[1], "policy")
 
-    def test_outside_a_sandbox_the_model_is_s42(self):
+    def outside(self, mikiri_installed):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop("MORTAL_TUTOR_GAMES", None)
             os.environ.pop("MORTAL_REVIEWER", None)
-            with mock.patch.object(me.os.path, "isdir", lambda p: False):
+            import mikiri_engine
+            with mock.patch.object(me.os.path, "isdir", lambda p: False), \
+                    mock.patch.object(mikiri_engine, "installed", lambda bot="B": mikiri_installed):
                 self.assertIsNone(me.tutor_rank())
-                self.assertEqual(me.reviewer(), "s42")
+                return me.reviewer()
 
+    def test_outside_a_sandbox_the_model_is_mikiri(self):
+        self.assertEqual(self.outside(True), "mikiri")
+
+    def test_without_mikiri_the_model_is_s42(self):
+        self.assertEqual(self.outside(False), "s42")
+
+    def test_a_sandbox_never_gets_mikiri(self):
+        import mikiri_engine
+        with mock.patch.object(mikiri_engine, "installed", lambda bot="B": True):
+            self.assertEqual(self.pick(folder([10701]))[1], "s42")
+            self.assertEqual(self.pick(folder([10503]))[1], "policy")
+        self.assertEqual(self.pick(folder([10503]), MORTAL_REVIEWER="mikiri")[1], "mikiri")
 
 if __name__ == "__main__":
     unittest.main()

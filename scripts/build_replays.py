@@ -750,6 +750,7 @@ def main() -> None:
         if engine is not None:
             annotate(game, engine)
             add_importance(game)
+            game["model"] = label  # the replay page names the model that rated the game
         path = args.out / f"{row['uuid']}.json"
         path.write_text(json.dumps(game, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         previous[row["uuid"]] = summarise(game)

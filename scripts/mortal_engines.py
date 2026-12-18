@@ -30,6 +30,7 @@ S42_WEIGHTS = os.path.expanduser(os.environ.get("MORTAL_S42_WEIGHTS", "~/Downloa
 TEMPERATURE = 0.6
 # Mikiri's bot when it reviews (mikiri_engine.py): B plays for +45 / +15 / -15 / -45, the shape of Celestial points.
 MIKIRI_BOT = os.environ.get("MIKIRI_BOT", "B")
+_WARNED_NO_MIKIRI = False
 _MOD = None
 
 
@@ -127,16 +128,24 @@ def tutor_rank() -> int | None:
 
 
 def reviewer() -> str:
-    """Which Mortal reviews: ``policy`` or ``s42``. MORTAL_REVIEWER sets it. In a tutor sandbox it follows the player's
-    rank: below Celestial the earlier policy model, whose reward (3 / 1.5 / 0 / -4.5 by place) prices a fourth about
-    as Saint 3 and the Houou dans do; Celestials get Mortal-S42, whose reward (6 / 4 / 2 / 0) counts only the average
-    place, as Celestial points do (guide chapter 56). Elsewhere, S42."""
+    """Which model reviews: ``mikiri``, ``s42`` or ``policy``. MORTAL_REVIEWER sets it. In a tutor sandbox it follows
+    the player's rank: below Celestial the earlier policy model, whose reward (3 / 1.5 / 0 / -4.5 by place) prices a
+    fourth about as Saint 3 and the Houou dans do; Celestials get Mortal-S42, whose reward (6 / 4 / 2 / 0) counts only
+    the average place, as Celestial points do (guide chapter 56). Elsewhere Mikiri (bot ``MIKIRI_BOT``, default B)
+    since 17 December 2026 (analysis/mikiri-switch-2026-12-17.md), or S42 where Mikiri is not installed."""
     chosen = os.environ.get("MORTAL_REVIEWER", "").strip().lower()
     if chosen in ("policy", "s42", "mikiri"):
         return chosen
     rank = tutor_rank()
-    if rank is not None and rank < CELESTIAL:
-        return "policy"
+    if rank is not None:
+        return "policy" if rank < CELESTIAL else "s42"
+    import mikiri_engine
+    if mikiri_engine.installed(MIKIRI_BOT):
+        return "mikiri"
+    global _WARNED_NO_MIKIRI
+    if not _WARNED_NO_MIKIRI:
+        _WARNED_NO_MIKIRI = True
+        print(f"mortal_engines: Mikiri not found in {mikiri_engine.MIKIRI_DIR}, reviewing with Mortal-S42", file=sys.stderr)
     return "s42"
 
 

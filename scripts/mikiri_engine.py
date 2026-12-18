@@ -53,6 +53,13 @@ def library():
         return _LIB
 
 
+def installed(bot: str = DEFAULT_BOT) -> bool:
+    """Whether ``MIKIRI_DIR`` holds the library, its ``mikiri.json`` and the weights ``bot`` reads."""
+    name = {"darwin": "libmikiri_c.dylib", "win32": "mikiri_c.dll"}.get(sys.platform, "libmikiri_c.so")
+    return all(os.path.exists(os.path.join(MIKIRI_DIR, f))
+               for f in (name, "mikiri.json", WEIGHTS[weights_for(bot)]))
+
+
 def weights_for(bot: str) -> str:
     """The H bot reads the H weights; every other bot reads the main four-player model."""
     return "H" if bot == "H" else "main"

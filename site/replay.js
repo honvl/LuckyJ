@@ -2,7 +2,7 @@
  * Replays: Honver's Mahjong Soul games, played back on this site.
  *
  * replay.html?g=<uuid> steps through site/replays/<uuid>.json (built by scripts/build_replays.py):
- * each hand as an ordered event stream, and at each of Honver's decisions Mortal's (the model is named per game in replays/index.json)
+ * each hand as an ordered event stream, and at each of Honver's decisions the reviewing model's (Mortal or Mikiri, named per game in replays/index.json)
  * probability for every legal action. Without ?g= the page lists site/replays/index.json.
  *
  * Other parameters: h (hand index) and e (the event index of the step), which the page keeps up to
@@ -159,8 +159,8 @@
       <section class="replay-masthead">
         <p class="guide-eyebrow">Replays &#183; ${games.length} Jade South games since ${escapeHtml(dateText(first?.date, false))}</p>
         <h1>Your games, replayed here.</h1>
-        <p class="standfirst">Each game opens here with all four hands face up and Mortal's rating of every choice you made. The links under the guide's tables open the hand at the turn they discuss.</p>
-        <p class="replay-masthead-note">Across these games you played Mortal's first choice on ${whole.format(matched)} of ${whole.format(turns)} turns (${turns ? Math.round((100 * matched) / turns) : 0}%). A flagged choice is one Mortal gives under 5%.</p>
+        <p class="standfirst">Each game opens here with all four hands face up and an AI's rating of every choice you made: Mikiri for games added from 17 December 2026, Mortal before that. The links under the guide's tables open the hand at the turn they discuss.</p>
+        <p class="replay-masthead-note">Across these games you played the AI's first choice on ${whole.format(matched)} of ${whole.format(turns)} turns (${turns ? Math.round((100 * matched) / turns) : 0}%). A flagged choice is one the AI gives under 5%.</p>
       </section>
       <div class="replay-games-scroll">
         <table class="replay-games">
@@ -170,8 +170,8 @@
               <th scope="col">Place</th>
               <th scope="col">Score</th>
               <th scope="col" class="replay-games-num replay-games-hands">Hands</th>
-              <th scope="col" class="replay-games-num"><abbr title="Turns where you played Mortal's first choice">Mortal's pick</abbr></th>
-              <th scope="col" class="replay-games-num"><abbr title="Choices Mortal gives under 5%">Flagged</abbr></th>
+              <th scope="col" class="replay-games-num"><abbr title="Turns where you played the AI's first choice">AI's pick</abbr></th>
+              <th scope="col" class="replay-games-num"><abbr title="Choices the AI gives under 5%">Flagged</abbr></th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>
@@ -421,7 +421,7 @@
         fill.style.setProperty("--p", String(Math.max(p / best, p > 0 ? 0.04 : 0)));
         if (tile === top) fill.className = "is-top";
         else if (tile === decision.you) fill.className = "is-you";
-        cell.title = `${tileName(tile)}: Mortal ${pctText(p)}`;
+        cell.title = `${tileName(tile)}: ${aiName()} ${pctText(p)}`;
       }
       bar.append(fill);
       cell.prepend(bar);
@@ -441,7 +441,7 @@
     const topCell = probs.has(top) ? (top === decision.you ? youCell : pick(top, false)) : null;
     if (youCell && youCell === topCell) {
       youCell.classList.add("guide-better");
-      youCell.dataset.mark = "You and Mortal";
+      youCell.dataset.mark = `You and ${aiName()}`;
       return;
     }
     if (youCell) {
@@ -450,7 +450,7 @@
     }
     if (topCell) {
       topCell.classList.add("guide-better");
-      topCell.dataset.mark = "Mortal";
+      topCell.dataset.mark = aiName();
     }
   }
 
@@ -604,8 +604,8 @@
     const youP = probOf(decision, decision.you);
     const verdict =
       tier === "match"
-        ? `You played Mortal's first choice, ${actionWords(top, decision, hand)} at ${pctText(topP)}.`
-        : `Mortal puts ${actionWords(top, decision, hand)} first at ${pctText(topP)}. Your ${actionWords(
+        ? `You played ${aiName()}'s first choice, ${actionWords(top, decision, hand)} at ${pctText(topP)}.`
+        : `${aiName()} puts ${actionWords(top, decision, hand)} first at ${pctText(topP)}. Your ${actionWords(
             decision.you,
             decision,
             hand
@@ -622,7 +622,7 @@
       })
       .join("");
     block.innerHTML = `
-      <p class="replay-mortal-head"><span class="figure-label">Mortal &#183; ${own ? "your turn" : "call chance"}</span>${
+      <p class="replay-mortal-head"><span class="figure-label">${aiName()} &#183; ${own ? "your turn" : "call chance"}</span>${
         tier === "flag" ? '<span class="replay-flag">Under 5%</span>' : ""
       }</p>
       <p class="replay-verdict">${verdict}</p>
@@ -679,6 +679,18 @@
 
   // ------------------------------------------------------------------ one game: page
 
+  // The model that rated a game: Mikiri (Miai Mahjong by nanomena) for games added from 17 December 2026,
+  // Mortal before that. build_replays.py records it in each game file and in replays/index.json.
+  function aiName(game = view.game) {
+    return /^Mikiri/.test((game && game.model) || "") ? "Mikiri" : "Mortal";
+  }
+
+  function aiNote(game) {
+    return aiName(game) === "Mikiri"
+      ? 'Mikiri is the engine of <a href="https://riichi.miai.moe/">Miai Mahjong by nanomena</a>, a mahjong AI trained by self-play. These numbers come from its four-player model, the one the playbook uses for its cross-checks since 17 December 2026, run over each of your games.'
+      : "Mortal is an open-source mahjong AI. These numbers come from the Mortal weights the playbook used for its cross-checks when this game was added, run over each of your games.";
+  }
+
   function renderGameShell(game) {
     const hero = game.hero;
     const summary = gameSummary(game);
@@ -729,9 +741,9 @@
       </figure>
       <section class="replay-review" aria-labelledby="replay-review-title">
         <h2 id="replay-review-title">Flagged choices in this game</h2>
-        <p class="replay-review-note">Mortal is an open-source mahjong AI. These numbers come from the Mortal weights the playbook uses for its cross-checks, run over each of your games. A percentage is how often Mortal would make that play at that moment, and a flagged choice is one it gives under 5%.${
+        <p class="replay-review-note">${aiNote(game)} A percentage is how often ${aiName()} would make that play at that moment, and a flagged choice is one it gives under 5%.${
           isWeighted(game)
-            ? " The list starts with the costliest: how strongly Mortal prefers its own play, multiplied by a weight for the moment. The weight rises with each discard, as your hand nears tenpai, and when an opponent has called twice or declared riichi."
+            ? ` The list starts with the costliest: how strongly ${aiName()} prefers its own play, multiplied by a weight for the moment. The weight rises with each discard, as your hand nears tenpai, and when an opponent has called twice or declared riichi.`
             : ""
         } Use it to find turns worth a second look. The guide's chapters measure you against LuckyJ.</p>
         <ol class="replay-review-list"></ol>
@@ -767,7 +779,7 @@
       }
     }
     if (!turns) return "";
-    return `You played Mortal's first choice on ${turnsMatched} of ${turns} turns (${Math.round(
+    return `You played ${aiName()}'s first choice on ${turnsMatched} of ${turns} turns (${Math.round(
       (100 * turnsMatched) / turns
     )}%) and ${callsMatched} of ${calls} call chances. ${flags ? `${flags} choice${flags === 1 ? "" : "s"} under 5% ${flags === 1 ? "is" : "are"} flagged.` : "No choice fell under 5%."}`;
   }
@@ -795,7 +807,7 @@
               moment ? `<span class="replay-review-moment">${escapeHtml(moment)}</span>` : ""
             }</span>
             <span class="replay-review-you">You: ${actionWords(d.you, d, hand)} ${pctText(probOf(d, d.you))}</span>
-            <span class="replay-review-top">Mortal: ${actionWords(d.p[0][0], d, hand)} ${pctText(d.p[0][1])}</span>
+            <span class="replay-review-top">${aiName()}: ${actionWords(d.p[0][0], d, hand)} ${pctText(d.p[0][1])}</span>
           </button></li>`;
     });
     list.innerHTML = items.length ? items.join("") : '<li class="replay-review-empty">No choice in this game fell under 5%.</li>';
@@ -830,7 +842,7 @@
         const own = hand.ev[d.i][1] === hero;
         const tier = tierOf(d);
         const label = `${own ? `Your turn ${view.turns[d.i]}` : "Call chance"}: ${
-          tier === "match" ? "Mortal's first choice" : `Mortal gives your choice ${pctText(probOf(d, d.you))}`
+          tier === "match" ? `${aiName()}'s first choice` : `${aiName()} gives your choice ${pctText(probOf(d, d.you))}`
         }`;
         return `<button type="button" class="replay-tick tier-${tier}${own ? "" : " is-call"}" data-stop="${stopIndex}" title="${escapeHtml(
           label

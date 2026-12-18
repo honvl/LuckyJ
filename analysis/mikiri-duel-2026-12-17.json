@@ -1,0 +1,94 @@
+{
+ "champion": "kit/q/s42-inference.pth",
+ "challengers": {
+  "mikB": {
+   "hanchan": 4000,
+   "rates": [
+    0.276,
+    0.2685,
+    0.2472,
+    0.2082
+   ],
+   "avg_rank": 2.3878,
+   "avg_rank_ci": [
+    2.3588,
+    2.418
+   ],
+   "avg_pt": 8.81,
+   "avg_pt_ci": [
+    6.43,
+    11.25
+   ]
+  },
+  "mikC": {
+   "hanchan": 4000,
+   "rates": [
+    0.2497,
+    0.2677,
+    0.2863,
+    0.1963
+   ],
+   "avg_rank": 2.429,
+   "avg_rank_ci": [
+    2.401,
+    2.459
+   ],
+   "avg_pt": 8.03,
+   "avg_pt_ci": [
+    5.86,
+    10.28
+   ]
+  },
+  "mikH": {
+   "hanchan": 4000,
+   "rates": [
+    0.2582,
+    0.2657,
+    0.2838,
+    0.1923
+   ],
+   "avg_rank": 2.41,
+   "avg_rank_ci": [
+    2.3812,
+    2.439
+   ],
+   "avg_pt": 9.25,
+   "avg_pt_ci": [
+    7.08,
+    11.28
+   ]
+  }
+ },
+ "paired": [
+  {
+   "a": "mikB",
+   "b": "mikC",
+   "hanchan_each": 4000,
+   "avg_rank_a_minus_b": -0.0412,
+   "ci": [
+    -0.0743,
+    -0.008
+   ]
+  },
+  {
+   "a": "mikB",
+   "b": "mikH",
+   "hanchan_each": 4000,
+   "avg_rank_a_minus_b": -0.0223,
+   "ci": [
+    -0.056,
+    0.0113
+   ]
+  },
+  {
+   "a": "mikC",
+   "b": "mikH",
+   "hanchan_each": 4000,
+   "avg_rank_a_minus_b": 0.019,
+   "ci": [
+    -0.009,
+    0.0467
+   ]
+  }
+ ]
+}
