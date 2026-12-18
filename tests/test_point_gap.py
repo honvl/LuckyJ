@@ -97,7 +97,7 @@ class TheChapterTests(unittest.TestCase):
                        "2,448 above its humans", "from 4,257 to 1,221", "35.3 rank points a game and then 10.1", "error of 1,282", "two thirds",
                        "36.8% of those tenpais", "47.2%", "39.7% of your wins carried a shape yaku against 54.9%", "1.3% of your wins, now 10.5%", "7.1%", "75.4% of the time",
                        "74.2%", "4.92 live tiles", "4.98", "7,597 against 8,366", "error of 341", "9,587 against 9,524", "23.8% against 28.1%", "248 points less",
-                       "error of 155", "1,322 points a game, 11.0 rank points", "error of 824", "68,200 points over 67 games", "1,018 a game and 8.4 rank points",
+                       "error of 155", "1,322 points a game, 11.0 rank points", "error of 824", "148,200 points over 67 games", "2,212 a game and 18.4 rank points",
                        "18,000", "4,000/8,000", "60 more games", "5,964 (36 wins)", "7,676 (245)", "4 han or more without the riichi", "1,274", "1,307"):
             self.assertIn(phrase, text, phrase)
 
@@ -123,6 +123,15 @@ class TheChapterTests(unittest.TestCase):
             self.assertNotIn("—", section(lang))
         self.assertNotIn("Of course", section("en"))
         self.assertLessEqual(len(re.findall(r"\bnot [a-z ]+, it is\b|\bis not [a-z ]+\. It is\b", prose("en"))), 1)
+
+
+class TheRebuildTests(unittest.TestCase):
+    def test_the_sentence_from_the_reviewer_is_marked(self):
+        for lang in PAGES:
+            text = section(lang, "point-gap")
+            self.assertEqual(text.count('<mark id="fix-47-mikiri-1" class="guide-changed">'), 1, lang)
+            self.assertEqual(text.count('<p class="guide-rebuilt" id="mikiri-point-gap">'), 1, lang)
+        self.assertIn("sixteen cuts", prose("en", section("en", "point-gap")))
 
 
 class TheCorrectionTests(unittest.TestCase):

@@ -15,9 +15,9 @@ When two different discards both leave seven pairs and a single, the moment is a
 the player kept, and whether it declared riichi.
 
 ``report`` turns those rows into the chapter's figures, and adds the three hands of the user's 15 October games the
-chapter walks through (``cases``): the seven-pairs hands of the 100-point game (Mortal's riichi and waits at each turn,
+chapter walks through (``cases``): the seven-pairs hands of the 100-point game (the reviewer's riichi and waits at each turn,
 and what the Hatsu and East did after) and the all-last tenpai of the first game with no yaku (the waits of each
-discard, the live tiles, who had thrown each tile, the winner's hand, Mortal's ratings).
+discard, the live tiles, who had thrown each tile, the winner's hand, the reviewer's ratings; Mikiri since 18 December).
 
 usage: mine_chiitoi_tanki.py compute YOUR_MANIFEST.json OUT.json
        mine_chiitoi_tanki.py report ROWS.json OUT.json

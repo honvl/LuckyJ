@@ -1,4 +1,4 @@
-"""Chapter 46 of the personal guide: why Mortal threw the 1p and the 2s.
+"""Chapter 46 of the personal guide: what Mikiri threw instead of the 1p and the 2s (Mortal threw the 1p and the 2s).
 
 Every figure the chapter cites comes from ``analysis/defense-spots-2026-10-19.json`` (``scripts/mine_defense_spots.py``).
 """
@@ -51,12 +51,13 @@ class TheOnePinTests(unittest.TestCase):
         self.assertEqual([t for t, x in c.items() if x["winning_tile"]], ["6m"])
         self.assertEqual([c[t]["labels"][0] for t in ("1p", "5p", "3s", "4s", "6m", "6p", "6s")],
                          ["live terminal", "half suji", "live 2-3-7-8", "half suji", "live 4-5-6", "half suji", "half suji"])
-        self.assertEqual(DATA["one_pin"]["candidates"][0]["tile"], "1p")  # the fewest ways is the tile Mortal throws
+        self.assertEqual(DATA["one_pin"]["candidates"][0]["tile"], "1p")  # the fewest ways is the tile Mortal threw; Mikiri throws the 5p
 
-    def test_mortal_with_and_without_the_riichi(self):
-        m = DATA["one_pin"]["mortal"]
-        self.assertEqual(m["the riichi, as played"][:2], [["1p", 0.996], ["5p", 0.003]])
-        self.assertEqual((m["no riichi"][0], m["no riichi"][2]), (["6s", 0.925], ["1p", 0.011]))
+    def test_mikiri_with_and_without_the_riichi(self):
+        m = DATA["one_pin"]["mortal"]  # the key keeps the name it had when Mortal's answers were stored
+        self.assertEqual(m["the riichi, as played"][:2], [["5p", 1.0], ["6s", 0.0]])
+        self.assertEqual(dict(map(tuple, m["the riichi, as played"]))["1p"], 0.0)
+        self.assertEqual(m["no riichi"][0], ["6s", 1.0])
 
     def test_every_discard_leaves_one_shanten(self):
         # checked by hand for the chapter: the 1p breaks a triplet and leaves the hand 1-shanten like the 6m
@@ -83,7 +84,29 @@ class TheSevenPinTests(unittest.TestCase):
         s = DATA["seven_pin"]
         self.assertEqual((s["round"], s["turn"], s["thrown"]), ("South 2-0", 15, "7s"))
         self.assertEqual((s["copies_seen"]["7p"], s["copies_seen"]["N"], s["copies_seen"]["7s"]), (4, 4, 1))
-        self.assertEqual(s["mortal"][:2], [["7p", 0.818], ["N", 0.119]])
+        self.assertEqual(s["mortal"][:2], [["N", 0.894], ["1m", 0.106]])
+        self.assertEqual(s["copies_seen"]["1m"], 4)
+
+    def test_mikiri_folds_a_step_further_than_the_7p(self):
+        # the N and the 1m leave 2-shanten; the 7p and the 7s leave 1-shanten
+        import json as _json
+        import tenhou_replay as tr
+        import review_win_speed as ws
+        from tenhou_replay import base, name
+
+        path = next((ROOT / "data/self_games/majsoul").glob("261008-6c28a9cb-*.json"))
+        meta = next(g for g in _json.loads((ROOT / "data/self_games/majsoul/index.json").read_text()) if g["file"].endswith(path.name))
+        for log in tr.load_logs(str(path)):
+            game = tr.replay(log)
+            if game["round_name"] != "South 2-0":
+                continue
+            e = [x for x in game["events"] if x["seat"] == meta["hero_seat"] and x.get("tile") is not None][-1]
+            hb = e["hand_before"]
+            shanten = {}
+            for t in {base(x) for x in hb}:
+                k = next(i for i, x in enumerate(hb) if base(x) == t)
+                shanten[name(t)] = ws.hand_shanten(hb[:k] + hb[k + 1:], e["meld_tiles"], e["closed"])
+            self.assertEqual((shanten["N"], shanten["1m"], shanten["7p"], shanten["7s"]), (2, 2, 1, 1))
 
 
 class TheTwoSouTests(unittest.TestCase):
@@ -93,21 +116,21 @@ class TheTwoSouTests(unittest.TestCase):
         self.assertEqual((s["riichi"]["0"]["wait"], s["riichi"]["3"]["wait"]), (["4s"], ["6m", "9m"]))
         self.assertEqual(s["hand"], ["4m", "5m", "7m", "7m", "9m", "3p", "4p", "2s", "3s", "6s", "6s"])
 
-    def test_counting_prefers_the_9m_where_mortal_takes_the_2s(self):
+    def test_counting_prefers_the_9m_where_mikiri_takes_the_3p(self):
         c = by_tile(DATA["two_sou"])
         self.assertEqual([(t, c[t]["total_ways"]) for t in ("9m", "3s", "3p", "2s")], [("9m", 24), ("3s", 25), ("3p", 31), ("2s", 34)])
         self.assertEqual([t for t, x in c.items() if x["winning_tile"]], ["9m"])
         self.assertEqual(c["3s"]["furiten_against"], [False, True])  # the right player had thrown a 3s
 
-    def test_mortal_changes_with_the_board(self):
-        m = DATA["two_sou"]["mortal"]
-        self.assertEqual(m["both riichis, as played"][:3], [["2s", 0.923], ["9m", 0.051], ["3s", 0.022]])
-        self.assertEqual(m["only the dealer (seat 0) in riichi"][0], ["9m", 0.999])
-        self.assertEqual(m["only seat 3 in riichi"][0], ["3s", 0.984])
-        self.assertEqual(m["no riichi"][0], ["9m", 0.974])
-        self.assertEqual(m["seat 3 never threw the 3s on turn 3"][:2], [["9m", 0.981], ["3p", 0.006]])
-        self.assertEqual(dict(map(tuple, m["seat 3 never threw the 3s on turn 3"]))["2s"], 0.004)
-        self.assertEqual(m["the dealer declared on a 5s, not the 1s"][0], ["2s", 0.995])
+    def test_mikiri_changes_with_the_board(self):
+        m = DATA["two_sou"]["mortal"]  # the key keeps the name it had when Mortal's answers were stored
+        self.assertEqual(m["both riichis, as played"][:3], [["3p", 0.979], ["3s", 0.018], ["9m", 0.002]])
+        self.assertEqual(dict(map(tuple, m["both riichis, as played"]))["2s"], 0.0)
+        self.assertEqual(m["only the dealer (seat 0) in riichi"][0], ["9m", 1.0])
+        self.assertEqual(m["only seat 3 in riichi"][:2], [["3s", 0.981], ["3p", 0.018]])
+        self.assertEqual(m["no riichi"][0], ["9m", 1.0])
+        self.assertEqual(m["seat 3 never threw the 3s on turn 3"][:2], [["3p", 0.969], ["9m", 0.031]])
+        self.assertEqual(m["the dealer declared on a 5s, not the 1s"][:2], [["2s", 0.935], ["3s", 0.065]])
 
 
 class TheDeadTileTests(unittest.TestCase):
@@ -135,9 +158,9 @@ class TheMinerTests(unittest.TestCase):
 class TheChapterTests(unittest.TestCase):
     def test_the_prose_carries_the_figures(self):
         text = prose("en")
-        for phrase in ("99.6%", "92.5%", "gives the 1.1%", "12,300", "1 3 is 3 ways", "has 15: 8 as a two-sided wait, 4 closed, 1 pair and 2 single", "11,600",
-                       "81.8%", "11.9%", "67 of your 3,295", "285 of LuckyJ s 16,224", "18 times in 67 (27%)", "71 in 211 (34%)", "342 in 996 (34%)", "126 in 285 (44%)",
-                       "92.3%", "5.1%", "2.2%", "99.9%", "98.4%", "97.4%", "98.1%", "0.4%", "99.5%", "fewest ways, 24", "with 25 and the", "with 34",
+        for phrase in ("at 100.0%", "gives the 0.0%", "12,300", "1 3 is 3 ways", "has 15: 8 as a two-sided wait, 4 closed, 1 pair and 2 single", "11,600",
+                       "89.4%", "10.6%", "2-shanten, where", "67 of your 3,295", "285 of LuckyJ s 16,224", "18 times in 67 (27%)", "71 in 211 (34%)", "342 in 996 (34%)", "126 in 285 (44%)",
+                       "97.9%", "1.8%", "0.2%", "100.0%", "98.1%", "96.9%", "93.5%", "6.5%", "0.0% to 93.5%", "fewest ways, 24", "with 25, the", "31 and the", "with 34",
                        "2-shanten", "1-shanten", "16 October", "7 October", "3 October"):
             self.assertIn(phrase, text, phrase)
 
@@ -156,6 +179,14 @@ class TheChapterTests(unittest.TestCase):
             self.assertEqual(links, want)
             for link in links:
                 self.assertTrue((ROOT / "site" / "replays" / f"{link.split('g=')[1].split('&')[0]}.json").exists(), link)
+
+    def test_the_marks_the_title_and_the_rebuilt_line(self):
+        for lang, title in (("en", "what Mikiri threw instead of the 1p and the 2s"), ("ja", "Mikiriが1pと2sの代わりに切った牌")):
+            page = PAGES[lang].read_text(encoding="utf-8")
+            text = section(lang)
+            self.assertEqual(len(re.findall(r'<mark id="fix-46-mikiri-[1-8]" class="guide-changed">', text)), 8, lang)
+            self.assertEqual(text.count('<p class="guide-rebuilt" id="mikiri-count-copies">'), 1, lang)
+            self.assertEqual(page.count(title), 3, lang)  # the chapter list, the previous chapter's link and the h3
 
     def test_the_voice(self):
         for lang in PAGES:

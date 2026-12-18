@@ -68,7 +68,7 @@ class TheCasesTests(unittest.TestCase):
         turn = e["turns"]["5"]
         self.assertEqual([(o["discard"], o["wait"], o["dora"], o["unseen"]) for o in turn["options"]],
                          [("6p", "Hatsu", False, 2), ("Hatsu", "6p", True, 3)])
-        self.assertEqual((turn["mortal"]["played"][0], turn["mortal"]["after_riichi"][0]), (["riichi", 0.995], ["6p", 0.771]))
+        self.assertEqual((turn["mortal"]["played"][0], turn["mortal"]["after_riichi"][0]), (["riichi", 0.932], ["6p", 1.0]))
         self.assertEqual((e["right_riichi_after_your_turn"], e["pushed_discards"], e["deal_in"]), (5, 8, {"turn": 13, "tile": "2m", "points": 5200}))
         self.assertEqual([(h["who"], h["turn"], h["kind"]) for h in e["hatsu_after_turn_5"]], [("across", 6, "discard"), ("you", 8, "your draw")])
 
@@ -76,8 +76,10 @@ class TheCasesTests(unittest.TestCase):
         s = DATA["cases"]["seven_pairs"]["South 1-0"]
         self.assertTrue(s["dealer"])
         t = s["turns"]
-        self.assertEqual([t[k]["mortal"]["played"][0] for k in ("5", "6", "7")], [["riichi", 0.945], ["riichi", 0.99], ["riichi", 0.763]])
-        self.assertEqual([t[k]["mortal"]["after_riichi"][0] for k in ("5", "6", "7")], [["3s", 0.998], ["2s", 0.968], ["2s", 0.715]])
+        # Mikiri stays dama at all three turns (its riichi is 2.6%, 0.4% and 0.1%); Mortal declared
+        self.assertEqual([t[k]["mortal"]["played"][0] for k in ("5", "6", "7")], [["3s", 0.974], ["E", 0.996], ["P", 0.999]])
+        self.assertEqual([dict(map(tuple, t[k]["mortal"]["played"]))["riichi"] for k in ("5", "6", "7")], [0.026, 0.004, 0.001])
+        self.assertEqual([t[k]["mortal"]["after_riichi"][0] for k in ("5", "6", "7")], [["3s", 1.0], ["2s", 0.983], ["2s", 0.997]])
         self.assertEqual([[(o["wait"], o["unseen"]) for o in t[k]["options"]] for k in ("6", "7")],
                          [[("East", 2), ("2s", 3)], [("Haku", 3), ("2s", 3)]])
         self.assertEqual((s["east_after_turn_6"], s["win"]), ([], {"points": 9600, "from": "left", "after_your_turn": 7}))
@@ -93,7 +95,7 @@ class TheCasesTests(unittest.TestCase):
         self.assertEqual([(d["tile"], d["drawn_and_thrown"]) for d in a["winner"]["last_discards"]],
                          [("7s", True), ("2s", True), ("6p", True), ("6p", True), ("1m", False)])
         self.assertEqual(a["others_calls"], {"right": 0, "across": 1, "left": 2})
-        self.assertEqual(a["mortal"], [["2p", 0.57], ["3p", 0.36], ["5p", 0.07]])
+        self.assertEqual(a["mortal"], [["3p", 0.99], ["5p", 0.01], ["2p", 0.0]])
         self.assertEqual(a["deal_in"], {"points": 7700, "tile": "2p", "final": 12900})
 
 
@@ -122,10 +124,10 @@ class TheChapterTests(unittest.TestCase):
         text = prose("en")
         for phrase in ("203 Jade games", "1,255 Tokujou games", "509 riichi hands", "15,838 points against 11,117", "0.7 times per 100 turns",
                        "2 times in 277 turns", "7.0 for a dragon or the round wind", "10.3", "6.4", "6 of its 8 wins",
-                       "10 of 18 hands", "40 of 49", "4 of 5", "99.5%", "77% of the time", "pushed 8 tiles", "5,200",
-                       "3 han, 3,200", "94.5%", "99.0%", "96.8%", "76.3%", "71.5%", "4 han and 9,600", "3 han and 4,800",
+                       "10 of 18 hands", "40 of 49", "4 of 5", "93.2%", "100.0% of the time", "pushed 8 tiles", "5,200",
+                       "3 han, 3,200", "97.4%", "2.6%", "99.6%", "99.9%", "98.3% and 99.7%", "4 han and 9,600", "3 han and 4,800",
                        "+5,579", "+1,608", "6 tiles left", "20,600", "16,100", "7,700", "12,900", "267 rank points",
-                       "57%", "36%", "7%", "across had 1, left 2"):
+                       "Mikiri throws the at 99%, the at 1% and the at 0%", "across had 1, left 2"):
             self.assertIn(phrase, text, phrase)
 
     def test_the_japanese_keeps_every_number(self):
@@ -143,6 +145,12 @@ class TheChapterTests(unittest.TestCase):
             self.assertEqual(links, want)
             for link in links:
                 self.assertTrue((ROOT / "site" / "replays" / f"{link.split('g=')[1].split('&')[0]}.json").exists(), link)
+
+    def test_the_marks_and_the_rebuilt_line(self):
+        for lang in PAGES:
+            text = section(lang)
+            self.assertEqual(len(re.findall(r'<mark id="fix-43-mikiri-[1-4]" class="guide-changed">', text)), 4, lang)
+            self.assertEqual(text.count('<p class="guide-rebuilt" id="mikiri-honor-wait">'), 1, lang)
 
     def test_the_voice(self):
         for lang in PAGES:
