@@ -1,4 +1,4 @@
-"""Chapter 29 of the personal guide: the ten newest games, their deal-ins sorted by Mortal, and the riichis.
+"""Chapter 29 of the personal guide: the ten newest games, their deal-ins sorted by Mikiri, and the riichis.
 
 Every figure the chapter cites comes from ``analysis/costly-run-2026-10-07.json``
 (``scripts/mine_costly_run.py``). The cards come from ``data/personal_guide_spots.json``.
@@ -46,35 +46,36 @@ class TheRunTests(unittest.TestCase):
         # 19 deal-ins in 110 hands where the earlier rate gives about 12
         self.assertEqual((recent["dealt_in"], round(recent["hands"] * before["deal_in_rate"])), (19, 12))
 
-    def test_mortal_agreed_as_ever(self):
+    def test_mikiri_agreed_as_ever(self):
         before, recent = DATA["mortal"]["before"], DATA["mortal"]["recent"]
         self.assertEqual((recent["discards"], recent["matched"], before["discards"], before["matched"]),
-                         (1241, 927, 19486, 14284))
+                         (1241, 834, 19486, 12477))
         self.assertEqual((pct(recent["matched"] / recent["discards"]), pct(before["matched"] / before["discards"])),
-                         ("74.7%", "73.3%"))
+                         ("67.2%", "64.0%"))
         self.assertEqual((recent["calls"], recent["calls_matched"], before["calls"], before["calls_matched"]),
-                         (345, 322, 5431, 5048))
+                         (345, 325, 5431, 4970))
         riichis = DATA["riichis"]
-        self.assertEqual((riichis["count"], riichis["mortal_low"]), (24, 2))
-        self.assertGreater(riichis["lowest_agreed"], 0.91)
+        self.assertEqual((riichis["count"], riichis["mortal_low"]), (24, 4))
+        self.assertGreater(riichis["lowest_agreed"], 0.94)
 
     def test_the_deal_ins(self):
         s = DATA["deal_in_summary"]
-        self.assertEqual((s["total"], s["mortal_half"], s["mortal_low"]), (19, 12, 6))
-        self.assertEqual((s["big"], s["big_mortal_half"], s["big_mortal_low"], s["big_low_paid"]), (10, 5, 5, 60500))
-        self.assertEqual(round(100 * s["big_mortal_half"] / DATA["hands"]["recent"]["hands"], 1), 4.5)
+        self.assertEqual((s["total"], s["mortal_half"], s["mortal_low"]), (19, 10, 9))
+        self.assertEqual((s["big"], s["big_mortal_half"], s["big_mortal_low"], s["big_low_paid"]), (10, 3, 7, 75900))
+        self.assertEqual(round(100 * s["big_mortal_half"] / DATA["hands"]["recent"]["hands"], 1), 2.7)
         low_big = sorted(d["paid"] for d in DATA["deal_ins"] if d["paid"] >= 7000 and d["mortal"] < 0.25)
-        self.assertEqual(low_big, [11600, 12000, 12300, 12300, 12300])
-        # the small one the chapter explains without a card: 5 October, East 4-1, the live chun
-        small = [d for d in DATA["deal_ins"] if d["mortal"] < 0.25 and d["paid"] < 7000]
-        self.assertEqual([(d["round"], d["tile"], d["paid"]) for d in small], [("East 4-1", "C", 2900)])
-        self.assertLess(small[0]["mortal"], 0.01)
+        self.assertEqual(low_big, [7700, 7700, 11600, 12000, 12300, 12300, 12300])
+        # the two small ones: a 1,000 4s and a riichi for 2,900; the 5 October live chun (2,900) is Mikiri's own play now
+        small = sorted((d["round"], d["tile"], d["paid"]) for d in DATA["deal_ins"] if d["mortal"] < 0.25 and d["paid"] < 7000)
+        self.assertEqual(small, [("East 2-0", "4s", 1000), ("South 1-1", "6p", 2900)])
+        chun = [d for d in DATA["deal_ins"] if (d["round"], d["tile"]) == ("East 4-1", "C") and d["paid"] == 2900][0]
+        self.assertGreater(chun["mortal"], 0.99)
 
     def test_the_riichis_mortal_would_not_declare(self):
         low, agreed = (DATA["riichi_outcomes_since_january"][k] for k in ("mortal_low", "mortal_agreed"))
-        self.assertEqual((low["riichis"], low["won"], low["dealt"], low["into_a_riichi"]), (32, 5, 9, 14))
-        self.assertEqual((agreed["riichis"], agreed["won"], agreed["dealt"], agreed["into_a_riichi"]), (322, 163, 35, 46))
-        self.assertEqual((round(low["average_turn"], 1), round(agreed["average_turn"], 1)), (9.9, 8.4))
+        self.assertEqual((low["riichis"], low["won"], low["dealt"], low["into_a_riichi"]), (90, 32, 17, 25))
+        self.assertEqual((agreed["riichis"], agreed["won"], agreed["dealt"], agreed["into_a_riichi"]), (264, 136, 27, 35))
+        self.assertEqual((round(low["average_turn"], 1), round(agreed["average_turn"], 1)), (9.3, 8.3))
         self.assertEqual(low["riichis"] + agreed["riichis"], 354)
 
 
@@ -97,8 +98,8 @@ class TheCardsTests(unittest.TestCase):
         for lang, page in PAGES.items():
             text = section(lang)
             self.assertIn('data-guide-examples="costly-run"', text, lang)
-            self.assertIn("60,500", text, lang)
-            for fragment in ("22", "24", "32", "354", "163", "322", "1,241", "19,486", "5,777", "7,317"):
+            self.assertIn("75,900", text, lang)
+            for fragment in ("20", "24", "90", "354", "163", "264", "1,241", "19,486", "5,777", "7,317", "18.9"):
                 self.assertIn(fragment, text, (lang, fragment))
             self.assertIn('href="#plateau"', text, lang)
             self.assertIn('id="costly-run"', page.read_text(encoding="utf-8"), lang)
@@ -108,7 +109,7 @@ class TheCardsTests(unittest.TestCase):
             text = page.read_text(encoding="utf-8")
             # news, list, previous chapter's next link, and the pointer back from chapter 31
             self.assertEqual(len(re.findall(r'href="#costly-run"', text)), 4, lang)
-            for fix in ("fix-29-riichis", "fix-29-count", "fix-29-declined", "fix-29-rule"):
+            for fix in ("fix-29-riichis", "fix-29-count", "fix-29-declined", "fix-29-rule", "fix-29-mikiri-1", "fix-29-mikiri-2", "fix-29-mikiri-3", "fix-29-mikiri-4", "fix-29-mikiri-5", "fix-29-mikiri-6", "fix-29-mikiri-7"):
                 self.assertEqual(text.count(f'id="{fix}"'), 1, (lang, fix))
 
 

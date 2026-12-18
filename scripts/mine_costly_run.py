@@ -3,11 +3,11 @@
 
 The window is the user's ten newest games when the chapter was written, 3 October 14:11 to 7 October
 15:27. It is compared with the 163 games before it, and with LuckyJ's 1,079 Tokujou games for the hand
-columns. Mortal's ratings are the ones stored in ``site/replays/*.json``.
+columns. Mikiri's ratings are the ones stored in ``site/replays/*.json``.
 
-For each deal-in the rating is the probability Mortal gave the user's own choice: the discard that was
+For each deal-in the rating is the probability Mikiri gave the user's own choice: the discard that was
 ronned, or, when the user was already in riichi, the riichi declaration that took the choice away (a
-riichi turn shows Mortal's weight on ``riichi`` against cutting the tile).
+riichi turn shows Mikiri's weight on ``riichi`` against cutting the tile).
 
 Run it from the repo root with the project venv (it has ``mahjong`` and ``libriichi``)::
 
@@ -114,7 +114,7 @@ def deal_ins_and_riichis(replay_games: list[dict]) -> tuple[list[dict], list[dic
 
 
 def riichi_outcomes(replay_games: list[dict]) -> dict:
-    """Every riichi the user declared in the replays, split by Mortal's weight on declaring it, with the hand's result."""
+    """Every riichi the user declared in the replays, split by Mikiri's weight on declaring it, with the hand's result."""
     rows = []
     for g in replay_games:
         d = json.loads((REPLAYS / f"{g['id']}.json").read_text(encoding="utf-8"))

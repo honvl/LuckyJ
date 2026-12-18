@@ -47,7 +47,7 @@ class TheFiguresTests(unittest.TestCase):
         rank = DATA["rank_points"]
         self.assertEqual((rank["before_new"], rank["after_new"], rank["change"]), (5805, 5996, 191))
         m = DATA["mortal"]
-        self.assertEqual((round(100 * m["matched"] / m["discards"], 1), m["discards"], m["calls_matched"], m["calls"]), (73.0, 2101, 556, 591))
+        self.assertEqual((round(100 * m["matched"] / m["discards"], 1), m["discards"], m["calls_matched"], m["calls"]), (63.4, 2101, 556, 591))
 
     def test_the_three_tests(self):
         r = DATA["riichi"]
@@ -70,29 +70,39 @@ class TheFiguresTests(unittest.TestCase):
 
     def test_the_deal_ins(self):
         s = DATA["deal_in_summary"]
-        self.assertEqual((s["total"], s["mortal_half"], s["mortal_low"], s["paid"]), (19, 13, 6, 89400))
+        self.assertEqual((s["total"], s["mortal_half"], s["mortal_low"], s["paid"]), (19, 7, 10, 89400))
         deals = {(d["game"][:15], d["round"]): d for d in DATA["deal_ins"]}
-        slips = [deals[("261008-d9f44c77", "East 3-0")], deals[("261010-6323aa6f", "South 1-0")]]
-        self.assertEqual(sum(d["paid"] for d in slips), 4600)
-        self.assertEqual([d["mortal_top"][0][0] for d in slips], ["1s", "7s"])
+        # the first card: a suji where a genbutsu kept the same hand; Mikiri cut the safe 3p, never the 1m
+        suji = deals[("261008-d9f44c77", "East 3-0")]
+        self.assertEqual((suji["paid"], suji["mortal_top"][0][0], round(100 * suji["mortal_top"][0][1])), (2600, "3p", 81))
+        # the second card: the live north, which Mikiri threw too (LuckyJ's line alone makes it a card)
+        north = deals[("261010-6323aa6f", "South 1-0")]
+        self.assertEqual((north["paid"], north["mortal_top"][0][0], north["mortal"] > 0.99), (2000, "N", True))
+        self.assertEqual(suji["paid"] + north["paid"], 4600)
         near = deals[("261010-201c40e5", "East 3-1")]
-        self.assertEqual((near["tile"], near["paid"], near["mortal_top"][0], round(100 * near["mortal"])), ("4m", 2300, ["8p", 0.723], 3))
+        self.assertEqual((near["tile"], near["paid"], near["mortal_top"][0], round(100 * near["mortal"])), ("4m", 2300, ["4m", 0.378], 38))
+        self.assertLess(dict(near["mortal_top"]).get("8p", 0.0), 0.02)
         today = [d for d in DATA["deal_ins"] if d["date"].startswith("2026-10-10 14:")]
         self.assertEqual((len(today), sum(d["paid"] for d in today)), (5, 28900))
-        self.assertTrue(all(d["mortal"] >= 0.5 for d in today))
+        self.assertEqual(sum(1 for d in today if d["mortal"] >= 0.5), 2)
         hatsu = deals[("261011-285cf167", "East 4-2")]
-        self.assertEqual([t for t, _ in hatsu["mortal_top"][:2]], ["F", "8s"])
-        self.assertEqual((round(100 * hatsu["mortal"]), round(100 * hatsu["mortal_top"][1][1])), (58, 41))
+        self.assertEqual([t for t, _ in hatsu["mortal_top"][:2]], ["8s", "F"])
+        self.assertEqual((round(100 * hatsu["mortal"]), round(100 * hatsu["mortal_top"][0][1])), (0, 100))
+        # between 25% and 50%: the 4m and the 1m pushed into the dealer's riichi
+        self.assertEqual(sorted(round(100 * d["mortal"]) for d in DATA["deal_ins"] if 0.25 <= d["mortal"] < 0.5), [38, 39])
+        # ten under 25%: the other eight cost 33,100 beside the 1m (2,600) and the F (8,600)
+        low = [d for d in DATA["deal_ins"] if d["mortal"] < 0.25]
+        self.assertEqual((len(low), sum(d["paid"] for d in low)), (10, 44300))
 
 
 class TheChapterTests(unittest.TestCase):
     def test_the_prose_carries_the_figures(self):
         text = prose("en")
         for phrase in ("10.6% of your hands", "10.9% before", "10.3%", "4 firsts, 3 seconds, 7 thirds and 2 fourths",
-                       "+190 rank points", "5,800 to 6,000", "28,900", "73.0% of 2,101 turns", "556 of 591", "37 wins",
+                       "+190 rank points", "5,800 to 6,000", "28,900", "63.4% of 2,101 turns", "556 of 591", "37 wins",
                        "about 41", "6,719", "8.6% of those turns", "twice in 373 discards", "14 of 107", "8.5%",
-                       "2.95 against 3.03", "13 were choices", "4,600 points", "72% to your 3%", "2,300", "7,700",
-                       "98%", "8,000", "96%", "179", "389", "24,560", "1,255", "78 from a far hand", "43 from one-shanten",
+                       "2.95 against 3.03", "7 were choices", "33,100 points", "72% to your 3%", "2,300", "7,700",
+                       "98%", "8,000", "39%", "179", "389", "24,560", "1,255", "78 from a far hand", "43 from one-shanten",
                        "6,668"):
             self.assertIn(phrase, text, phrase)
 
