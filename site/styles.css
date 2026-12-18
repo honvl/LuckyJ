@@ -3370,6 +3370,12 @@ html:lang(ja) :is(.timing-title, .timing-sub, .timing-legend, .timing-panel-titl
   background: color-mix(in srgb, var(--jade-mark) 45%, var(--plate));
 }
 
+.tier-figure .tier-dot.mik-c {
+  fill: color-mix(in srgb, var(--tier-ms) 45%, var(--plate));
+  stroke: var(--tier-ms);
+  stroke-width: 1.5;
+}
+
 .tier-figure .split-line {
   fill: none;
   stroke-width: 2.5;

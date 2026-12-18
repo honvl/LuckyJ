@@ -129,17 +129,32 @@ class EdgeSplitTests(unittest.TestCase):
             for number in ("15", "19%", "15.5", "13.3", "8.9", "7.7", "3.4", "0.9%", "30", "40"):
                 self.assertIn(number, text, f"{lang}: {number}")
 
-    def test_the_two_mortals(self):
+    def test_the_two_mikiri_bots(self):
+        mik = DATA["mikiri"]
+        b, c, h = mik["mikB"], mik["mikC"], mik["mikH"]
+        self.assertEqual((b["games"], b["shares"], b["lambda"], b["lambda_95"]), (4000, [0.276, 0.2685, 0.2472, 0.2082], 0.373, [-0.414, 0.991]))
+        self.assertEqual((c["games"], c["shares"], c["lambda"], c["lambda_95"]), (4000, [0.2497, 0.2677, 0.2863, 0.1963], -2.898, [-6.346, -1.262]))
+        self.assertEqual((h["lambda"], h["lambda_95"]), (-1.889, [-4.023, -0.829]))
+        self.assertEqual((b["mean_place"], c["mean_place"]), (2.388, 2.429))
+        # bot C's edge is all fourths: it sits past the Jade split, and bot B's range holds both splits
+        self.assertLess(c["lambda_95"][1], 0)
+        self.assertLess(b["lambda_95"][0], 0)
+        self.assertGreater(b["lambda_95"][1], 0.9)
+        self.assertEqual((b["saint3_points_a_game"], c["saint3_points_a_game"]), ({"mean": -1.88, "se": 2.37}, {"mean": -2.82, "se": 2.29}))
+        self.assertEqual((b["celestial_points_a_game"], c["celestial_points_a_game"]), ({"mean": 3.81, "se": 0.59}, {"mean": 2.31, "se": 0.58}))
+        # the history: Mortal-S42 against three earlier Mortals stays in the file
         s42 = DATA["s42"]
-        self.assertEqual((s42["games"], s42["shares"], s42["lambda"], s42["lambda_95"]),
-                         (8000, [0.2745, 0.246, 0.2264, 0.2531], 4.261, [2.717, 9.056]))
-        self.assertGreater(s42["lambda_95"][0], 1)  # past even, not toward fewer fourths
+        self.assertEqual((s42["games"], s42["lambda"], s42["lambda_95"]), (8000, 4.261, [2.717, 9.056]))
         for lang in PAGES:
             page = PAGES[lang].read_text(encoding="utf-8")
             self.assertEqual(page.count('<mark id="add-56-mortal" class="guide-changed">'), 1)
+            self.assertEqual(page.count('<mark id="fix-56-mikiri-1" class="guide-changed">'), 1)
             self.assertIn('href="#add-56-mortal"', page)
+            self.assertEqual(page.count('id="mikiri-edge-split"'), 1)
             text = prose(lang)
-            for number in ("8,000", "27.5%", "24.6%", "22.6%", "25.3%", "0.04", "4.3", "2.7", "9.1", "−4.5"):
+            for number in ("4,000", "27.6%", "26.9%", "24.7%", "20.8%", "2.388", "25.0%", "26.8%", "28.6%", "19.6%", "2.429",
+                           "0.37", "−0.41", "0.99", "−2.90", "−6.35", "−1.26", "−1.89", "−4.02", "−0.83", "0.041", "0.008", "0.074",
+                           "−1.9", "−2.8", "3.8", "2.3", "+45", "−45", "4.3", "2.7", "9.1"):
                 self.assertIn(number, text, f"{lang}: {number}")
 
     def test_the_voice(self):

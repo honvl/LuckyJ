@@ -65,28 +65,44 @@ class ThroneStrategyTests(unittest.TestCase):
 
     def test_the_pushes(self):
         pu, pl = DATA["pushes"], DATA["places"]
-        self.assertEqual((pu["throne"]["push"]["pct"], pu["jade_field"]["push"]["pct"], pu["you"]["push"]["pct"], pu["s42"]),
-                         (81.9, 80.6, 74.2, 77.7))
-        self.assertEqual((pl["3"]["you"]["pct"], pl["3"]["s42"], pl["3"]["celestials"]["pct"]), (62.9, 75.8, 86.0))
+        self.assertEqual((pu["throne"]["push"]["pct"], pu["jade_field"]["push"]["pct"], pu["you"]["push"]["pct"], pu["mik_b"], pu["mik_c"]),
+                         (81.9, 80.6, 74.2, 75.2, 69.3))
+        self.assertEqual(pu["s42"], 77.7)  # Mortal-S42 as first measured, kept in the file as history
+        self.assertEqual((pl["3"]["you"]["pct"], pl["3"]["mik_b"], pl["3"]["mik_c"], pl["3"]["celestials"]["pct"]), (62.9, 73.9, 65.0, 86.0))
+        # the prices alone move the push most in third (paired, the same spots under both bots)
+        gaps = {p: pl[p]["b_minus_c"]["mean"] for p in "1234"}
+        self.assertEqual(gaps, {"1": 5.2, "2": 5.1, "3": 9.0, "4": 4.0})
+        self.assertEqual(max(gaps, key=gaps.get), "3")
+        self.assertEqual(pl["3"]["b_minus_c"]["se"], 2.3)
         third = DATA["third_big"]
-        self.assertEqual((third["spots"], third["you"]["pct"], third["s42"], third["push_ev"]), (61, 73.8, 86.8, 2.52))
+        self.assertEqual((third["spots"], third["you"]["pct"], third["mik_b"], third["mik_c"], third["push_ev"]), (61, 73.8, 87.8, 82.7, 2.52))
         cells = {c["cell"]: c for c in DATA["cells"]}
         self.assertEqual([cells[k]["you"]["pct"] for k in ("4+ han, 4+ live", "3 han, 4+ live", "1-2 han, 3 or fewer live")],
                          [94.2, 90.8, 38.5])
+        self.assertEqual([(cells[k]["mik_b"], cells[k]["mik_c"]) for k in ("4+ han, 4+ live", "3 han, 4+ live", "4+ han, 3 or fewer live")],
+                         [(94.1, 89.0), (81.9, 79.6), (76.5, 66.6)])
+        self.assertLess(cells["4+ han, 3 or fewer live"]["mik_b"], cells["4+ han, 3 or fewer live"]["you"]["pct"])  # Mikiri does not back that push
         self.assertEqual((DATA["late_thin_pushes"]["won"]["pct"], DATA["late_thin_pushes"]["dealt"]["pct"]), (14.6, 25.1))
         for lang in PAGES:
             text = prose(lang)
-            for number in ("81.9%", "80.6%", "74.2%", "77.7%", "62.9%", "75.8%", "86.0%", "73.8%", "86.8%", "+2.5", "14.6%", "25.1%",
+            for number in ("81.9%", "80.6%", "74.2%", "75.2%", "69.3%", "62.9%", "73.9%", "65.0%", "86.0%", "73.8%", "87.8%", "82.7%", "9.0", "76.5%", "66.6%", "+2.5", "14.6%", "25.1%",
                            "94.2%", "90.8%", "38.5%"):
                 self.assertIn(number, text, f"{lang}: {number}")
 
     def test_the_two_hands(self):
         ex, fx = DATA["example"], DATA["fold_example"]
         self.assertEqual((ex["round"], ex["turn"], ex["place"], ex["han"], ex["live"]), ("South 3-2", 16, 3, 4, 6))
-        self.assertGreater(ex["s42_push"], 0.95)
+        self.assertGreater(ex["mik_b_push"], 0.999)
+        self.assertGreater(ex["mik_c_push"], 0.999)
         self.assertEqual((fx["round"], fx["turn"], fx["place"], fx["cut"], fx["keep"]), ("South 4-0", 15, 2, "8s", ["2m"]))
         # 2m was every opponent's winning tile, and the hand was 1 or 2 han
         self.assertTrue(all(o["tenpai"] and "2m" in o["waits"] for o in fx["opponents"]))
+        # Mikiri folds there with either bot (scripts/mikiri_worked_hands.py)
+        worked = json.loads((ROOT / "analysis" / "mikiri-worked-hands-2026-12-18.json").read_text(encoding="utf-8"))
+        for key in ("throne-strategy-fold", "throne-strategy-push"):
+            self.assertEqual({b: worked[key]["bots"][b]["top"][0][0] for b in "BC"},
+                             {"B": "8s", "C": "8s"} if key.endswith("fold") else {"B": "5pr", "C": "5pr"})
+            self.assertTrue(all(worked[key]["bots"][b]["top"][0][1] > 0.999 for b in "BC"))
         self.assertEqual(fx["hand"]["han"], [2, 1])
         for lang in PAGES:
             sec = section(lang)
@@ -102,6 +118,15 @@ class ThroneStrategyTests(unittest.TestCase):
             self.assertIn('href="#fix-54-stay"', page)
             self.assertEqual(page.count('<li class="is-correction"><span class="guide-news-date">23 Nov</span>')
                              + page.count('<li class="is-correction"><span class="guide-news-date">11月23日</span>'), 5)  # 53 corrected and added to, 54, 55 and 56 added to, the two Mortals
+
+    def test_the_marks_and_the_rebuilt_line(self):
+        for lang in PAGES:
+            page = PAGES[lang].read_text(encoding="utf-8")
+            for k in (1, 2, 3, 4):
+                self.assertEqual(page.count(f'<mark id="fix-55-mikiri-{k}" class="guide-changed">'), 1, f"{lang}: {k}")
+            self.assertEqual(page.count('id="mikiri-throne-strategy"'), 1)
+            self.assertNotIn("S42", section(lang))
+            self.assertNotIn("Mortal", section(lang))
 
     def test_the_voice(self):
         for lang in PAGES:

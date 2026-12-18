@@ -466,6 +466,158 @@
    ]
   }
  },
+ "mikiri": {
+  "mikB": {
+   "games": 4000,
+   "mean_place": 2.388,
+   "edge": 0.1122,
+   "shares": [
+    0.276,
+    0.2685,
+    0.2472,
+    0.2082
+   ],
+   "shares_se": [
+    0.0071,
+    0.007,
+    0.0068,
+    0.0064
+   ],
+   "if_jade_split": [
+    0.2728,
+    0.2664,
+    0.256,
+    0.2047
+   ],
+   "if_houou_split": [
+    0.2839,
+    0.2607,
+    0.2393,
+    0.2161
+   ],
+   "lambda": 0.373,
+   "lambda_se": 0.362,
+   "lambda_95": [
+    -0.414,
+    0.991
+   ],
+   "opponents": "three copies of Mortal-S42",
+   "payoff": [
+    45,
+    15,
+    -15,
+    -45
+   ],
+   "saint3_points_a_game": {
+    "mean": -1.88,
+    "se": 2.37
+   },
+   "celestial_points_a_game": {
+    "mean": 3.81,
+    "se": 0.59
+   }
+  },
+  "mikC": {
+   "games": 4000,
+   "mean_place": 2.429,
+   "edge": 0.071,
+   "shares": [
+    0.2497,
+    0.2677,
+    0.2863,
+    0.1963
+   ],
+   "shares_se": [
+    0.0068,
+    0.007,
+    0.0071,
+    0.0063
+   ],
+   "if_jade_split": [
+    0.2644,
+    0.2604,
+    0.2538,
+    0.2213
+   ],
+   "if_houou_split": [
+    0.2714,
+    0.2568,
+    0.2433,
+    0.2286
+   ],
+   "lambda": -2.898,
+   "lambda_se": 1.477,
+   "lambda_95": [
+    -6.346,
+    -1.262
+   ],
+   "opponents": "three copies of Mortal-S42",
+   "payoff": [
+    30,
+    15,
+    0,
+    -45
+   ],
+   "saint3_points_a_game": {
+    "mean": -2.82,
+    "se": 2.29
+   },
+   "celestial_points_a_game": {
+    "mean": 2.31,
+    "se": 0.58
+   }
+  },
+  "mikH": {
+   "games": 4000,
+   "mean_place": 2.41,
+   "edge": 0.09,
+   "shares": [
+    0.2582,
+    0.2657,
+    0.2838,
+    0.1923
+   ],
+   "shares_se": [
+    0.0069,
+    0.007,
+    0.0071,
+    0.0062
+   ],
+   "if_jade_split": [
+    0.2683,
+    0.2632,
+    0.2548,
+    0.2137
+   ],
+   "if_houou_split": [
+    0.2771,
+    0.2586,
+    0.2415,
+    0.2228
+   ],
+   "lambda": -1.889,
+   "lambda_se": 0.836,
+   "lambda_95": [
+    -4.023,
+    -0.829
+   ],
+   "opponents": "three copies of Mortal-S42",
+   "payoff": [
+    30,
+    15,
+    0,
+    -45
+   ],
+   "saint3_points_a_game": {
+    "mean": -0.61,
+    "se": 2.28
+   },
+   "celestial_points_a_game": {
+    "mean": 2.94,
+    "se": 0.58
+   }
+  }
+ },
  "eight_dan_holder_a": 0.034,
  "you_scale": {
   "mortal": 2.473,
