@@ -1720,3 +1720,97 @@ section.point {
     content-visibility: visible;
   }
 }
+
+/* Chapter 58's two charts: the early discards over the count of outside tiles in the hand
+   (scripts/build_early_discards.py). Vermilion is the player, jade LuckyJ, grey Mikiri; in the second chart
+   vermilion is an outside tile thrown and gold one kept, with LuckyJ's lines dashed. */
+.point .early-figure {
+  margin: 28px 0 8px;
+}
+
+.point .early-figure .timing-plate {
+  max-width: none;
+}
+
+.early-figure .ed-you { --ed: var(--verm); --ed-tip: var(--verm-felt); }
+.early-figure .ed-luckyj { --ed: var(--jade-mark); --ed-tip: #5fc49a; }
+.early-figure .ed-mikiri { --ed: #8b857b; --ed-tip: #c9c2b6; }
+.early-figure .ed-threw { --ed: var(--verm); --ed-tip: var(--verm-felt); }
+.early-figure .ed-kept { --ed: var(--gold); --ed-tip: #e2c27a; }
+
+.early-figure .ed-fit {
+  fill: none;
+  stroke: var(--ed);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.early-figure .ed-fit.is-lj {
+  stroke-width: 1.75;
+  stroke-dasharray: 5 4;
+}
+
+.early-figure .ed-band {
+  fill: var(--ed);
+  fill-opacity: 0.12;
+}
+
+.early-figure .ed-band.is-lj {
+  fill-opacity: 0.07;
+}
+
+.early-figure .ed-dot {
+  fill: var(--ed);
+  fill-opacity: 0.5;
+}
+
+.early-figure .ed-dot.is-lj {
+  fill: var(--plate);
+  fill-opacity: 1;
+  stroke: var(--ed);
+  stroke-width: 1.1;
+}
+
+.early-figure .timing-key:is(.ed-you, .ed-luckyj, .ed-mikiri, .ed-threw, .ed-kept)::before {
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ed);
+}
+
+.early-figure .timing-key.ed-dash::before {
+  width: 22px;
+  height: 0;
+  border-top: 2px dashed var(--ink-2, var(--muted));
+}
+
+.early-figure .timing-tip b:is(.ed-you, .ed-luckyj, .ed-mikiri, .ed-threw, .ed-kept)::before {
+  background: var(--ed-tip);
+}
+
+.early-figure .timing-tip b.is-lj::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--ed-tip);
+}
+
+.guide-data.early-kinds-table thead tr:first-child th[colspan] {
+  text-align: center;
+  border-bottom: 1px solid var(--hair);
+}
+
+.guide-data.is-text.early-walk-table td:first-child {
+  width: 4.2em;
+  white-space: nowrap;
+}
+
+.early-walk-table .early-walk-hand,
+.early-walk-table .early-walk-line {
+  display: block;
+}
+
+.early-walk-table .early-walk-line {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 0.92em;
+}

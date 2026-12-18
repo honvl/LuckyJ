@@ -140,12 +140,12 @@ class MikiriRebuildTests(unittest.TestCase):
             html = page(lang)
             self.assertIn('<li><a href="#mikiri-rebuild"><span class="contents-num">57</span>', html)
             news = html[html.index('id="whats-new"'):html.index("</aside>", html.index('id="whats-new"'))]
-            self.assertEqual(news.count('<a href="#mikiri-rebuild">'), 1)  # chapter 53's rebuild is the latest notice now
+            self.assertEqual(news.count('<a href="#mikiri-rebuild">'), 1)  # later notices sit above it now
             edge = html[html.index('<section class="point" id="edge-split">'):]
             edge = edge[:edge.index("</section>")]
             self.assertIn('<a href="#mikiri-rebuild">', edge)
-        self.assertIn("Fifty-seven chapters", page("en"))
-        self.assertIn("57の章", page("ja"))
+        self.assertIn("Fifty-eight chapters", page("en"))
+        self.assertIn("58の章", page("ja"))
 
 
 if __name__ == "__main__":

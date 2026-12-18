@@ -179,7 +179,9 @@ class TierRankingTests(unittest.TestCase):
             page = PAGES[lang].read_text(encoding="utf-8")
             self.assertEqual(page.count('<li class="is-latest">'), 1)
             self.assertEqual(page.count(latest), 1)  # the first notice stays in the list
-            newest = re.search(r'<li class="is-latest">.*?</li>', page, re.S).group(0)  # the rebuild with Mikiri, 18 December
+            news = page[page.index('id="whats-new"'):page.index("</aside>", page.index('id="whats-new"'))]
+            newest = next(item for item in re.findall(r"<li[^>]*>.*?</li>", news, re.S)  # the rebuild with Mikiri, 18 December
+                          if 'href="#fix-53-short"' in item)
             self.assertIn('<a href="#tier-ladder">', newest)
             for link in ('href="#fix-53-short"', 'href="#fix-56-mikiri-2"'):
                 self.assertIn(link, newest)
