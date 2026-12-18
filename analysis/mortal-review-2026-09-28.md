@@ -24,13 +24,13 @@ the contrast extractors (`mortal_lj.jsonl`, `calls.py`, `tenpai.py`).
 | Honver, discards, 7 games | 762 | 63.4% | 162 |
 | Honver, discards in the six deal-in hands | 60 | 56.7% | 17 |
 | Honver, call chances | 201 | 91.5% | 13 |
-| LuckyJ, discards, 1,079 Tokujou games | 52,082 | 74.5% | |
+| LuckyJ, discards, 1,079 Tokujou games | 127,050 | 74.4% | |
 | Humans at LuckyJ's tables, 60 seat-games | 6,359 | 58.5% | |
 
 As published with Mortal: 762 discards 73.0% (99 under 10%), 60 deal-in discards 63.3% (13), 201 call chances 93.0% (9),
 LuckyJ 72.6% of 127,059, the humans 68.3% of 382,042. Mikiri agrees with the player much less and with LuckyJ as often.
 The humans' figure rests on 60 seat-games: the three other seats of 20 Tokujou games (every 54th game of the 1,079,
-`mortal_run.py --hero-only` on a manifest of those seats); LuckyJ's own figure is 72.9% on those 20 games. The
+`mortal_run.py --hero-only` on a manifest of those seats); LuckyJ's own figure is 74.0% on those 20 games. The
 replays (68 hands) were rated by the same engine, so the figures for the 7 games and for LuckyJ share one model.
 
 Red and plain fives count as one tile.
@@ -95,11 +95,11 @@ the hand was the broken tenpai on turn 9. Chapter 15's paragraph, rule, evidence
 
 The reviewer is Mikiri (bot C, `scripts/mortal_engines.py`), not the earlier policy model. The seven games were replayed
 again with `scripts/mortal_hand_review.py` (68 hands, 762 discards, 201 call chances, the same counts as before); the
-LuckyJ figure is `scripts/contrast/mortal_run.py --hero-only` over the 1,079 Tokujou games (52,082 discards rated); the
+LuckyJ figure is `scripts/contrast/mortal_run.py --hero-only` over the 1,079 Tokujou games (127,050 discards rated); the
 humans' figure is the same run over 60 seat-games (every 54th game, the three seats that are not LuckyJ's). The pon and
 riichi baselines never used the reviewer and are unchanged.
 
-What changed: Mikiri agrees with Honver on 63.4% of the discards (Mortal 73.0%), LuckyJ 74.5%, the humans 58.5%, so Honver
+What changed: Mikiri agrees with Honver on 63.4% of the discards (Mortal 73.0%), LuckyJ 74.4%, the humans 58.5%, so Honver
 sits between the humans and LuckyJ and no longer as close as LuckyJ. Mikiri makes the 9m pon (100%) where Mortal passed
 it; the riichi on turn 11 is 0% (Mortal 8%), and Mikiri's fold is the drawn 4s, which the dealer had thrown, not the 7p.
 The other deal-in verdicts hold.
