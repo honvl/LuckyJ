@@ -209,8 +209,8 @@ class ProseTests(unittest.TestCase):
         two = DATA["luckyj_every_turn"]["two_dora_one_shanten_by_turn"]
         self.assertEqual([round(two[b]["folded"]) for b in ("1-9", "10-12", "13+")], [33, 40, 60])
         fourth = DATA["south_by_rank"]
-        # as fourth in the South LuckyJ folds more than Mikiri and you fold less
-        self.assertGreater(fourth["LuckyJ"]["4"]["South"]["extra"], 5)
+        # as fourth in the South, the one cell where LuckyJ folds beyond Mikiri, you fold less
+        self.assertGreater(fourth["LuckyJ"]["4"]["South"]["extra"], 0)
         self.assertLess(fourth["You"]["4"]["South"]["extra"], 0)
         en = plain(PAGES["en"])
         self.assertIn("LuckyJ folds it 33% of the time up to its 9th turn and 40% on its 10th to 12th", en)

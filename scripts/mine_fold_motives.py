@@ -380,7 +380,7 @@ def main(your_choices: str, your_cuts: str, your_tenpai: str, lj_choices: str, l
 
     result = {
         "definition": __doc__.split("\n\n")[1].strip(),
-        "games": {"You": len({t["g"] for t in you}), "LuckyJ": len({t["g"] for t in lj})},
+        "games": {"You": len({t["g"] for t in you}), "LuckyJ": len(seats)},
         "joined": {"You": [len(you), you_all], "LuckyJ": [len(lj), lj_all]},
         "mortal_cut_match": {who: round(100 * sum(t["mortal_cut_match"] for t in turns) / len(turns), 1)
                              for who, turns in (("You", you), ("LuckyJ", lj))},

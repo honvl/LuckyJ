@@ -10,49 +10,39 @@ measures what the user's extra folds follow, against LuckyJ's, with Mortal on th
 
 ## Rebuilt with Mikiri (18 December 2026)
 
-Everything below this section is the 29 September run with Mortal (the numbers in the old tables). The chapter now reads
-the same costly turns against Mikiri: your turns from the site's replays rated by Mikiri (bot C), LuckyJ's from
-`scripts/contrast/mortal_run.py --hero-only` run with Mikiri over LuckyJ's own seat (`tmp/mikiri/lj_hero.jsonl`). That
-file was still being written: this JSON uses the 404 of the 1,079 Tokujou games that were finished
-(4,207 of LuckyJ's 10,997 costly turns). Rerun the miner when the file is complete
-(command below) and `patch22.py`-style prose follows the JSON; LuckyJ's fold rates for the rule and the exception
-(`luckyj_every_turn`) count all 3,565 riichi turns and need no reviewer.
+Everything below this section is the 29 September run with Mortal. The chapter now reads the same costly turns against
+Mikiri: your turns from the site's replays rated by Mikiri (bot C), LuckyJ's from `scripts/contrast/mortal_run.py
+--hero-only` run with Mikiri over LuckyJ's own seat in all 1,079 Tokujou games (`tmp/mikiri/lj_hero_full.jsonl`;
+10,996 of its 10,997 costly turns joined). LuckyJ's own fold rates for the rule and the
+exception (`luckyj_every_turn`) count all 3,565 riichi turns and need no reviewer.
 
-The your-side baseline reproduces exactly: with the replays as committed (Mortal) the same code gives 53.8% vs 45.9%
-(+7.9) and the South split +5.1 → +11.3, the committed numbers. LuckyJ's side could not be reproduced (no saved Mortal
-run over its games); the rebuilt run is Mikiri only.
+Your side reproduces exactly with the replays as committed (Mortal): 53.8% vs 45.9% (+7.9), South split +5.1 → +11.3.
+LuckyJ's Mortal side could not be reproduced (no saved Mortal run over its games).
 
 Folded vs Mikiri's rate on the same turns (extra per 100, turns):
 
 | Costly turns | Who | Tenpai | 1-shanten | 2-shanten or worse | All |
 |---|---|---|---|---|---|
 | One riichi | You | 27.9% vs 30.0% (-2.1, 147) | 64.5% vs 59.0% (+5.5, 169) | 83.1% vs 80.9% (+2.2, 65) | 53.5% vs 51.6% (+2.0, 381) |
-| One riichi | LuckyJ | 17.7% vs 25.1% (-7.4, 508) | 54.6% vs 60.3% (-5.7, 632) | 82.1% vs 79.6% (+2.6, 280) | 46.8% vs 51.5% (-4.7, 1,420) |
+| One riichi | LuckyJ | 18.3% vs 25.4% (-7.0, 1,310) | 53.4% vs 60.8% (-7.3, 1,583) | 79.5% vs 78.1% (+1.3, 672) | 45.4% vs 51.0% (-5.6, 3,565) |
 | Callers | You | | | | 6.9% vs 7.0% (-0.2, 888) |
-| Callers | LuckyJ | | | | 5.8% vs 6.8% (-1.0, 2,787) |
+| Callers | LuckyJ | | | | 6.1% vs 6.9% (-0.8, 7,431) |
 
 Change in extra folds per 100 against one riichi, first situation → second (± one standard error):
 
 | Split | You | LuckyJ | Difference |
 |---|---|---|---|
-| the other hand is the dealer's | +2.5 → -0.1 (-2.6 ± 4.1) | -5.1 → -3.6 (+1.5 ± 2.1) | -4.1 ± 4.6 |
-| you dealt in on the hand before | +1.9 → +2.3 (+0.3 ± 4.6) | -5.0 → -1.7 (+3.3 ± 3.0) | -3.0 ± 5.5 |
-| the South round | +2.3 → +1.6 (-0.6 ± 4.5) | -4.7 → -4.6 (+0.2 ± 2.4) | -0.8 ± 5.1 |
-| two or more dora in your hand, against none | -0.9 → +3.2 (+4.1 ± 5.1) | -2.7 → -7.7 (-5.0 ± 2.6) | +9.1 ± 5.7 |
-| you are the dealer | +1.0 → +3.9 (+2.9 ± 5.1) | -3.9 → -6.6 (-2.7 ± 2.5) | +5.6 ± 5.7 |
+| the other hand is the dealer's | +2.5 → -0.1 (-2.6 ± 4.1) | -6.2 → -4.3 (+1.9 ± 1.4) | -4.5 ± 4.3 |
+| you dealt in on the hand before | +1.9 → +2.3 (+0.3 ± 4.5) | -5.8 → -3.6 (+2.2 ± 1.9) | -1.9 ± 4.9 |
+| the South round | +2.3 → +1.6 (-0.6 ± 4.7) | -5.3 → -6.0 (-0.7 ± 1.4) | +0.1 ± 4.9 |
+| two or more dora in your hand, against none | -0.9 → +3.2 (+4.1 ± 5.1) | -5.9 → -7.6 (-1.6 ± 1.6) | +5.7 ± 5.3 |
+| you are the dealer | +1.0 → +3.9 (+2.9 ± 5.0) | -4.2 → -9.5 (-5.3 ± 1.5) | +8.2 ± 5.2 |
 
-Riichi declared at the first closed tenpai (declared vs Mikiri's weight on riichi): You East 80.9% vs 59.2%,
-South 61.5% vs 52.0%; LuckyJ East 77.1% vs 68.4%, South 65.3% vs 54.2%.
-South against East, declared beyond Mikiri: you -12.3 ± 4.9, LuckyJ +2.4 ± 2.6, difference -14.7 ± 5.5.
+Riichi declared at the first closed tenpai (declared vs Mikiri's weight): You East 80.9% vs 59.2%, South 61.5% vs 52.0%; LuckyJ East 78.2% vs 68.7%, South 67.2% vs 56.6%. South against East, declared beyond Mikiri: you -12.3 ± 5.0, LuckyJ +1.0 ± 1.7, difference -13.3 ± 5.3.
 
-What changed against Mortal: your extra folds against one riichi fall from +7.9 to +2.0 per 100; the South
-split of the folds disappears (+6.3 ± 4.0 became -0.6 ± 4.5); the declarations still fall in
-the South (-9.8 ± 4.2 became -14.7 ± 5.5); the dora split stays weak
-(+7.3 ± 4.7 became +9.1 ± 5.7); LuckyJ folds 4.7 fewer than Mikiri (Mortal: 1.8 fewer).
-The two example turns of 8s and 3p now match Mikiri (98% and 88%); the 2p tenpai break does not (Mikiri 3m 99%).
+Against Mortal: your extra folds +7.9 → +2.0; South split of folds +6.3 → -0.6; declarations difference -9.8 → -13.3; dora difference +7.3 → +5.7 ± 5.3; seat difference +5.4 → +8.2 ± 5.2; LuckyJ -5.6 (Mortal -1.8). Fourth in the South: LuckyJ +3.6 (273 turns), you -4.8 (32).
 
-Reproduce (the old command with LJ_MORTAL = the hero-only Mikiri file):
-`.venv/bin/python scripts/mine_fold_motives.py OUT/choices_you.jsonl OUT/you.cuts.jsonl OUT/tenpai_you.jsonl OUT/choices_lj.jsonl OUT/lj.cuts.jsonl OUT/tenpai_lj.jsonl tmp/mikiri/lj_hero.jsonl LJ_TOKUJOU.json analysis/fold-motives-2026-09-29.json`
+Reproduce: `mine_fold_motives.py OUT/choices_you.jsonl OUT/you.cuts.jsonl OUT/tenpai_you.jsonl OUT/choices_lj.jsonl OUT/lj.cuts.jsonl OUT/tenpai_lj.jsonl tmp/mikiri/lj_hero_full.jsonl LJ_TOKUJOU.json analysis/fold-motives-2026-09-29.json`, then `tmp/mikiri/B22/patch22.py` and `build_fold_motives_figure.py`.
 
 ## Definition (as of 29 September, with Mortal)
 
