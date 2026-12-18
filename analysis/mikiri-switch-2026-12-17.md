@@ -77,12 +77,33 @@ policy head gives probabilities directly.
 - Riichi is one option in Mikiri (declare and discard together). The adapter reports it as Mortal's riichi action
   and gives the discard's split on the next step, as Mortal does.
 
+## The rebuild of 18 December
+
+The whole book was measured again with Mikiri (guide chapter 57, `mikiri-rebuild-2026-12-18.json`).
+
+- The bot follows the table: `mortal_engines.mikiri_bot(room)` gives bot C (+30 / +15 / 0 / -45, a costly fourth,
+  the shape of Saint 3 points and of Tenhou's) for Jade-room games and LuckyJ's Tokujou games, and bot B (even
+  steps, the shape of Celestial points) for Throne-room games. On 164 Jade games the two name the same first choice
+  on 93.8% of decisions.
+- All 379 replays were rated again; `site/replays/index.json` names the bot of each game.
+- LuckyJ's own seat in all 1,079 Tokujou games was rated with bot C (`scripts/contrast/mortal_run.py --hero-only`;
+  the rows stay local with the logs). Mikiri's first choice is LuckyJ's discard 74.2% of the time and it rates 6.9%
+  of LuckyJ's discards under 5%, against 63.9% and 14.9% for the player's 370 Jade games.
+- Every guide chapter that quoted Mortal opens with a line saying what changed and has its changed sentences
+  marked; the scripts were run again on the games each chapter used when it was written, with only the ratings
+  swapped. The playbook's cross-checks, commentary and open-callers section are Mikiri's as well.
+- Mikiri stays dama more than LuckyJ: it rates 15.6% of LuckyJ's own 2,170 riichis under 5%. Riichi rules keep
+  resting on LuckyJ's measured rates, and only a player's excess over LuckyJ's rate counts as a leak.
+- `mine_ladder_skill.py --mikiri BOT` and the `ladder-score` workflow (`model: mikiri:C`) score whole tables.
+
 ## What stays on the old models
 
-- Published replays: `build_replays.py` leaves a game that already has a replay alone and records the model in the
-  game file and in `site/replays/index.json`. New games get Mikiri.
-- Chapters 1 to 56 and their data files.
-- Scripts that name their model: `mine_importance.py` (S42), `mine_ladder_skill.py`, `mortal_two_models.py`.
+- Guide chapter 53 (the tier ladder) until its Houou scoring with Mikiri is finished.
+- Chapter 37's play-outs: Mortal played every seat as a simulator; only the reading of each fold is Mikiri's.
+- Two playbook figures measured on human seats (the 76.7% riichi preference and the lone-honor sentence of the
+  safe-tile timing section), labelled as the earlier reviewer's.
+- `analysis/whatif-2s-2026-10-03.*`, a Mortal simulation of the two-riichi card.
+- Scripts that name their model: `mine_importance.py` (S42), `mortal_two_models.py`.
 - The tutor's sandbox (closed since 11 December): below Celestial the earlier policy model, Celestials S42.
 
 ## Credit

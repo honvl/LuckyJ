@@ -423,6 +423,15 @@
   width: 40%;
 }
 
+/* Chapter 57's list of what changed in each chapter: a narrow chapter number, then two columns of words. */
+.guide-data.is-text.mikiri-changes-table td:first-child {
+  width: 3.2em;
+}
+
+.guide-data.is-text.mikiri-changes-table td:nth-child(2) {
+  width: 36%;
+}
+
 /* Chapter 19's worked river: short discard and tile columns, the counting column takes the room. */
 .guide-data.is-river th:first-child,
 .guide-data.is-river td:first-child {

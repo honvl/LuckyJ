@@ -172,16 +172,16 @@ class EdgeSplitTests(unittest.TestCase):
                              ("ja", '<a href="#edge-split">第56章は強さがどの順位に出るかを問う</a>')):
             page = PAGES[lang].read_text(encoding="utf-8")
             self.assertEqual(page.count('<li class="is-latest">'), 1)
-            first = page.index('<li class="is-latest">')
-            self.assertIn(latest, page[first:first + 300])
+            news = page[page.index('id="whats-new"'):page.index("</aside>", page.index('id="whats-new"'))]
+            self.assertIn(latest, news)  # the notice stays in the list; chapter 57's is the latest now
             self.assertEqual(page.count('<span class="contents-num">56</span>'), 1)
             self.assertIn('href="#edge-split"><span class="chapter-next-label">', page)
             self.assertIn("mine_edge_split.py", page)
             self.assertEqual(page.count('aria-label="After the chapters"') + page.count('aria-label="本編の後"'), 1)
             self.assertGreater(page.index('aria-label="After the chapters"' if lang == "en" else 'aria-label="本編の後"'),
                                page.index('id="edge-split"'))
-        self.assertIn("Fifty-six chapters", PAGES["en"].read_text(encoding="utf-8"))
-        self.assertIn("56の章", PAGES["ja"].read_text(encoding="utf-8"))
+        self.assertIn("Fifty-seven chapters", PAGES["en"].read_text(encoding="utf-8"))
+        self.assertIn("57の章", PAGES["ja"].read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
