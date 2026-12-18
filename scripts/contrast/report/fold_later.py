@@ -1,17 +1,20 @@
-"""Figures for chapter 16 of the personal guide: the Mortal disagreements that are Honver's and not LuckyJ's.
+"""Figures for chapter 16 of the personal guide: the Mikiri disagreements that are Honver's and not LuckyJ's.
 
 usage: fold_later.py REPLAYS_DIR LJ_MANIFEST SELF_MANIFEST
 
 Reads from the working directory ``choices_you.jsonl`` and ``choices_lj.jsonl`` (``choices.py`` over Honver's
-games and LuckyJ's) and ``mortal_lj.jsonl`` (``mortal_run.py`` over LuckyJ's games). Honver's Mortal
-probabilities come from the site's replay files (``scripts/build_replays.py``), which store them for every one of
-his decisions. Riichi declarations are left out of the discard figures.
+games and LuckyJ's) and ``mortal_lj.jsonl`` (``mortal_run.py --hero-only`` over LuckyJ's games, rated by Mikiri; the
+file name is the old one). Honver's Mikiri probabilities come from the site's replay files
+(``scripts/build_replays.py``), which store them for every one of his decisions. Riichi declarations are left out of
+the discard figures. A decision is a discard with two tiles or more to choose from (``cands``); the replay files drop a
+tile Mikiri gives under 0.1%, so a sure decision has one entry there and still counts.
 """
 import collections
 import datetime
 import glob
 import json
 import math
+import os
 import sys
 
 TILES = ["1m", "2m", "3m", "4m", "5m", "6m", "7m", "8m", "9m", "1p", "2p", "3p", "4p", "5p", "6p", "7p", "8p", "9p",
@@ -83,9 +86,9 @@ def cand(r, b):
 
 
 def mortal_push_spot(r):
-    """Mortal puts 60% or more on one tile and a safer tile is in hand: (took a safer tile Mortal gives <10%,
+    """Mikiri puts 60% or more on one tile and a safer tile is in hand: (took a safer tile Mikiri gives <10%,
     that safer tile cost shape)."""
-    if len(r["P"]) < 2:
+    if len(r["cands"]) < 2:
         return None
     M = max(r["P"], key=r["P"].get)
     m = cand(r, M)
@@ -143,9 +146,9 @@ def main():
     start = {m["uuid"]: m["start_time"] for m in json.load(open(self_manifest))}
     cut24 = datetime.datetime(2026, 9, 24).timestamp()
 
-    print("Mortal's first choice, and choices it gives under 10% per 100 discards, by threat")
+    print("Mikiri's first choice, and choices it gives under 10% per 100 discards, by threat")
     for who, rows in D.items():
-        rows = [r for r in rows if len(r["P"]) >= 2]
+        rows = [r for r in rows if len(r["cands"]) >= 2]
         first = sum(max(r["P"], key=r["P"].get) == r["cut"] for r in rows)
         by = collections.defaultdict(lambda: [0, 0])
         for r in rows:
@@ -154,7 +157,7 @@ def main():
         print(f"  {who}: {len(rows)} discards, first choice {100 * first / len(rows):.1f}%; "
               + "; ".join(f"{k} {100 * v[1] / v[0]:.1f} ({v[0]})" for k, v in sorted(by.items())))
 
-    print("Spots where Mortal pushes with 60%+ and a safer tile is in hand: took a safer tile it gives under 10%")
+    print("Spots where Mikiri pushes with 60%+ and a safer tile is in hand: took a safer tile it gives under 10%")
     for k in ("a riichi", "two or more calls", "one call"):
         cells = {}
         for who, rows in D.items():
@@ -198,6 +201,129 @@ def main():
         for k in sorted(cnt):
             n = sum(cnt[k].values())
             print(f"  {who} {k}: {n}, " + ", ".join(f"{v} {100 * cnt[k][v] / n:.0f}%" for v in ("broke", "suji", "live")))
+    shared_kinds(D, replays, lj_manifest)
+
+
+CALLS = ("pon", "kan", "chi-low", "chi-mid", "chi-high")
+
+
+def honver_calls(replays):
+    """(probabilities, what you did) at every chance to call another seat's discard, from the replay files."""
+    out = []
+    for f in sorted(glob.glob(f"{replays}/2*.json")):
+        d = json.load(open(f))
+        for h in d["hands"]:
+            for a in h["ai"]:
+                e = h["ev"][a["i"]]
+                if e[0] == "d" and e[1] != d["hero"]:
+                    out.append((dict(a["p"]), a["you"]))
+    return out
+
+
+def luckyj_calls(lj_manifest):
+    hero = {m["uuid"].split("#")[0]: m["hero_seat"] for m in json.load(open(lj_manifest))}
+    out = []
+    for r in map(json.loads, open("mortal_lj.jsonl")):
+        if r["kind"] != "call" or r["g"] not in hero or r["s"] != hero[r["g"]]:
+            continue
+        p = {int(a): v for a, v in r["p"].items()}
+        out.append(({"pass": p.get(45, 0.0), "call": sum(v for a, v in p.items() if a in (38, 39, 40, 41, 42))},
+                    "call" if r["took"] in ("chi", "pon", "daiminkan") else "pass"))
+    return out
+
+
+def call_shares(rows):
+    """Called on 90%-sure passes, passed on 90%-sure calls."""
+    sp = [(p, y) for p, y in rows if p.get("pass", 0) >= 0.9]
+    sc = [(p, y) for p, y in rows if sum(p.get(c, 0) for c in CALLS) + p.get("call", 0) >= 0.9]
+    return (sum(y in CALLS or y == "call" for p, y in sp), len(sp)), (sum(y == "pass" for p, y in sc), len(sc))
+
+
+def push_into_riichi(r):
+    """Facing a riichi, a live tile cut (danger label 3 or worse) where the reviewer puts 60% or more on a safe tile
+    (genbutsu or suji, label 1 or better): returns whether the cut was such a push, None for a spot without a safe tile."""
+    top = max(r["P"], key=r["P"].get)
+    m, h = cand(r, top), cand(r, r["cut"])
+    if r["P"][top] < 0.6 or m["safe"] is None or h["safe"] is None or m["safe"] > 1:
+        return None
+    return h["safe"] >= 3
+
+
+def honor_order(r):
+    """First six turns, nobody threatening, a closed hand with an isolated honor and an isolated number tile that both
+    keep the best shanten within one tile of acceptance: the kind cut ('honor' or 'number') or None."""
+    if r["nr"] or r["mo"] or r["t"] > 6 or not r["closed"]:
+        return None
+    best = min(x["sh"] for x in r["cands"])
+    iso = [x for x in r["cands"] if x["iso"] and x["sh"] == best]
+    hon = [x for x in iso if x["tc"] in ("value", "guest")]
+    num = [x for x in iso if x["tc"] not in ("value", "guest")]
+    if not hon or not num or abs(max(x["uk"] for x in hon) - max(x["uk"] for x in num)) > 1:
+        return None
+    return "honor" if cand(r, r["cut"]) in hon else "number" if cand(r, r["cut"]) in num else None
+
+
+def dama_where_declared(rows, tenpai, key):
+    """Tenpais with nobody in riichi where the reviewer declares 90% or more: (kept dama, all). ``rows`` maps
+    (g, li, t) to the probability of declaring."""
+    n = k = 0
+    for r in map(json.loads, open(tenpai)):
+        if r["nr"] or not r["lj"] or key(r) not in rows:
+            continue
+        if rows[key(r)] >= 0.9:
+            n += 1
+            k += not r["riichi"]
+    return k, n
+
+
+def shared_kinds(D, replays, lj_manifest):
+    """The kinds of disagreement that are not Honver's alone (and the one note)."""
+    print("Pushes into a riichi where the reviewer folds, per 100 discards facing a riichi")
+    for who, rows in D.items():
+        rs = [r for r in rows if r["nr"] and len(r["cands"]) >= 2]
+        v = [x for x in map(push_into_riichi, rs)]
+        print(f"  {who}: {sum(bool(x) for x in v)} of {len(rs)} ({100 * sum(bool(x) for x in v) / len(rs):.1f} per 100)")
+    print("Calls against a confident reviewer (90% or more): called on sure passes, passed on sure calls")
+    for who, rows in (("you", honver_calls(replays)), ("lj", luckyj_calls(lj_manifest))):
+        (a, na), (b, nb) = call_shares(rows)
+        print(f"  {who}: called {pct(a, na)}, passed {pct(b, nb)}")
+    print("First-row honor order (isolated honor and isolated number tie): share cut the kind the reviewer gives under 10%")
+    for who, rows in D.items():
+        cnt = collections.Counter()
+        for r in rows:
+            kind = honor_order(r)
+            if kind is None or len(r["cands"]) < 2:
+                continue
+            ph = sum(p for b, p in r["P"].items() if b >= 41)
+            pk = ph if kind == "honor" else 1 - ph
+            cnt["n"] += 1
+            cnt["low"] += pk < 0.1
+            cnt["honor"] += kind == "honor"
+        print(f"  {who}: {cnt['n']} spots, honor cut {100 * cnt['honor'] / max(cnt['n'], 1):.1f}%, "
+              f"cut the kind it gives under 10%: {pct(cnt['low'], cnt['n'])}")
+    if os.path.exists("tenpai_you.jsonl") and os.path.exists("tenpai_lj.jsonl"):
+        print("Dama where the reviewer declares 90% or more with nobody in riichi")
+        you = {}
+        for f in sorted(glob.glob(f"{replays}/2*.json")):
+            d = json.load(open(f))
+            for li, h in enumerate(d["hands"]):
+                turn, turns = 0, []
+                for e in h["ev"]:
+                    if e[1] == d["hero"] and ((e[0] == "t" and len(e) < 4) or e[0] in ("c", "p", "m")):
+                        turn += 1
+                    turns.append(turn)
+                for a in h["ai"]:
+                    e = h["ev"][a["i"]]
+                    if e[1] == d["hero"] and e[0] in ("t", "c", "p"):
+                        you[(d["id"], li, turns[a["i"]])] = dict(a["p"]).get("riichi", 0.0)
+        lj = {}
+        hero = {m["uuid"].split("#")[0]: m["hero_seat"] for m in json.load(open(lj_manifest))}
+        for r in map(json.loads, open("mortal_lj.jsonl")):
+            if r["kind"] == "discard" and r["g"] in hero and r["s"] == hero[r["g"]]:
+                lj[(r["g"], r["li"], r["n"])] = r["p"].get("37", 0.0)
+        for who, rows, path in (("you", you, "tenpai_you.jsonl"), ("lj", lj, "tenpai_lj.jsonl")):
+            k, n = dama_where_declared(rows, path, lambda r: (r["g"], r["li"], r["t"]))
+            print(f"  {who}: {pct(k, n)}")
 
 
 if __name__ == "__main__":

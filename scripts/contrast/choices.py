@@ -10,7 +10,7 @@ the manifest lists more than one seat of a game. Each candidate tile carries the
 leaves, its class (value or guest honor, terminal, 2/8, middle), dora and red flags, whether it is
 isolated, and its safety against the riichi players (worst label) or, with no riichi, against the opponents
 with the most calls; ``pond`` is how many tiles the most advanced of those threats has discarded. Joined to
-the local Mortal policy's probabilities, these rows sort disagreements with Mortal into kinds, for the hero
+the reviewer's probabilities (Mikiri), these rows sort disagreements with it into kinds, for the hero
 and for LuckyJ alike.
 """
 import json

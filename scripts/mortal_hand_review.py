@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Walk Honver's seat through chosen hands of a Mahjong Soul game with the local Mortal policy.
+"""Walk Honver's seat through chosen hands of a Mahjong Soul game with the reviewer (Mikiri since 17 December 2026; ``MORTAL_REVIEWER`` picks another).
 
-Every decision the seat faced in those hands is printed with what was played, Mortal's top three actions with
-their probabilities, and the probability Mortal gave the action that was played. Decisions where Mortal's first
+Every decision the seat faced in those hands is printed with what was played, Mikiri's top three actions with
+their probabilities, and the probability Mikiri gave the action that was played. Decisions where Mikiri's first
 choice differs are marked.
 
     .venv/bin/python scripts/mortal_hand_review.py 260928-90620418 S2-0 S4-0 [--json OUT.json]
     .venv/bin/python scripts/mortal_hand_review.py 260928-90620418            # every hand of the game
 
 The game is found by uuid prefix in data/self_games/majsoul/index.json; hands are named like the guide (East 4-2
-as E4-2). The Mortal model and libriichi come from scripts/contrast/mortal_run.py.
+as E4-2). The model and libriichi come from scripts/contrast/mortal_run.py.
 """
 
 from __future__ import annotations
@@ -134,7 +134,7 @@ def main() -> None:
     for r in rows:
         mark = "<<" if r["differs"] else "  "
         print(f"{mark} {r['hand']} T{r['turn']:>2} {r['kind']:<14} {r['trigger']:<22} played {r['played']} "
-              f"(Mortal {r['p_played']:.0%})  Mortal: " + ", ".join(f"{a} {p:.0%}" for a, p in r["mortal"])
+              f"(Mikiri {r['p_played']:.0%})  Mikiri: " + ", ".join(f"{a} {p:.0%}" for a, p in r["mortal"])
               + (f"   hand {r['hand_tiles']}" if r["kind"] != "call" else ""))
     if out_json:
         Path(out_json).write_text(json.dumps(rows, ensure_ascii=False, indent=1))
