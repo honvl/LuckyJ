@@ -277,33 +277,33 @@
    "by_turn": {
     "1-3": {
      "decisions": 295,
-     "matched_pct": 71.9,
-     "flagged_a_game": 1.5
+     "matched_pct": 60.3,
+     "flagged_a_game": 2.3
     },
     "4-6": {
      "decisions": 278,
-     "matched_pct": 70.9,
-     "flagged_a_game": 1.6
+     "matched_pct": 59.7,
+     "flagged_a_game": 4.8
     },
     "7-9": {
      "decisions": 256,
-     "matched_pct": 79.3,
-     "flagged_a_game": 2.6
+     "matched_pct": 72.7,
+     "flagged_a_game": 4.4
     },
     "10-12": {
      "decisions": 176,
-     "matched_pct": 75.6,
-     "flagged_a_game": 1.9
+     "matched_pct": 68.2,
+     "flagged_a_game": 2.6
     },
     "13+": {
      "decisions": 146,
-     "matched_pct": 78.1,
-     "flagged_a_game": 1.2
+     "matched_pct": 74.7,
+     "flagged_a_game": 2.2
     }
    },
-   "matched_pct": 74.6,
-   "flagged_a_game": 8.8,
-   "flagged_turns_1_to_6_a_game": 3.1,
+   "matched_pct": 65.9,
+   "flagged_a_game": 16.3,
+   "flagged_turns_1_to_6_a_game": 7.1,
    "lone_terminals_and_honors_after_discard": {
     "3": 1.98,
     "6": 1.27,
@@ -312,18 +312,18 @@
    "situations": {
     "callers, no riichi": {
      "decisions": 398,
-     "matched_pct": 72.4,
-     "flagged_a_game": 3.8
+     "matched_pct": 64.6,
+     "flagged_a_game": 7.3
     },
     "quiet": {
      "decisions": 548,
-     "matched_pct": 74.5,
-     "flagged_a_game": 3.0
+     "matched_pct": 65.1,
+     "flagged_a_game": 6.6
     },
     "riichi on the table": {
      "decisions": 198,
-     "matched_pct": 78.8,
-     "flagged_a_game": 2.0
+     "matched_pct": 69.7,
+     "flagged_a_game": 2.4
     },
     "own riichi": {
      "decisions": 7,
@@ -332,16 +332,16 @@
     }
    },
    "safe_tile_against_a_riichi": {
-    "decisions": 136,
-    "you_pct": 83.1,
-    "mortal_pct": 84.9,
-    "extra_per_100": -1.8
+    "decisions": 126,
+    "you_pct": 89.7,
+    "mortal_pct": 89.1,
+    "extra_per_100": 0.6
    },
    "safe_tile_against_callers": {
-    "decisions": 194,
-    "you_pct": 34.0,
-    "mortal_pct": 33.3,
-    "extra_per_100": 0.7
+    "decisions": 128,
+    "you_pct": 51.6,
+    "mortal_pct": 43.4,
+    "extra_per_100": 8.2
    }
   },
   "peak": {
@@ -349,33 +349,33 @@
    "by_turn": {
     "1-3": {
      "decisions": 2038,
-     "matched_pct": 69.8,
-     "flagged_a_game": 1.81
+     "matched_pct": 60.3,
+     "flagged_a_game": 2.59
     },
     "4-6": {
      "decisions": 1939,
-     "matched_pct": 69.4,
-     "flagged_a_game": 2.81
+     "matched_pct": 59.8,
+     "flagged_a_game": 4.88
     },
     "7-9": {
      "decisions": 1635,
-     "matched_pct": 74.2,
-     "flagged_a_game": 2.19
+     "matched_pct": 66.4,
+     "flagged_a_game": 4.34
     },
     "10-12": {
      "decisions": 1162,
-     "matched_pct": 76.2,
-     "flagged_a_game": 1.63
+     "matched_pct": 68.1,
+     "flagged_a_game": 3.06
     },
     "13+": {
      "decisions": 1036,
-     "matched_pct": 77.5,
-     "flagged_a_game": 1.47
+     "matched_pct": 72.0,
+     "flagged_a_game": 2.5
     }
    },
-   "matched_pct": 72.6,
-   "flagged_a_game": 9.91,
-   "flagged_turns_1_to_6_a_game": 4.62,
+   "matched_pct": 64.2,
+   "flagged_a_game": 17.37,
+   "flagged_turns_1_to_6_a_game": 7.47,
    "lone_terminals_and_honors_after_discard": {
     "3": 2.19,
     "6": 1.48,
@@ -384,36 +384,36 @@
    "situations": {
     "quiet": {
      "decisions": 4198,
-     "matched_pct": 72.7,
-     "flagged_a_game": 4.59
+     "matched_pct": 63.2,
+     "flagged_a_game": 8.15
     },
     "riichi on the table": {
      "decisions": 1442,
-     "matched_pct": 74.8,
-     "flagged_a_game": 2.21
+     "matched_pct": 69.6,
+     "flagged_a_game": 3.46
     },
     "callers, no riichi": {
      "decisions": 2141,
-     "matched_pct": 70.6,
-     "flagged_a_game": 3.12
+     "matched_pct": 61.9,
+     "flagged_a_game": 5.75
     },
     "own riichi": {
      "decisions": 29,
-     "matched_pct": 100.0,
-     "flagged_a_game": 0.0
+     "matched_pct": 96.6,
+     "flagged_a_game": 0.01
     }
    },
    "safe_tile_against_a_riichi": {
-    "decisions": 1092,
-    "you_pct": 81.5,
-    "mortal_pct": 82.1,
-    "extra_per_100": -0.6
+    "decisions": 1009,
+    "you_pct": 88.2,
+    "mortal_pct": 86.8,
+    "extra_per_100": 1.4
    },
    "safe_tile_against_callers": {
-    "decisions": 1141,
-    "you_pct": 35.6,
-    "mortal_pct": 35.0,
-    "extra_per_100": 0.6
+    "decisions": 813,
+    "you_pct": 49.9,
+    "mortal_pct": 44.6,
+    "extra_per_100": 5.3
    }
   },
   "old": {
@@ -421,33 +421,33 @@
    "by_turn": {
     "1-3": {
      "decisions": 6495,
-     "matched_pct": 70.0,
-     "flagged_a_game": 1.96
+     "matched_pct": 60.4,
+     "flagged_a_game": 2.76
     },
     "4-6": {
      "decisions": 6152,
-     "matched_pct": 69.4,
-     "flagged_a_game": 2.76
+     "matched_pct": 59.1,
+     "flagged_a_game": 5.15
     },
     "7-9": {
      "decisions": 5224,
-     "matched_pct": 74.5,
-     "flagged_a_game": 2.21
+     "matched_pct": 65.6,
+     "flagged_a_game": 4.53
     },
     "10-12": {
      "decisions": 3661,
-     "matched_pct": 76.7,
-     "flagged_a_game": 1.54
+     "matched_pct": 68.1,
+     "flagged_a_game": 3.03
     },
     "13+": {
      "decisions": 3182,
-     "matched_pct": 78.0,
-     "flagged_a_game": 1.41
+     "matched_pct": 70.1,
+     "flagged_a_game": 2.59
     }
    },
-   "matched_pct": 72.8,
-   "flagged_a_game": 9.88,
-   "flagged_turns_1_to_6_a_game": 4.72,
+   "matched_pct": 63.6,
+   "flagged_a_game": 18.05,
+   "flagged_turns_1_to_6_a_game": 7.91,
    "lone_terminals_and_honors_after_discard": {
     "3": 2.12,
     "6": 1.43,
@@ -456,36 +456,36 @@
    "situations": {
     "quiet": {
      "decisions": 12842,
-     "matched_pct": 72.3,
-     "flagged_a_game": 4.55
+     "matched_pct": 63.1,
+     "flagged_a_game": 7.81
     },
     "riichi on the table": {
      "decisions": 4367,
-     "matched_pct": 75.9,
-     "flagged_a_game": 1.92
+     "matched_pct": 68.5,
+     "flagged_a_game": 3.18
     },
     "callers, no riichi": {
      "decisions": 7406,
-     "matched_pct": 71.7,
-     "flagged_a_game": 3.41
+     "matched_pct": 61.1,
+     "flagged_a_game": 7.05
     },
     "own riichi": {
      "decisions": 99,
-     "matched_pct": 99.0,
-     "flagged_a_game": 0.0
+     "matched_pct": 98.0,
+     "flagged_a_game": 0.01
     }
    },
    "safe_tile_against_a_riichi": {
-    "decisions": 3164,
-    "you_pct": 82.7,
-    "mortal_pct": 82.8,
-    "extra_per_100": -0.1
+    "decisions": 2958,
+    "you_pct": 88.5,
+    "mortal_pct": 86.4,
+    "extra_per_100": 2.1
    },
    "safe_tile_against_callers": {
-    "decisions": 3714,
-    "you_pct": 36.9,
-    "mortal_pct": 35.7,
-    "extra_per_100": 1.2
+    "decisions": 2581,
+    "you_pct": 53.2,
+    "mortal_pct": 47.3,
+    "extra_per_100": 5.9
    }
   }
  },
@@ -671,29 +671,29 @@
    "games": 10,
    "deal_ins": 10,
    "points_paid_a_game": 3980,
-   "mortal_under_25": 4,
-   "points_on_those_a_game": 1360
+   "mortal_under_25": 6,
+   "points_on_those_a_game": 1810
   },
   "peak": {
    "games": 68,
    "deal_ins": 89,
    "points_paid_a_game": 7275,
-   "mortal_under_25": 24,
-   "points_on_those_a_game": 2149
+   "mortal_under_25": 37,
+   "points_on_those_a_game": 3396
   },
   "before": {
    "games": 149,
    "deal_ins": 169,
    "points_paid_a_game": 5492,
-   "mortal_under_25": 36,
-   "points_on_those_a_game": 1239
+   "mortal_under_25": 71,
+   "points_on_those_a_game": 2201
   },
   "old": {
    "games": 217,
    "deal_ins": 258,
    "points_paid_a_game": 6051,
-   "mortal_under_25": 60,
-   "points_on_those_a_game": 1524
+   "mortal_under_25": 108,
+   "points_on_those_a_game": 2575
   },
   "list": [
    {
@@ -702,7 +702,7 @@
     "kind": "cut",
     "tile": "8m",
     "paid": 3200,
-    "mortal": 0.787
+    "mortal": 1.0
    },
    {
     "game": "261020-43db16b5-e90e-4ea3-b449-f8ea6b3e3b46",
@@ -710,7 +710,7 @@
     "kind": "cut",
     "tile": "9p",
     "paid": 2900,
-    "mortal": 0.772
+    "mortal": 0.0
    },
    {
     "game": "261021-46ffae6a-5780-42e3-a455-278722d4f081",
@@ -718,7 +718,7 @@
     "kind": "cut",
     "tile": "3s",
     "paid": 3900,
-    "mortal": 0.998
+    "mortal": 1.0
    },
    {
     "game": "261021-45cc4dec-31a6-42c6-97df-293d8592db81",
@@ -734,7 +734,7 @@
     "kind": "cut",
     "tile": "3s",
     "paid": 1900,
-    "mortal": 0.963
+    "mortal": 0.087
    },
    {
     "game": "261022-6fa946df-55a8-4848-80a8-7852ea94d2e1",
@@ -742,7 +742,7 @@
     "kind": "riichi",
     "tile": "5p",
     "paid": 12300,
-    "mortal": 0.995
+    "mortal": 1.0
    },
    {
     "game": "261022-1eed558c-b273-4ef6-805f-42be158be297",
@@ -758,7 +758,7 @@
     "kind": "cut",
     "tile": "4m",
     "paid": 2300,
-    "mortal": 0.148
+    "mortal": 0.895
    },
    {
     "game": "261022-fd2b87ad-ac61-41fd-b9d5-5c421ffb029e",
@@ -766,7 +766,7 @@
     "kind": "cut",
     "tile": "7m",
     "paid": 2000,
-    "mortal": 0.396
+    "mortal": 0.017
    },
    {
     "game": "261022-88fceb37-c1c9-47c8-9ebd-1e8055a78685",
@@ -774,7 +774,7 @@
     "kind": "cut",
     "tile": "3p",
     "paid": 4200,
-    "mortal": 0.135
+    "mortal": 0.0
    }
   ]
  }

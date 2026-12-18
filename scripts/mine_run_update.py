@@ -3,7 +3,7 @@
 
 Chapter 48 looked at the ten games from 19 October 23:20 (7 firsts). This takes the 15 games after them (22 October 17:02
 to 23 October 18:31) as a test on games it had not seen: places and rank points, the hands dealt 4-shanten or worse, speed,
-how often a lone riichi was dealt into, and the deal-ins with Mortal's ratings and the user's turn.
+how often a lone riichi was dealt into, and the deal-ins with Mikiri's ratings and the user's turn.
 
 usage: mine_run_update.py OUT.json
 """
@@ -34,7 +34,7 @@ REPLAYS = ROOT / "site" / "replays"
 
 
 def deal_in_rows(games: list[dict]) -> list[dict]:
-    """Every deal-in with Mortal's rating of the tile (or of the riichi) and the user's turn number in the replay."""
+    """Every deal-in with Mikiri's rating of the tile (or of the riichi) and the user's turn number in the replay."""
     out = []
     replay_index = {g["id"]: g for g in json.loads((REPLAYS / "index.json").read_text())["games"]}
     deals, _ = mc.deal_ins_and_riichis([replay_index[g["uuid"]] for g in games])
