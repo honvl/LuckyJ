@@ -89,4 +89,4 @@ run reproduced the committed file exactly. Only the Mikiri fields moved (the key
 expected declared riichis in the 7 recent big hands 1.89 to 2.03, its mean weight on the riichi at the first
 tenpai 72.0 to 62.7% (17 games) and 87.0 to 84.5% (5 newest games), the three deal-in riichis 0.023/0.997/0.999 to
 0/1/1, and the card turns (made mangan 7p 100% riichi 0%, haneman 8p 97%, shanpon 3s 100% dama, chase 7m 100%).
-Mikiri rates under 25% 18.9% of LuckyJ's own 594 riichis and 23.9% of the user's 678 (bot C, `tmp/mikiri/kinds.json`).
+Mikiri rates under 25% 18.1% of LuckyJ's own 2,170 riichis (all 1,079 games, `lj_hero_full.jsonl`; 15.6% under 5%) and 23.9% of the user's 678 (bot C, `tmp/mikiri/kinds.json`).
