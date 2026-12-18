@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build static Mortal cross-checks for the LuckyJ online book.
+"""Build static Mikiri cross-checks (the file keeps its mortal-analysis name and mortal_* keys) for the LuckyJ online book.
 
 The script uses local-only assets:
   - Equim-chan Mortal/libriichi installed in the project venv
@@ -480,8 +480,8 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
 
     output: dict[str, Any] = {
         "meta": {
-            "model": "Mortal policy model, local downloaded weights",
-            "library": "Equim-chan Mortal/libriichi local replay",
+            "model": "Mikiri (bot C, the Tenhou price on each place), local weights",
+            "library": "Miai Mahjong engine by nanomena (riichi.miai.moe), run through the local libriichi replay",
             "source": "Generated from local Mjai logs; raw logs and weights stay local.",
         },
         "points": {},
@@ -511,6 +511,9 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
             actual = actual_choice(opp.actual_events, example)
             candidates = decode_candidates(opp.reaction)
             top_candidates = candidates[:1]
+            # Mikiri may list one tile under two of its options; the choice that counts is the tile with the most weight.
+            if model["type"] == "dahai" and candidates and candidates[0].get("type") == "dahai" and candidates[0]["tile"] != model.get("tile"):
+                model = {"type": "dahai", "tile": candidates[0]["tile"], "label": f"Discard {candidates[0]['tile']}"}
             post_call_model = model_choice(opp.post_call_reaction) if opp.post_call_reaction else None
             actual_discard_after_call = actual.get("discard_after_call")
             post_call_agrees = (

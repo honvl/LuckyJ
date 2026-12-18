@@ -452,8 +452,8 @@ def build() -> dict[str, Any]:
             "ニシキ不一致の母数は大きく、重い不一致は少数にとどまる。",
             "A split marks a hand to study; proof comes from the purchase, risk, and table context.",
             "分岐は復習対象を示す。根拠は購入価値、危険、場況から作る。",
-            "Example: if LuckyJ, Nishiki, Hibakari, and Mortal disagree, write the purchase and the risk before adopting the move.",
-            "例: LuckyJ、ニシキ、ヒバカリ、Mortal が割れたら、その打牌が何を買い、何を危険にするかを書く。",
+            "Example: if LuckyJ, Nishiki, Hibakari, and Mikiri disagree, write the purchase and the risk before adopting the move.",
+            "例: LuckyJ、ニシキ、ヒバカリ、Mikiri が割れたら、その打牌が何を買い、何を危険にするかを書く。",
             [mismatch, pattern(patterns, "safer_than_naga", "Safer-than-Nishiki subset", "ニシキより安全な部分集合"), pattern(patterns, "riskier_than_naga", "Riskier-than-Nishiki subset", "ニシキより危険な部分集合")],
         ),
         point(
@@ -465,8 +465,8 @@ def build() -> dict[str, Any]:
             "strong",
             "Strong",
             "強い",
-            "Broad honor cleanup is proxy-supported, but the selected open-hand examples are contested by Mortal.",
-            "広い字牌整理はproxyで支持される一方、選定した副露手例はMortalが反対している。",
+            "Broad honor cleanup is proxy-supported, and Mikiri backs LuckyJ in all four selected open-hand examples.",
+            "広い字牌整理はproxyで支持され、選定した副露手例の4例すべてでMikiriがLuckyJを支持している。",
             "Discarding offers the pon. Treat this as a timing study, early release versus later choke, not as denial.",
             "切ればポンの機会を与える。阻止ではなく、早い先切りと後の絞りを比べる時機問題として読む。",
             "Example: release a lone live dragon only while no yaku or clear advancement is visible; choke it once advancement becomes visible unless placement favors feeding.",
@@ -572,8 +572,8 @@ def build() -> dict[str, Any]:
             declaration_note = " Declaration support only for riichi examples." if item["id"] == "point-08" else ""
             item["stats"].append(
                 aggregate(
-                    f"Selected-example Mortal check: {mortal_support}/{len(mortal_rows)} support LuckyJ.{declaration_note}",
-                    f"選定例のMortal確認: LuckyJ支持 {mortal_support}/{len(mortal_rows)}。" + ("リーチ例は宣言支持のみ。" if item["id"] == "point-08" else ""),
+                    f"Selected-example Mikiri check: {mortal_support}/{len(mortal_rows)} support LuckyJ.{declaration_note}",
+                    f"選定例のMikiri確認: LuckyJ支持 {mortal_support}/{len(mortal_rows)}。" + ("リーチ例は宣言支持のみ。" if item["id"] == "point-08" else ""),
                 )
             )
         original_strength = item["strength"]

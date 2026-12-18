@@ -445,8 +445,8 @@ const copy = {
     splits: "splits",
     afterCall: "After Accepting the Call",
     postCallDiscard: "post-call discard",
-    mortalCrossCheck: "Mortal cross-check",
-    mortalTop: "Mortal top",
+    mortalCrossCheck: "Mikiri cross-check",
+    mortalTop: "Mikiri top",
     modelCandidates: "Model Candidates",
 	    replayExample: "Replay example",
 	    example: "Example",
@@ -464,7 +464,7 @@ const copy = {
     tenhouLog: "Tenhou log",
     immediateDanger: "NAGA danger proxy",
     nagaWeight: "Nishiki weight",
-    mortalWeight: "Mortal weight",
+    mortalWeight: "Mikiri weight",
     keeps: "Keeps",
     honors: "honors",
     terminals: "terminals",
@@ -512,8 +512,8 @@ const copy = {
     splits: "分岐",
     afterCall: "鳴いた後",
     postCallDiscard: "鳴き後の打牌",
-    mortalCrossCheck: "Mortal クロスチェック",
-    mortalTop: "Mortal 最上位",
+    mortalCrossCheck: "Mikiri クロスチェック",
+    mortalTop: "Mikiri 最上位",
     modelCandidates: "モデル候補",
 	    replayExample: "実戦例",
 	    example: "例",
@@ -531,7 +531,7 @@ const copy = {
     tenhouLog: "天鳳牌譜",
     immediateDanger: "NAGA危険度指標",
     nagaWeight: "ニシキ評価",
-    mortalWeight: "Mortal 重み",
+    mortalWeight: "Mikiri 重み",
     keeps: "残す枚数",
     honors: "字牌",
     terminals: "幺九牌",
@@ -1923,7 +1923,7 @@ function quizChoices(example, mortal) {
         action: isJa ? `${label}` : `${label}`,
         html: isJa ? `${tile}を${label}` : `${label} on ${tile}`,
         note: isJa ? `${escapeHtml(seatLabel(example.called_from))}の捨て牌` : `from ${escapeHtml(seatLabel(example.called_from))}`,
-        owners: ["LuckyJ", ...callers, ...(mortal?.mortal_agrees_luckyj ? ["Mortal"] : [])],
+        owners: ["LuckyJ", ...callers, ...(mortal?.mortal_agrees_luckyj ? ["Mikiri"] : [])],
       },
       {
         id: "model",
@@ -1931,13 +1931,13 @@ function quizChoices(example, mortal) {
         action: t("pass"),
         html: t("pass"),
         note: isJa ? "門前のまま" : "stay closed",
-        owners: [...passers, ...(mortal && mortal.mortal_agrees_luckyj === false ? ["Mortal"] : [])],
+        owners: [...passers, ...(mortal && mortal.mortal_agrees_luckyj === false ? ["Mikiri"] : [])],
       },
     ];
   }
   const heads = example.model_heads || [];
   const headsFor = (tile) => heads.filter((head) => head.top === tile).map((head) => modelName(head.key || head.label));
-  // Mortal's verdict on a riichi covers the declaration, not the tile, so it is not credited to either cut.
+  // Mikiri's verdict on a riichi covers the declaration, not the tile, so it is not credited to either cut.
   if (example.kind === "reach") mortal = null;
   const lines = [
     {
@@ -1945,14 +1945,14 @@ function quizChoices(example, mortal) {
       tile: example.actual,
       declares: Boolean(example.actual_eval?.declares_reach),
       note: shantenNote(example.actual_eval),
-      owners: ["LuckyJ", ...headsFor(example.actual), ...(mortal?.mortal_agrees_luckyj ? ["Mortal"] : [])],
+      owners: ["LuckyJ", ...headsFor(example.actual), ...(mortal?.mortal_agrees_luckyj ? ["Mikiri"] : [])],
     },
     {
       id: "model",
       tile: example.naga,
       declares: Boolean(example.naga_eval?.declares_reach),
       note: shantenNote(example.naga_eval),
-      owners: [...headsFor(example.naga), ...(mortal?.mortal_agrees_naga ? ["Mortal"] : [])],
+      owners: [...headsFor(example.naga), ...(mortal?.mortal_agrees_naga ? ["Mikiri"] : [])],
     },
   ];
   for (const line of lines) {
@@ -2332,8 +2332,8 @@ function renderEngineConsensus(mortalPoints) {
     });
   if (!total) return;
   const intro = isJa
-    ? `選ばれた${total}例のうち、Mortal が LuckyJ の選択を支持したのは${backed}例。残りは NAGA 系ヘッドの支持、または意図的に収録した不一致例（検討ポイント用）である。`
-    : `Across the ${total} showcased examples, Mortal independently backs LuckyJ's line in ${backed}. The rest are backed by a NAGA head or kept deliberately as disagreement studies.`;
+    ? `選ばれた${total}例のうち、Mikiri が LuckyJ の選択を支持したのは${backed}例。残りは NAGA 系ヘッドの支持、または意図的に収録した不一致例（検討ポイント用）である。`
+    : `Across the ${total} showcased examples, Mikiri independently backs LuckyJ's line in ${backed}. The rest are backed by a NAGA head or kept deliberately as disagreement studies.`;
   const bars = rows
     .map(({ pointKey, agree, count }) => {
       const pct = count ? Math.round((agree / count) * 100) : 0;
@@ -2341,7 +2341,7 @@ function renderEngineConsensus(mortalPoints) {
       return `
         <div class="consensus-row">
           <a href="#${pointKey}">${escapeHtml(num)}</a>
-          <div class="consensus-bar" role="img" aria-label="${escapeHtml(pointKey)}: Mortal ${agree}/${count}">
+          <div class="consensus-bar" role="img" aria-label="${escapeHtml(pointKey)}: Mikiri ${agree}/${count}">
             <span style="width:${pct}%"></span>
           </div>
           <em>${agree}/${count}</em>
