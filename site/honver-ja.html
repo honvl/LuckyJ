@@ -51,7 +51,8 @@
           <aside class="guide-news" id="whats-new" aria-labelledby="whats-new-title">
             <h2 id="whats-new-title">更新情報</h2>
             <ol>
-              <li class="is-latest"><span class="guide-news-date">11月23日</span><p><span class="new-tag">Latest</span> <a href="#edge-split">第56章は強さがどの順位に出るかを問う</a>。玉の間では強い打ち手の差は4位の少なさに出て、鳳凰卓では1位の多さと4位の少なさに均等に出る。雀聖3は平均的な打ち手から1半荘18ポイントを取るので、均等な出方だと魂天への線は2.49から平均的な八段のいる2.47に動き、その出方のままの八段は1半荘0.5ポイントも稼げない。王座の間では出方は関係なくなる。第1章から第55章は、下の訂正と追加を除いて変えていない。</p></li>
+              <li class="is-latest"><span class="guide-news-date">12月18日</span><p><span class="new-tag">Latest</span> <a href="#mikiri-rebuild">第57章はより強い検討AIでガイドを作り直す</a>。Mortalを1半荘あたり順位で約0.1上回るMikiriが、全ての牌譜を評価するようになった。Mortalを引用していた全ての章を測り直した。LuckyJの率に基づくルールはそのまま成り立つ。Mikiriはあなたの最初の6打牌の12.7%を低評価とし、LuckyJでは4.3%である。Mortalには見えなかった差だ。作り直した章の冒頭には何が変わったかを1行で書き、変わった文にはハイライトを付け、カード16枚に訂正した答えを付けた。第57章に全てをまとめた。</p></li>
+              <li><span class="guide-news-date">11月23日</span><p><a href="#edge-split">第56章は強さがどの順位に出るかを問う</a>。玉の間では強い打ち手の差は4位の少なさに出て、鳳凰卓では1位の多さと4位の少なさに均等に出る。雀聖3は平均的な打ち手から1半荘18ポイントを取るので、均等な出方だと魂天への線は2.49から平均的な八段のいる2.47に動き、その出方のままの八段は1半荘0.5ポイントも稼げない。王座の間では出方は関係なくなる。第1章から第55章は、下の訂正と追加を除いて変えていない。</p></li>
               <li class="is-correction"><span class="guide-news-date">11月23日</span><p><span class="guide-news-tag">Added</span> 第56章に二つのMortalの出方を加えた。Mortal-S42は以前のMortalに対する差を1位の多さに出し、均等をはるかに越える。以前のMortalは雀聖3に近い4位の値で学習している。新しい段落は<a href="#add-56-mortal">二つのMortal</a>で<mark class="guide-changed">強調</mark>している。</p></li>
               <li class="is-correction"><span class="guide-news-date">11月23日</span><p><span class="guide-news-tag">Added</span> 第56章に、4位を減らすことの各卓での価値を加えた。雀聖3と鳳凰卓では均等な出方より15%から19%多く、魂天の卓では価値がなく、そこで最も重いのは3位から2位への段差である。第55章の戦略にもその段差の一文を加えた。追加は<a href="#add-56-worth">4位を減らすことの価値</a>と<a href="#add-55-step">第55章の戦略</a>で<mark class="guide-changed">強調</mark>している。</p></li>
               <li><span class="guide-news-date">11月23日</span><p><a href="#throne-strategy">第55章は王座の間を測る</a>。無作為な42半荘から、王座の間は速いのではなく強く、副露者と副露手は玉の間と同じだとわかった。魂天は立直に対して聴牌を玉の間の打ち手と同じくらい押し（81.9%）、あなたはより多く降りている（74.2%）。とくに3位で（あなた62.9%、魂天86.0%）。大きな聴牌は押し、薄い終盤の聴牌と順位を変えられない聴牌は降りる。第1章から第54章は、下の訂正と追加を除いて変えていない。</p></li>
@@ -208,6 +209,7 @@
             <li><a href="#throne-room"><span class="contents-num">54</span><span class="contents-title">魂天、王座の間の初日。4位は特別ではなくなる</span><span class="contents-sub"><span class="new-tag">New</span> 王座の間 &#183; 11月21日追加</span></a></li>
             <li><a href="#throne-strategy"><span class="contents-num">55</span><span class="contents-title">王座の間は速いのではなく強い。大きな聴牌は押す、とくに3位から</span><span class="contents-sub"><span class="new-tag">New</span> 王座の間 &#183; 11月23日追加</span></a></li>
             <li><a href="#edge-split"><span class="contents-num">56</span><span class="contents-title">4位を減らすか1位を増やすか。均等な出方は、八段の余裕ぶんを雀聖3で失う</span><span class="contents-sub"><span class="new-tag">New</span> 段位の並び &#183; 11月23日追加</span></a></li>
+            <li><a href="#mikiri-rebuild"><span class="contents-num">57</span><span class="contents-title">より強い検討AI。LuckyJのルールは成り立ち、LuckyJとの差が見えるようになった</span><span class="contents-sub"><span class="new-tag">New</span> 検討AI &#183; 12月18日追加</span></a></li>
           </ol>
         </nav>
 
@@ -838,7 +840,7 @@
             <p class="chapter-kicker">第15章 &#183; Mikiriの検討 &#183; 9月28日追加</p>
             <p class="guide-new-tag">New</p>
             <h3>必要な対子を残し、役のない手では追わずにオリる</h3>
-            <p class="guide-rebuilt" id="mikiri-mortal-review"><b>12月18日にMikiriで作り直した。</b>Mikiriがあなたの打牌と一致するのは、Mortalのとき（73%）より少ない63%で、あなたの打ち方はLuckyJほどAIに近くはなくなった。またMortalが見送った[[9m]]のポンをMikiriはポンし、そのポンは際どい判断になった。役なしのリーチ、9巡目の2枚目の[[W]]、親のダマに対する判断は変わらない。</p>
+            <p class="guide-rebuilt" id="mikiri-mortal-review"><b>12月18日、Mikiriで作り直した。</b>Mikiriがあなたの打牌と一致するのは、Mortalのとき（73%）より少ない63%で、あなたの打ち方はLuckyJほどAIに近くはなくなった。またMortalが見送った[[9m]]のポンをMikiriはポンし、そのポンは際どい判断になった。役なしのリーチ、9巡目の2枚目の[[W]]、親のダマに対する判断は変わらない。</p>
             <p>この章は、放銃した局のどこが悪かったのかを調べる。LuckyJ戦術書が検討役に使っている麻雀AI、Mikiriが、<a href="replay.html" target="_blank" rel="noopener">9月27日と28日のあなたの7半荘</a>の全68局を再生し、あなたの選択をすべて評価した。打牌762回と、鳴ける場面201回である。Mikiriの第一候補とあなたの選択は、打牌の63%、鳴ける場面の92%で一致した。同じ数え方で、LuckyJの打牌はMikiriと74.5%、同卓した特上の人間の打牌は58.5%一致する。<mark id="fix-15-mikiri-1" class="guide-changed">つまりこの7半荘では、あなたの打ち方は二つの間にあり、人間のほうに近かった。</mark>最も離れたのは放銃した6局である。その6局の打牌60回のうち一致は57%で、17回はMikiriが10%未満しか付けなかった選択だった。</p>
             <p>この章で挙げる局と巡目は、すべて牌譜にリンクしている。リンク先ではその時点の卓が開き、選べるすべての手にMikiriの評価が付いている。放銃した6局のうち3局は、Mikiriもあなたと同じように打っていた。残りの3局は、それぞれ一つの判断に行き着く。</p>
             <div class="guide-data-scroll">
@@ -881,7 +883,7 @@
             <p class="chapter-kicker">第16章 &#183; 全対局のMikiri検討 &#183; 9月28日追加</p>
             <p class="guide-new-tag">New</p>
             <h3>安全牌は必要になるまで取っておく</h3>
-            <p class="guide-rebuilt" id="mikiri-fold-later"><b>12月18日にMikiriで作り直した。</b>Mikiriがあなたの打牌に異を唱える頻度は、どの卓の状況でもLuckyJに対するより多く、誰も脅威になっていないときは2.7倍で、Mortalは静かな卓では同じ頻度だった。守備の二つの習慣はLuckyJ自身の選択で測っているので数字が変わらず、例のうち三つ、<a href="#guide-first-row-genbutsu">現物の例</a>、<a href="#guide-first-row-tie">同じ受け入れの例</a>、<a href="#guide-three-red-fives">赤5が3枚の例</a>は読み方が変わった。</p>
+            <p class="guide-rebuilt" id="mikiri-fold-later"><b>12月18日、Mikiriで作り直した。</b>Mikiriがあなたの打牌に異を唱える頻度は、どの卓の状況でもLuckyJに対するより多く、誰も脅威になっていないときは2.7倍で、Mortalは静かな卓では同じ頻度だった。守備の二つの習慣はLuckyJ自身の選択で測っているので数字が変わらず、例のうち三つ、<a href="#guide-first-row-genbutsu">現物の例</a>、<a href="#guide-first-row-tie">同じ受け入れの例</a>、<a href="#guide-three-red-fives">赤5が3枚の例</a>は読み方が変わった。</p>
             <p>この章は、Mikiriでもっと多くの対局を見て、LuckyJならしないミスだけを残す。Mikiriが<a href="replay.html" target="_blank" rel="noopener">1月以降のあなたの115半荘</a>の打牌をすべて評価し、LuckyJの打牌も同じ方法ですべて評価した。<mark id="fix-16-mikiri-1" class="guide-changed">Mikiriがあなたの打牌に異を唱える頻度は、Mortalのときよりはるかに多く、LuckyJに対してよりもはるかに多い。Mikiriの第一候補と一致するのはあなたが63.9%、LuckyJが74.6%で、不一致はもう二人に共通する打ち方の好みではない。</mark>牌効率とリーチへの押しは、今もLuckyJと差がない。<mark id="fix-16-mikiri-2" class="guide-changed">字牌を切る順番と鳴きは差がある。最初の6巡で、孤立した字牌と孤立した数牌の効率が同じ場面では、Mikiriが10%未満とした種類を切ったのがあなたは7.3%、LuckyJは1.8%で、Mikiriが確信している鳴きをあなたが見送ったのは22.4%、LuckyJは13.5%である。この章はその二つを扱わない。</mark>守備には、LuckyJ自身の選択に照らしてもあなただけの習慣が一つある。</p>
             <p>不一致を卓の状況で分ける。<mark id="fix-16-mikiri-3" class="guide-changed">Mikiriがあなたに異を唱える頻度は、誰も脅威になっていないときもリーチが入っているときも、どの行でもLuckyJに対するより多い。守備の行を特徴づけるのは、不一致の向きである。</mark>手に安全牌があり、Mikiriは手を進めたかったが、あなたはオリた。LuckyJがオリる場面であなたが押すことはない。リーチに対して、Mikiriが60%以上を安全牌に付けている場面で生牌を切ったのは、打牌100回あたりあなたが1.8回、LuckyJが2.1回である。LuckyJなら押す場面であなたはオリており、その頻度はLuckyJ自身の約2倍である。</p>
             <div class="guide-data-scroll">
@@ -919,7 +921,7 @@
             <p class="chapter-kicker">第17章 &#183; 最近の対局 &#183; 9月29日追加</p>
             <p class="guide-new-tag">New</p>
             <h3>安全牌の残し方は正しい。早いリーチに気をつける</h3>
-            <p class="guide-rebuilt" id="mikiri-early-safe-tiles"><b>Mikiriで作り直した（12月18日）。</b>Mikiriは役牌をあなたより早く切り、LuckyJと同じなので、字牌の順番は単なるスタイルとは言えなくなった。9月28日の10回の放銃のうち、Mikiriが別の牌を切るのは4回である。浮き牌と現物の集計は評価AIを使っておらず、そのまま成り立つ。</p>
+            <p class="guide-rebuilt" id="mikiri-early-safe-tiles"><b>12月18日、Mikiriで作り直した。</b>Mikiriは役牌をあなたより早く切り、LuckyJと同じなので、字牌の順番は単なるスタイルとは言えなくなった。9月28日の10回の放銃のうち、Mikiriが別の牌を切るのは4回である。浮き牌と現物の集計は評価AIを使っておらず、そのまま成り立つ。</p>
             <p>9月24日以降の29半荘で、アガリが増えて失点が減った。<mark id="fix-17-mikiri-1" class="guide-changed">局の序盤の安全牌の残し方は、字牌の順番を除いてLuckyJと同じで、序盤の放銃は、まだ誰の手にも安全牌がほとんどないうちにかかったリーチによるものだった。</mark></p>
             <div class="guide-data-scroll">
               <table class="guide-data">
@@ -1112,7 +1114,7 @@
             <p class="chapter-kicker">第20章 &#183; 副露者を読む &#183; 9月29日追加</p>
             <p class="guide-new-tag">New</p>
             <h3>リーチには手を崩してオリ、副露者にはまず崩さない</h3>
-            <p class="guide-rebuilt" id="mikiri-break-folds"><b>Mikiriで作り直した（12月18日）。</b>結論はそのまま成り立つ。静かなマスであなたが手を崩した巡目でも、Mikiriはほとんどの場合手を残し、安全牌に置く重みはMortalより少し大きいだけである。変わったのは3つの巡目の1つ目で、Mikiriはあなたと同じ牌を切る。</p>
+            <p class="guide-rebuilt" id="mikiri-break-folds"><b>12月18日、Mikiriで作り直した。</b>結論はそのまま成り立つ。静かなマスであなたが手を崩した巡目でも、Mikiriはほとんどの場合手を残し、安全牌に置く重みはMortalより少し大きいだけである。変わったのは3つの巡目の1つ目で、Mikiriはあなたと同じ牌を切る。</p>
             <p>この章では、LuckyJがいつシャンテン数を戻してオリるのかを測る。山から引いた安全牌をそのままツモ切るのはタダなので、ここでは数えない。<mark id="fix-20-answer" class="guide-changed">短い答えはこうである。LuckyJはリーチにはシャンテン数を捨ててオリるが、副露者にはほとんど捨てない。どの安全牌を切っても手が1シャンテン遠くなる場面で、リーチ1人に対しては、テンパイに届く手で18%、1シャンテンで53%、2シャンテン以上で80%、安全牌を切った。副露者1人に対しては、同じ場面でそれぞれ3%、5%、4%だった。</mark>副露者に対して崩す頻度は、<a href="#caller-grid">第18章</a>のマスの値と、手の打点で決まる。</p>
             <p><b>言葉。</b><mark id="fix-20-words" class="guide-changed">手を崩すとは、このツモで届く最良の手より1シャンテン遠くなる安全牌を切ることである。基準はその最良の手である。最良の手に届く安全牌を切るのはタダのオリで、手に何も足さない安全牌のツモをそのままツモ切るのもその一つなので、数えない。手が届かなくなる形は2つある。安全牌を切るとツモの前の手から戻ってしまう場合と、ツモで一歩進めるのに、その一歩を取れるのが生牌だけで、安全牌を切るとその一歩を見送る場合である。どちらも同じ選択で、生牌なら最良の手になり、安全牌なら1シャンテン遠くなる。</mark>安全牌とは、すべての副露者、またはリーチ者に対して、現物、筋、2枚見えの字牌であるもの。脅威に向き合う巡目は、このツモで届く最良の手ごとに、次の3種類に分かれる。</p>
             <ul class="guide-list">
@@ -1632,7 +1634,7 @@
             <p class="chapter-kicker">第21章 &#183; 副露者を読む &#183; 9月29日追加</p>
             <p class="guide-new-tag">New</p>
             <h3>副露者の一段目には手を崩さない</h3>
-            <p class="guide-rebuilt" id="mikiri-quiet-breaks"><b>Mikiriで作り直した（12月18日）。</b>結論は新しい数字のまま成り立つ。Mikiriはあなたの一段目の巡目をMortalと同じくLuckyJのように打ち、12巡目以降の6回の崩しのうち、Mortalが3回支持したところを4回支持する。3つの巡目ではMikiriは前と同じく手を残し、1つ目だけ切る牌が違う。</p>
+            <p class="guide-rebuilt" id="mikiri-quiet-breaks"><b>12月18日、Mikiriで作り直した。</b>結論は新しい数字のまま成り立つ。Mikiriはあなたの一段目の巡目をMortalと同じくLuckyJのように打ち、12巡目以降の6回の崩しのうち、Mortalが3回支持したところを4回支持する。3つの巡目ではMikiriは前と同じく手を残し、1つ目だけ切る牌が違う。</p>
             <p>静かなマス、つまり副露者がアガれる確率が40%に満たない場面で、なぜLuckyJより多く手を崩すのかを見る。<a href="#break-folds">第20章</a>では、そこであなたは24回崩し、LuckyJの曲線の予測は12回だった。多い分のほとんどは9月20日以降、あなたの対局の検討を始めた週からの対局で、しかも多くは副露者がまだ一段目にいる間に起きている。9月20日より前は、静かなマスではLuckyJと同じように崩していた。</p>
             <div class="guide-data-scroll">
               <table class="guide-data">
@@ -1681,7 +1683,7 @@
             <p class="chapter-kicker">第22章 &#183; オリの引き金 &#183; 9月29日追加</p>
             <p class="guide-new-tag">New</p>
             <h3>オリは場ではなく、自分の手で決める</h3>
-            <p class="guide-rebuilt" id="mikiri-own-hand"><b>Mikiriで作り直した（12月18日）。</b>Mikiriを基準にすると、あなたのオリはMikiri自身のオリに近く、Mortalで出ていた大きな余分は消え、場もあなたのオリを動かさなくなった。残るのはドラに反応する部分で、場が出るのはリーチの宣言である。LuckyJの側は、特上卓1,079半荘のうち評価が終わった404半荘をMikiriで評価した結果である。</p>
+            <p class="guide-rebuilt" id="mikiri-own-hand"><b>12月18日、Mikiriで作り直した。</b>Mikiriを基準にすると、あなたのオリはMikiri自身のオリに近く、Mortalで出ていた大きな余分は消え、場もあなたのオリを動かさなくなった。残るのはドラに反応する部分で、場が出るのはリーチの宣言である。LuckyJの側は、特上卓1,079半荘のうち評価が終わった404半荘をMikiriで評価した結果である。</p>
             <p>この章では、リーチに対する余分なオリが何に反応しているかを見る。牌譜から分かるのは、相手側の事情（相手の手の大きさと直前の放銃）に反応しているのか、自分側の事情（自分の手の価値と場）に反応しているのかである。2026年1月以降の123半荘では、<mark id="fix-22-mikiri-1" class="guide-changed">Mikiriはあなたとほぼ同じ頻度でオリるので、説明すべき余分はほとんどなく、どの分け方でもあなたのオリはLuckyJの型から標準誤差の2倍に届かない。場が出るのはリーチの宣言だけで、Mikiriに対するあなたの上乗せは東場の22ポイントから南場の10ポイントに下がり、LuckyJは下がらない。次に出るのはドラだが弱く、ドラ2枚以上の1シャンテンでは、あなたは63%オリ、LuckyJは46%オリる。</mark></p>
             <p><b>まず言葉。</b><i>損な巡目</i>は、<a href="#break-folds">第20章</a>で数えた巡目である。リーチ1人を相手にツモり、どの安全牌（現物、筋、2枚見えの字牌）を切っても、このツモで届く最良の手より1シャンテン遠くなる。そこで<i>オリる</i>とは、安全牌を切ることを指す。<i>Mikiriの割合</i>は、同じ巡目でMikiriが安全牌に置く重みで、サイトにあるあなたの牌譜から読む。<i>余分なオリ</i>は、Mikiriの割合を超えたオリの数で、100巡目あたりで数える。LuckyJも同じ方法で、LuckyJ自身の巡目で測る。</p>
             <div class="guide-data-scroll">
@@ -2677,7 +2679,7 @@
             <p class="chapter-kicker">第35章 &#183; 押すか降りるか &#183; 10月12日追加</p>
             <p class="guide-new-tag">New</p>
             <h3>残りの少ない大きな手：押し続け、良い待ちを残す</h3>
-            <p class="guide-rebuilt" id="mikiri-thin-pushes"><b>12月18日にMikiriで作り直した。</b>この局面の押しと降りに対する検討者の評価は、Mikiriのものになった。表、運、ルールはあなたとLuckyJの対局から出していて、変わっていない。MikiriはMortalより押しを支持する回数が少なく、降りた局でテンパイを保つと答える回数も少ない。</p>
+            <p class="guide-rebuilt" id="mikiri-thin-pushes"><b>12月18日、Mikiriで作り直した。</b>この局面の押しと降りに対する検討者の評価は、Mikiriのものになった。表、運、ルールはあなたとLuckyJの対局から出していて、変わっていない。MikiriはMortalより押しを支持する回数が少なく、降りた局でテンパイを保つと答える回数も少ない。</p>
             <p>この章では、あなたの押しが損をしている唯一の局面を調べる。門前ならリーチの1翻を含めて3翻以上、残り3枚以下の待ちのテンパイで、誰かがリーチしていて、テンパイを保つ牌がすべて危険な局面である。1月以降この局面は57回あり、42回押した。</p>
             <div class="guide-data-scroll">
               <table class="guide-data">
@@ -2766,7 +2768,7 @@
             <p class="chapter-kicker">第37章 &#183; 押すか降りるか &#183; 10月12日追加</p>
             <p class="guide-new-tag">New</p>
             <h3>15回の降りを打ち切る</h3>
-            <p class="guide-rebuilt" id="mikiri-fold-whatif"><b>12月18日にMikiriで作り直した。</b>打ち切りはやり直していない。打ち切りではMortalがすべての席を、シミュレーターとして打っていて、その結果は以前のままである。変わったのは、それぞれの降りに対する検討者の評価だけで、これはMikiriのものになった。Mikiriがテンパイを保つのは15回の降りのうち3回で、Mortalは6回だったので、ルールが変わる。</p>
+            <p class="guide-rebuilt" id="mikiri-fold-whatif"><b>12月18日、Mikiriで作り直した。</b>打ち切りはやり直していない。打ち切りではMortalがすべての席を、シミュレーターとして打っていて、その結果は以前のままである。変わったのは、それぞれの降りに対する検討者の評価だけで、これはMikiriのものになった。Mikiriがテンパイを保つのは15回の降りのうち3回で、Mortalは6回だったので、ルールが変わる。</p>
             <p>この章では、第35章の15回の降りのwhat-ifを打つ。それぞれの降りを、その巡目から両方の打ち方で打った。降りた牌と、押し、つまりテンパイを保つ牌のうちMortalが最も重みを置いた牌である。その後はMortalが4人すべてを打ち、局の終わりから半荘の終わりまで500回打ち切った。1回は実際の山で、499回は誰も見ていない牌を並べ替えた山で、手牌はすべて実際のまま。各標本で両方の打ち方を雀聖3の玉の間の段位ポイントで採点したので、順位で比べている。<mark id="fix-37-mikiri-1" class="guide-changed">この打ち切りは、Mortalがすべての席を、シミュレーターとして打ったもので、Mikiriが検討者になったときにもやり直していない。やり直せば、15,000回の半荘の残りの打ち切りになり、計算に約200時間かかる。表と、この章のこの先にある検討者の評価は、Mikiriがテンパイを保つ方に置いた重みである。</mark></p>
             <div class="guide-data-scroll">
               <table class="guide-data">
@@ -2812,7 +2814,7 @@
             <p class="chapter-kicker">第38章 &#183; 押すか降りるか &#183; 10月13日追加</p>
             <p class="guide-new-tag">New</p>
             <h3>LuckyJより少しだけ多く降りるべき理由</h3>
-            <p class="guide-rebuilt" id="mikiri-fold-theory"><b>12月18日にMikiriで作り直した。</b>この章の数字は、あなたの対局、LuckyJの対局、第37章の打ち切りから出している。打ち切りはMortalがシミュレーターとして打ったもので、やり直していないので、数字は以前のままである。変わるのは1文で、待ちの少ない大きな手の助言が、Mikiriの評価に従うようになった。</p>
+            <p class="guide-rebuilt" id="mikiri-fold-theory"><b>12月18日、Mikiriで作り直した。</b>この章の数字は、あなたの対局、LuckyJの対局、第37章の打ち切りから出している。打ち切りはMortalがシミュレーターとして打ったもので、やり直していないので、数字は以前のままである。変わるのは1文で、待ちの少ない大きな手の助言が、Mikiriの評価に従うようになった。</p>
             <p>この章では、LuckyJより少しだけ多く降りるべき理屈と、EVの差を生んでいるものを調べる。リーチに対する押しが得になるのは、アガれる確率とアガったときに半荘へもたらす価値の積が、放銃する確率とその損の積を上回り、さらに降りたときの損と比べても上回るときである。この比較の数字はすべて、打ち手自身のものだ。あなたの数字がLuckyJと違いうる理由は3つある。打っている点数の仕組み、相手、そして押す牌の読み。実際に違っていたのは最後の1つだけだった。</p>
             <div class="guide-data-scroll">
               <table class="guide-data">
@@ -3533,7 +3535,7 @@
             <p class="chapter-kicker">第48章 &#183; 最近の対局 &#183; 10月22日追加</p>
             <p class="guide-new-tag">New</p>
             <h3>直近10半荘で変わったこと。悪い配牌をアガれている</h3>
-            <p class="guide-rebuilt" id="mikiri-ten-games"><b>Mikiriで再構築、12月18日。</b> 結論は変わらず、数字だけが新しくなった。Mikiriは以前の検討より多くの打牌を指摘するので、序盤の差は1半荘あたり7.91に対して7.1と小さくなり、あなたの安全牌の割合は今もその割合と同じである。</p>
+            <p class="guide-rebuilt" id="mikiri-ten-games"><b>12月18日、Mikiriで作り直した。</b> 結論は変わらず、数字だけが新しくなった。Mikiriは以前の検討より多くの打牌を指摘するので、序盤の差は1半荘あたり7.91に対して7.1と小さくなり、あなたの安全牌の割合は今もその割合と同じである。</p>
             <p>
               この章は、直近の好調で何が変わったかを調べる。10月19日から10月22日の10半荘、103局を、その前の217半荘と比べた。結果は1着が7回、2着が2回、4着が1回で、段位ポイントは+866、1半荘あたり86.6、あなたの平均の&#8722;3.8を標準誤差1.9だけ上回っている。いつもの割合なら、1着が7回以上になるのは0.5%だから、一部は運である。局の中身では、互いに合う3つのことが本物に見える。悪い配牌をアガれていること、手が速くなったこと、1人のリーチにだれにも当たっていないことである。<mark id="fix-48-lone" class="guide-changed">次の15半荘では、1人のリーチの65局で4回当たり（いつもは5.1回）、3つ目はほとんど一連の好調だった（第50章）。ほかの2つは変わらなかった。</mark>強く降りたかどうかだけは、確かめられなかった。
             </p>
@@ -3705,7 +3707,7 @@
             <p class="chapter-kicker">第50章 &#183; 最近の対局 &#183; 10月23日追加</p>
             <p class="guide-new-tag">New</p>
             <h3>さらに15半荘。悪い配牌の和了は続き、1人のリーチへの放銃ゼロは続かなかった</h3>
-            <p class="guide-rebuilt" id="mikiri-run-update"><b>Mikiriで再構築、12月18日。</b> 結論は変わらず、数字が新しくなった。25%未満と見る放銃は17回のうち7回で前と同じだが、同じ7回ではない。10月24日の東4局のリーチをMikiriは認めるので、下の4つのうち3つがMikiriの指摘する牌である。</p>
+            <p class="guide-rebuilt" id="mikiri-run-update"><b>12月18日、Mikiriで作り直した。</b> 結論は変わらず、数字が新しくなった。25%未満と見る放銃は17回のうち7回で前と同じだが、同じ7回ではない。10月24日の東4局のリーチをMikiriは認めるので、下の4つのうち3つがMikiriの指摘する牌である。</p>
             <p>
               第48章のあと、あなたはさらに15半荘を打った。1着が5回、2着が4回、3着が4回、4着が2回で、段位ポイントは+473、1半荘あたり31.5である。その前の10半荘と合わせると25半荘で+1,339、1半荘あたり53.6になる。10月1日のピークからは、93半荘で&#8722;1,057、1半荘あたり&#8722;11.4で、第45章では68半荘で&#8722;2,396だった。第48章は3つのことを本物と呼んだが、この15半荘は、それが見ていなかった局での試験である。
             </p>
@@ -3761,7 +3763,7 @@
             <p class="chapter-kicker">第51章 &#183; 最近の対局 &#183; 11月10日追加</p>
             <p class="guide-new-tag">New</p>
             <h3>1半荘あたり+5のペース。安定して上がるのに必要なことと、変える1種類の打牌</h3>
-            <p class="guide-rebuilt" id="mikiri-steady-rise"><b>Mikiriで再構築、12月18日。</b> 打牌の梃子は変わらず、より大きくなった。Mikiriが25%未満と見る、テンパイしていない手からの打牌は6,876回で、前と同じく、残りより放銃しやすく、高くつく。LuckyJもそうした牌を切るが、割合は17.7%で、あなたは28.9%だから、下げる数字は、Mikiriが印をつける（5%未満）牌への放銃、半荘あたり0.35回で、LuckyJの0.20回に近づける。</p>
+            <p class="guide-rebuilt" id="mikiri-steady-rise"><b>12月18日、Mikiriで作り直した。</b> 打牌の梃子は変わらず、より大きくなった。Mikiriが25%未満と見る、テンパイしていない手からの打牌は6,876回で、前と同じく、残りより放銃しやすく、高くつく。LuckyJもそうした牌を切るが、割合は17.7%で、あなたは28.9%だから、下げる数字は、Mikiriが印をつける（5%未満）牌への放銃、半荘あたり0.35回で、LuckyJの0.20回に近づける。</p>
             <p>
               この章は、安定して上がるのに何が要るかを調べる。10月23日から11月10日までの61半荘は、1着18回、2着17回、3着13回、4着13回で、段位ポイントは&#8722;72、1半荘あたり1.2のマイナスである。今は5,620で、ピークの6,749より1,129低い。答えは3つに分かれる。この対局で何かが壊れたわけではない。このガイドを始めてからのあなたのペースは1半荘あたり+4.9段位ポイントで、これほど小さいペースは61半荘では見えない。そして、LuckyJとの差のうち、場所を指させるのは1種類の打牌だけである。テンパイしていない手から、安全でない牌を、同じ近さを保てる別の牌があるのに切ることである。
             </p>
@@ -3960,7 +3962,7 @@
             <p class="chapter-kicker">第52章 &#183; 最近の対局 &#183; 11月18日追加</p>
             <p class="guide-new-tag">New</p>
             <h3>魂天へ向かう58半荘。鳴きは稼いでいて、流局で失うのは鳴きのあとの1枚</h3>
-            <p class="guide-rebuilt" id="mikiri-draw-tenpai"><b>Mikiriで再構築、12月18日。</b> Mikiriは前と同じようにあなたの鳴きを支持し、表の結果は変わらないが、最初のリーチの場面ではあなたよりリーチが少ないので、もっとリーチするという助言はLuckyJだけに基づき、終盤の押しもMikiriがする割合は減った。</p>
+            <p class="guide-rebuilt" id="mikiri-draw-tenpai"><b>12月18日、Mikiriで作り直した。</b> Mikiriは前と同じようにあなたの鳴きを支持し、表の結果は変わらないが、最初のリーチの場面ではあなたよりリーチが少ないので、もっとリーチするという助言はLuckyJだけに基づき、終盤の押しもMikiriがする割合は減った。</p>
             <p>
               この章は、最近の3着の増加が、安全な牌を残さないことや鳴きの増加から来たのか、流局でテンパイを取るための鳴きが働いているのかを調べる。11月11日から18日までの58半荘は、1着20回、2着16回、3着17回、4着5回で、段位ポイントは+2,438、1半荘あたり42.0、5,620から8,058になり、11月17日に最高の8,265だった。2つに分かれる。最初の32半荘は13、9、10、0で+2,441、1半荘あたり76.3。最後の26半荘は7、7、7、5で&#8722;3、そのうち最後の10半荘は0、4、5、1で&#8722;87である。
             </p>
@@ -4092,6 +4094,7 @@
             <p class="chapter-kicker">第53章 &#183; 段位の並び &#183; 11月21日追加</p>
             <p class="guide-new-tag">New</p>
             <h3>雀聖2から魂天までと鳳凰卓の段位。魂天に要る強さは八段と同じ</h3>
+            <p class="guide-rebuilt" id="mikiri-tier-ladder"><b>12月18日、まだ作り直していない。</b>この章は今もすべての段位を以前のMortalで測っている。12月17日からの検討AIであるMikiriで鳳凰卓と玉の間を採点する計算がまだ続いていて、終わりしだい測り直す。今わかっていることは<a href="#mikiri-rebuild">第57章</a>に書いた。Mikiriでも玉の間の段位は同じ順に並ぶ。</p>
             <p>下の図は、雀聖2以上と鳳凰卓の段位を並べたもので、段位ごとに色のついた範囲で、上ほど高い段位になっている。この章の残りが、その作り方の説明である。横に読むこと。同じ高さにある線は同じ強さを要する。</p>
             <p><b>先に答え。</b><mark id="fix-53-short" class="guide-changed">雀聖2に届くには図の目盛りで2.53、雀聖3には2.51が要る。どちらも八段に届く2.48に足りず、七段の帯の中にある。魂天の2.49と八段の2.48は、このデータで分かる範囲では同じ強さである。二本の線の差は1半荘あたり0.01着で、誤差と同じ大きさしかない。九段の2.43、十段の2.39、天鳳位の2.35は、雀魂のどの段位よりも上を求める。</mark></p>
             <!-- tier-bands -->
@@ -4293,7 +4296,7 @@
             <p class="chapter-kicker">第54章 &#183; 王座の間 &#183; 11月21日追加</p>
             <p class="guide-new-tag">New</p>
             <h3>魂天、王座の間の初日。4位は特別ではなくなる</h3>
-            <p class="guide-rebuilt" id="mikiri-throne-room"><b>Mikiriで作り直した、12月18日。</b>ポイント、相手、放銃の代償は検討役を使っておらず、そのまま成り立つ。どの検討役が王座の間に合うかの段落はMikiriの二つのbotを挙げるようにし、あなたの一局は両方のbotで読み直した。</p>
+            <p class="guide-rebuilt" id="mikiri-throne-room"><b>12月18日、Mikiriで作り直した。</b>ポイント、相手、放銃の代償は検討役を使っておらず、そのまま成り立つ。どの検討役が王座の間に合うかの段落はMikiriの二つのbotを挙げるようにし、あなたの一局は両方のbotで読み直した。</p>
             <p>11月20日に魂天になった。この章は、王座の間で打ち方をどう変えるべきかを調べる。最初の三半荘は3位、2位、4位だった。変わったのは三つある。ポイント、相手、そしてMikiriのどのbotに検討させるかである。いちばん大きいのはポイントで、それが動かす判断は一種類である。</p>
             <p><b>先に答え。</b>3位で満貫級の手なら押す。そこでの放銃は以前は和了1.23回分だったが、今は0.87回分である。2位でも同じ向きで、動きは小さく1.33から1.10。1位では何も変わらず（1.46から1.42）、南4局のトップは以前より守る価値が高い。3,900の手はほとんど動かないので、薄い安手の押しについての第38章のルールはそのまま残る。最終得点は、順位が決める分を超えては何も生まなくなった。<mark id="fix-54-field" class="guide-changed">王座の間の相手は放銃の頻度は玉の間と同じだが、最後まで残る人が多いので、ツモか流局まで進む局が増える。</mark></p>
             <!-- throne-steps -->
@@ -4454,7 +4457,7 @@
             <p class="chapter-kicker">第55章 &#183; 王座の間 &#183; 11月23日追加</p>
             <p class="guide-new-tag">New</p>
             <h3>王座の間は速いのではなく強い。大きな聴牌は押す、とくに3位から</h3>
-            <p class="guide-rebuilt" id="mikiri-throne-strategy"><b>Mikiriで作り直した、12月18日。</b>王座の間と魂天の打ち方は検討役を使っておらず、そのまま成り立つ。あなたの500局面は、Mikiriの二つのbotで評価し直した。戦略の規則は変わらない。4翻以上の薄い待ちではMikiriの押しがあなたより少ないので、その規則は魂天と、押しが得だったかどうかに支えられている。</p>
+            <p class="guide-rebuilt" id="mikiri-throne-strategy"><b>12月18日、Mikiriで作り直した。</b>王座の間と魂天の打ち方は検討役を使っておらず、そのまま成り立つ。あなたの500局面は、Mikiriの二つのbotで評価し直した。戦略の規則は変わらない。4翻以上の薄い待ちではMikiriの押しがあなたより少ないので、その規則は魂天と、押しが得だったかどうかに支えられている。</p>
             <p>この章は、王座の間の対局全体を見て、王座の間が玉の間とどう違うかを測る。聴牌に届く速さと立直の巡目、副露のあとの副露者の聴牌率、副露手の大きさ、あなたの平均順位の動き、聴牌を降りる頻度である。そのうえで王座の間の戦略を示す。</p>
             <p><b>先に答え。</b>王座の間は玉の間より強く、平均順位が下がったのはそのためである。速くはない。聴牌する巡目も立直の巡目もほぼ同じで、副露者が各副露のあとに聴牌している割合も玉の間と同じである。違うのは、最後まで残る人が多いことである。魂天は立直に対して聴牌を玉の間の打ち手より多く降りてはいない。<mark id="fix-55-mikiri-1" class="guide-changed">魂天の点を使うMikiriは、あなたの局面の75.2%で押し、これはあなたの74.2%とほぼ同じである。雀聖3の点を使うと69.3%である。</mark>大きな聴牌は押す、とくに3位から。薄い終盤の聴牌は降りる。順位を変えられない聴牌は、前の半荘でしたとおり降りる。</p>
             <p><b>先に言葉。</b>ここでの局面とは、あなたが聴牌していて、他家が立直しており、聴牌を保つ牌がどれも立直に危険な巡目を指す（現物、筋、生きていない字牌がない）。押すとはその牌を切ること、降りるとは別の牌を切って聴牌を崩すことである。生き牌とは、和了牌のうち見えていない枚数である。魂天とは、11月18日から23日の王座の間の無作為な42半荘の打ち手（魂天と同卓の雀聖）を指し、全席を数えている。</p>
@@ -4621,7 +4624,7 @@
             <p class="chapter-kicker">第56章 &#183; 段位の並び &#183; 11月23日追加</p>
             <p class="guide-new-tag">New</p>
             <h3>4位を減らすか1位を増やすか。均等な出方は、八段の余裕ぶんを雀聖3で失う</h3>
-            <p class="guide-rebuilt" id="mikiri-edge-split"><b>Mikiriで作り直した、12月18日。</b>変わったのは検討役の段落だけで、二つのMortalの代わりにMikiriのbotを読むようにした。出方、線、ポイントは検討役を使っておらず、そのまま成り立つ。</p>
+            <p class="guide-rebuilt" id="mikiri-edge-split"><b>12月18日、Mikiriで作り直した。</b>変わったのは検討役の段落だけで、二つのMortalの代わりにMikiriのbotを読むようにした。出方、線、ポイントは検討役を使っておらず、そのまま成り立つ。</p>
             <p>この章は、強さの差が1位から4位のどこに出るか、そして4位回避を評価に入れると第53章の目盛りで各段位の線がどう動くかを調べる。</p>
             <p><b>先に答え。</b>同じ強さでも、1位の多さとして出ることもあれば、4位の少なさとして出ることもある。玉の間では4位が減る速さは1位が増える速さの2倍で、鳳凰卓では同じ速さ、王座の間でもほぼ同じ速さである。雀聖3は平均的な打ち手から1半荘18ポイントを取るので、差がどの順位に出るかで手元に残る分が決まる。鳳凰卓の均等な出方だと魂天への線は2.49から2.47に動き、そこは平均的な八段のいる位置である。その出方のまま雀聖3にいる八段は、1半荘0.5ポイントも稼げない。王座の間では出方は関係なくなる。あなた自身の出方はまだ見分けられず、LuckyJの出方は玉の間より鳳凰卓に近い。</p>
             <!-- edge-split -->
@@ -4787,6 +4790,125 @@
               <strong>例外</strong> 出方は部屋の平均である。一人の出方を読むには数千半荘が要り、LuckyJの1,079半荘でも目盛りで1.2の幅が残る。一人の八段がどちらの出方かは分からない。
             </div>
             <p class="evidence-note"><b>根拠</b> 割合の傾きは第53章の当てはめから。玉の間南風戦10万卓（11月18日から20日）、王座の間南風戦全79,867卓（7月20日から11月20日）、鳳凰卓15,929半荘（10月6日から11月5日）で、各席の順位を他の三人に対する強さで見た。雀聖3の順位別ポイントは1万卓の平均、鳳凰卓のものは固定値。二つの出方には、あなたの玉の間370半荘とLuckyJの特上卓1,079半荘を使い、半荘単位のブートストラップを2,000回行った。Mikiriのbotは、それぞれ4,000半荘をMortal-S42三体と打たせたもの（<code>analysis/mikiri-duel-2026-12-17.json</code>）で、Mikiriは<a href="https://riichi.miai.moe/">Miai Mahjong by nanomena</a>のエンジンである。<code>mine_edge_split.py</code>と<code>build_edge_split.py</code>。</p>
+          </div>
+          <nav class="chapter-next" aria-label="次の章"><a href="#mikiri-rebuild"><span class="chapter-next-label">次の章 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span class="chapter-next-title"><i>57</i>より強い検討AI。LuckyJのルールは成り立ち、LuckyJとの差が見えるようになった</span></a></nav>
+        </section>
+
+        <section class="point" id="mikiri-rebuild">
+          <div class="point-number">57</div>
+          <div class="point-body">
+            <p class="chapter-kicker">第57章 &#183; 検討AI &#183; 12月18日追加</p>
+            <p class="guide-new-tag">New</p>
+            <h3>より強い検討AI。LuckyJのルールは成り立ち、LuckyJとの差が見えるようになった</h3>
+            <p>この章は、ガイドの結論のうちMortalの判断に頼っていたものはどれか、それはより強い検討AIでも成り立つかを問う。12月17日から検討AIはMikiriである。<a href="https://riichi.miai.moe/">nanomena氏のMiai Mahjong</a>のエンジンだ。サイトの全牌譜と、Mortalを引用していた全ての章を、Mikiriで測り直した。該当する章の冒頭には、その章で何が変わったかを1行で書いた。変わった文にはハイライトを付け、この章に変更をまとめた。</p>
+            <p><b>短い答え。</b>LuckyJの実測値に基づくルールはそのまま成り立つ。ガイドの大部分がこれに当たる。Mortalはあなたの打牌をLuckyJの打牌よりきれいだと評価していた。MikiriはLuckyJの打牌をどの集団よりもきれいだと評価し、あなたの打牌をLuckyJと人間の集団の間に置く。その差の大半は局の最初の12巡にある。MikiriはLuckyJよりダマに構えるので、リーチについてはガイドはLuckyJに従う。大きな放銃のうち、検討AIなら切らなかった牌が増えた。例のカード16枚は答えが変わった。</p>
+            <p><b>なぜMikiriか。</b>Mortal-S42の3体を相手にした4,000半荘で、Mikiriはどの設定でも平均順位2.39から2.43だった。同じ強さなら2.50になる。Mortal-S42は、ガイドが最初に使ったMortalを0.04上回っていた。Mikiriは1つのモデルで、各順位の価値を外から与える。玉の間の牌譜には+30、+15、0、&#8722;45を与えている。4位が3位より3段低い、雀聖3のポイントと同じ形だ。王座の間の牌譜には+45、+15、&#8722;15、&#8722;45を与えている。第54章で述べた魂天のポイントと同じ均等な段である。2つの設定は、あなたの玉の間の判断の94%で同じ第一候補を挙げる。</p>
+            <p><b>言葉。</b>検討AIは打てる手すべてに百分率を付ける。<i>第一候補</i>は最も高く評価した手である。ここでは、検討AIが5%未満とした手を<i>低評価</i>と呼ぶ。牌譜ページが印を付ける線と同じだ。低評価は、はっきり良い手が他にあったという意味である。その局では何も失わない手も多く、LuckyJも低評価の手を打つ。</p>
+            <!-- mikiri-reviewers -->
+            <div class="guide-data-scroll">
+              <table class="guide-data mikiri-reviewers-table">
+                <thead>
+                  <tr><th>誰の打牌か</th><th>打牌数</th><th>Mortalの第一候補</th><th>Mikiriの第一候補</th><th>Mortalの低評価</th><th>Mikiriの低評価</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>LuckyJ</td><td>8,386</td><td>72.7%</td><td>72.8%</td><td>6.9%</td><td>8.1%</td></tr>
+                  <tr><td>あなた</td><td>8,997</td><td>76.7%</td><td>63.6%</td><td>4.9%</td><td>14.8%</td></tr>
+                  <tr><td>玉の間の対戦相手</td><td>6,841</td><td>72.5%</td><td>58.4%</td><td>7.1%</td><td>19.1%</td></tr>
+                  <tr><td>LuckyJの卓の特上の打ち手</td><td>7,493</td><td>72.1%</td><td>59.1%</td><td>7.7%</td><td>19.7%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- /mikiri-reviewers -->
+            <p><b>検討AIに見えるもの。</b>表は同じ打牌を2つの検討AIで見たものである。Mortalは4つの集団とほぼ同じだけ一致する。第一候補が実際の打牌と同じ割合は、LuckyJで72.7%、あなたで76.7%、2つの集団で約72%だ。Mortalはあなたの打牌の4.9%、LuckyJの打牌の6.9%を低評価とした。Mortalの目では、あなたはLuckyJより悪い牌を切っていなかった。MikiriはLuckyJとはMortalと同じだけ一致する（72.8%）。人間とはずっと一致しない。あなたで63.6%、2つの集団で58〜59%だ。低評価はLuckyJの打牌の8.1%、あなたの14.8%、2つの集団の19〜20%である。このガイドはあなたをLuckyJと比べて測る。Mikiriは、LuckyJの打ち方と強い人間の打ち方を見分ける、このガイドで初めての検討AIである。</p>
+            <!-- mikiri-kinds -->
+            <div class="guide-data-scroll">
+              <table class="guide-data mikiri-kinds-table">
+                <thead>
+                  <tr><th>判断の種類</th><th>あなたの回数</th><th>Mortalの低評価</th><th>Mikiriの低評価</th><th>LuckyJ、Mikiriの低評価</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>打牌、1〜6巡目</td><td>22,590</td><td>7.1%</td><td class="gap">12.7%</td><td>4.3%</td></tr>
+                  <tr><td>打牌、7〜12巡目</td><td>15,278</td><td>9.1%</td><td class="gap">17.4%</td><td>9.5%</td></tr>
+                  <tr><td>打牌、13巡目以降</td><td>5,083</td><td>9.9%</td><td class="gap">17.3%</td><td>10.7%</td></tr>
+                  <tr><td>リーチ宣言</td><td>678</td><td>4.0%</td><td class="gap">22.6%</td><td>15.6%</td></tr>
+                  <tr><td>リーチできたが宣言しなかった</td><td>1,037</td><td>12.0%</td><td class="gap">21.0%</td><td>14.9%</td></tr>
+                  <tr><td>鳴いた</td><td>2,112</td><td>10.2%</td><td class="gap">15.8%</td><td>9.0%</td></tr>
+                  <tr><td>鳴かなかった</td><td>9,873</td><td>2.1%</td><td>3.7%</td><td>2.3%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- /mikiri-kinds -->
+            <p><b>LuckyJとの差はどこにあるか。</b>2つ目の表は、あなたの玉の間370半荘の全判断と、LuckyJ自身の席の特上1,079半荘を、どちらも玉の間の価値を与えたMikiriで評価したものである。打牌の低評価はあなたが14.9%、LuckyJが6.9%だ。差が最も大きいのは序盤である。1〜6巡目は12.7%対4.3%でLuckyJの3倍、7〜12巡目は17.4%対9.5%である。鳴いた判断の低評価は15.8%対9.0%だ。Mortalではどれも見えなかった。Mortalはあなたの序盤の打牌の7.1%を低評価としていた。</p>
+            <!-- mikiri-early -->
+            <div class="guide-data-scroll">
+              <table class="guide-data mikiri-early-table">
+                <thead>
+                  <tr><th>低評価の打牌、100打牌あたり</th><th>あなた、1〜6巡目</th><th>LuckyJ</th><th>あなた、7〜12巡目</th><th>LuckyJ</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>端の牌を切ったが、Mikiriは中の牌を切る</td><td>3.8</td><td>1.0</td><td>5.5</td><td>2.6</td></tr>
+                  <tr><td>中の牌を切ったが、Mikiriは端の牌を切る</td><td>3.7</td><td>1.5</td><td>3.8</td><td>2.5</td></tr>
+                  <tr><td>どちらも中の牌</td><td>2.7</td><td>1.0</td><td>6.0</td><td>3.1</td></tr>
+                  <tr><td>どちらも端の牌</td><td>2.4</td><td>0.8</td><td>2.0</td><td>1.2</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- /mikiri-early -->
+            <p><b>序盤の打牌。</b>端の牌は字牌と1・9、中の牌は2から8である。3つ目の表は、低評価の打牌を、あなたが切った牌とMikiriが切りたかった牌で分けた。差は両方向にある。1〜6巡目に、Mikiriが中の牌を切りたいところで端の牌を切ったのは100打牌に3.8回、LuckyJは1.0回だ。Mikiriが端の牌を切りたいところで中の牌を切ったのは3.7回、LuckyJは1.5回である。3つの巡目で見る。<a href="replay.html?g=261114-4f2914a8-5635-4f34-bf06-5fcbef2dc226&amp;r=East+2-0&amp;t=6" data-you="S">11月13日23:42の対局、東2局の6巡目</a>、手牌は[[5m]][[6m]][[7m]] [[1p]][[2p]][[3p]] [[6p]][[7p]][[7p]][[8p]][[9p]] [[5s]][[6s]]と客風の[[S]]で、[[S]]を切った。Mortalの評価は79%だった。Mikiriは99%で[[7p]]を切り、[[S]]を残す。<a href="replay.html?g=261110-0b24a1d5-2225-4735-8507-cecb6b4c4ce5&amp;r=South+1-1&amp;t=6" data-you="F">11月9日17:34の対局、南1局1本場の6巡目</a>、[[4m]][[4m]][[5m]][[5m]][[5m]][[6m]] [[3p]][[3p]][[4p]] [[2s]] [[5s]][[7s]][[9s]]から孤立した[[F]]を切り、Mortalの評価は83%だった。Mikiriは99%で[[2s]]を切り、[[F]]を残す。3つ目は逆向きである。<a href="replay.html?g=261113-4ffcd05d-7ff9-400f-a7a1-373a885ba0e9&amp;r=South+3-0&amp;t=2" data-you="8p">11月13日00:02の対局、南3局の2巡目</a>、[[2m]][[2m]][[3m]] [[2p]][[2p]][[4p]] [[8p]] [[7s]][[7s]][[8s]][[8s]][[9s]][[9s]]と孤立した[[C]]から[[8p]]を切り（Mortal 67%）、Mikiriは99.8%で[[C]]を切る。</p>
+            <p>これらの巡目について、単純な読みを1つ試した。5ブロックが揃えば端の牌を残す、という読みである。これは成り立たなかった。ブロックの数は両方の種類で変わらない。だからこの章は序盤の打牌のルールを出さず、数だけを示す。最初の6打牌の12.7%が低評価で、LuckyJは4.3%だ。どの牌を残すかは、第17章で測ったLuckyJの残し方が引き続き基準になる。</p>
+            <p><b>リーチ。</b>Mikiriはあなたのリーチ678回の22.6%を低評価とする。Mortalでは4.0%だった。MikiriはLuckyJ自身のリーチ2,170回の15.6%も低評価とする。リーチできる手でダマかオリを選んだとき、その選択の低評価はあなたが21.0%、LuckyJが14.9%である。ここでMikiriとLuckyJは分かれる。Mikiriのほうがずっとダマに構える。ガイドのリーチのルールはLuckyJの結果で測ったもので、LuckyJは特上でリーチ1回あたり+2,941点を得ている。だから第24章、第25章、第31章、第52章はLuckyJの率をルールのままにし、あなたの率がLuckyJの率を超える分だけを直す対象とする。その分のほとんどは第31章の4つの確認で拾える。</p>
+            <p><b>章ごとの変更。</b>数字は各章の冒頭の1行へのリンクである。第1章から第14章、第18章、第19章、第32章、第33章、第36章、第39章から第41章、第44章、第49章は、結論に検討AIを使っておらず、そのままである。</p>
+            <!-- mikiri-changes -->
+            <div class="guide-data-scroll">
+              <table class="guide-data mikiri-changes-table">
+                <thead>
+                  <tr><th>章</th><th>変わらないこと</th><th>変わったこと</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><a href="#mikiri-mortal-review">15</a></td><td>役なしリーチ、2枚目の[[W]]、親のダマ。</td><td>Mikiriの第一候補があなたの打牌と同じ割合は63%で、Mortalでは73%だった。Mortalが見送った[[9m]]のポンをMikiriは鳴くので、このポンは微妙な判断になる。</td></tr>
+                  <tr><td><a href="#mikiri-fold-later">16</a></td><td>2つの守備の習慣。LuckyJ自身の選択で測っている。</td><td>Mikiriはどの種類の卓でも、LuckyJよりあなたと多く食い違う。3つの例の読みが変わった。</td></tr>
+                  <tr><td><a href="#mikiri-early-safe-tiles">17</a></td><td>残り牌と現物の数。</td><td>MikiriはLuckyJと同じく、役牌をあなたより早く切る。字牌の順番は詰めるべき差になった。9月28日の放銃10回のうち4回で別の牌を切る。</td></tr>
+                  <tr><td><a href="#mikiri-break-folds">20</a></td><td>結論。</td><td>3つの巡目の1つ目で、Mikiriはあなたと同じ牌を切る。</td></tr>
+                  <tr><td><a href="#mikiri-quiet-breaks">21</a></td><td>結論。</td><td>終盤に手を崩した6回のうちMikiriは4回を支持する。Mortalは3回だった。</td></tr>
+                  <tr><td><a href="#mikiri-own-hand">22</a></td><td>ドラのある手で、LuckyJは進めてあなたはオリる。</td><td>Mikiriと比べるとあなたの余分なオリは小さく、局による違いもなくなった。局の違いはリーチ宣言に出る。</td></tr>
+                  <tr><td><a href="#mikiri-pushes-pay">23</a></td><td>押し。23回のうち17回でMikiriの第一候補はあなたの牌である。</td><td>役なしリーチ4回のうち1回をMikiriは見送る。</td></tr>
+                  <tr><td><a href="#mikiri-big-hands">24</a></td><td>ルール。LuckyJの率に基づく。</td><td>大物手のリーチ7回のうち、Mikiriが見込むのは約2回である。</td></tr>
+                  <tr><td><a href="#mikiri-riichi-place">25</a></td><td>章全体。LuckyJの実測値に基づく。</td><td>引用している2つの評価だけ。</td></tr>
+                  <tr><td><a href="#mikiri-losing-run">26</a></td><td>この期間のあなたの判断は崩れていない。</td><td>4位の対局の2つの手が支持されなくなった。[[6s]]の宣言と[[3s]]の押しである。</td></tr>
+                  <tr><td><a href="#mikiri-plateau">27</a></td><td>表。</td><td>2軒リーチのカードでMikiriは[[3p]]を切る。Mortalは[[2s]]だった。</td></tr>
+                  <tr><td><a href="#mikiri-dealer-call">28</a></td><td>ルール。LuckyJの率に基づく。</td><td>東3局の現物はMikiriも切るので、Mikiriから見ればミスにならない。</td></tr>
+                  <tr><td><a href="#mikiri-costly-run">29</a></td><td>攻めと、第31章の確認。</td><td>7,000点以上の放銃10回のうち7回はMikiriの打牌と違う。Mortalでは5回だった。題も変わった。</td></tr>
+                  <tr><td><a href="#mikiri-defense-check">30</a></td><td>安全牌の表。</td><td>放銃19回のうちMikiriが50%以上で打つのは7回で、Mortalでは13回だった。</td></tr>
+                  <tr><td><a href="#mikiri-declined-riichis">31</a></td><td>4つの確認とルール。</td><td>Mikiriはあなたのリーチ354回のうち90回を25%未満とする。Mortalでは32回だった。LuckyJ自身のリーチにも同じ評価を付ける。</td></tr>
+                  <tr><td><a href="#mikiri-three-fourths">34</a></td><td>LuckyJとの比較。</td><td>Mikiriは8回のリーチのうち7回を宣言し、9,500点をアガった1回は宣言しない。</td></tr>
+                  <tr><td><a href="#mikiri-thin-pushes">35</a></td><td>表、運、ルール。</td><td>Mikiriが支持する押しは減り、15回のオリのうちテンパイを保つのは3回である。Mortalでは6回だった。</td></tr>
+                  <tr><td><a href="#mikiri-fold-whatif">37</a></td><td>打ち直し。やり直していない。</td><td>ルール。Mikiriがテンパイを保つところ（15回のうち3回）は押し、Mikiriがオリるところはオリる。</td></tr>
+                  <tr><td><a href="#mikiri-fold-theory">38</a></td><td>数字。</td><td>1文だけ。待ちの薄い大物手についての助言である。</td></tr>
+                  <tr><td><a href="#mikiri-slide-check">42</a></td><td>結論。LuckyJの率に基づく。</td><td>Mikiriの評価が高いところでは、リーチの不足は見えない。放銃のうち3回でMikiriは別の牌を切る。</td></tr>
+                  <tr><td><a href="#mikiri-honor-wait">43</a></td><td>七対子の表とLuckyJの選択。</td><td>南1局でMikiriはドラ待ちのままダマに構え、[[5m]]のポンは見送る。</td></tr>
+                  <tr><td><a href="#mikiri-rank-drain">45</a></td><td>ペース、内訳ごとの点数、アガリの大きさ。</td><td>大きな放銃34回のうちMikiriは18回を25%未満とする。Mortalでは8回だった。見直す打牌は6個から16個に増えた。</td></tr>
+                  <tr><td><a href="#mikiri-count-copies">46</a></td><td>見えている枚数と、当たり方の数。</td><td>3つの手でMikiriは[[5p]]、[[N]]、[[3p]]を切る。題も変わった。</td></tr>
+                  <tr><td><a href="#mikiri-point-gap">47</a></td><td>数字。</td><td>第45章の16個の打牌は148,200点の損である。</td></tr>
+                  <tr><td><a href="#mikiri-ten-games">48</a></td><td>結論。</td><td>序盤の差は縮まった。1半荘あたりの印は7.1対7.91である。</td></tr>
+                  <tr><td><a href="#mikiri-run-update">50</a></td><td>結論。</td><td>放銃17回のうち25%未満は前と同じ7回だが、別の7回である。</td></tr>
+                  <tr><td><a href="#mikiri-steady-rise">51</a></td><td>打牌のレバー。前より大きい。</td><td>目標はLuckyJの数である。印の付く牌での放銃は1半荘0.35回、LuckyJは0.20回だ。</td></tr>
+                  <tr><td><a href="#mikiri-draw-tenpai">52</a></td><td>鳴きと、卓での結果。</td><td>最初のリーチ機会でMikiriはあなたより宣言が少ない。もっと宣言するという助言はLuckyJだけに基づく。</td></tr>
+                  <tr><td><a href="#mikiri-throne-room">54</a></td><td>ポイント、打ち手の層、放銃の代償。</td><td>例の手で、Mikiriはどちらの価値の設定でも[[2m]]を切る。王座の間の検討AIは均等な価値の設定である。</td></tr>
+                  <tr><td><a href="#mikiri-throne-strategy">55</a></td><td>魂天はあなたよりテンパイから押す。3位で最も差が大きい。</td><td>均等な価値のMikiriは、あなたの場面の75.2%で押す。あなたは74.2%である。待ちの薄い大物手の押しは支持しないので、そのルールは魂天の実績に基づく。オリの例ではMikiriもオリる。</td></tr>
+                  <tr><td><a href="#mikiri-edge-split">56</a></td><td>部屋ごとの出方と、魂天への線。</td><td>AI自身の出方の読みはMikiriのものになった。4位が高くつく設定では、強さはすべて4位の少なさに出る。</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- /mikiri-changes -->
+            <p><b>カード。</b>例のカード16枚に、12月18日付の訂正した答えが付いた。第15章は<a href="#guide-nine-man-pon">[[9m]]のポン</a>。第16章は<a href="#guide-first-row-genbutsu">1段目の現物</a>、<a href="#guide-first-row-tie">現物か生牌の[[4s]]か</a>、<a href="#guide-three-red-fives">赤5が3枚の手</a>。第17章は<a href="#guide-early-riichi-south">早いリーチへの[[S]]</a>。第27章は<a href="#guide-two-riichi-2s">2軒リーチ</a>。第28章は<a href="#guide-dealer-safe-tenpai-8p">テンパイを保つ安全牌</a>。第29章は<a href="#guide-dealer-call-7s">親の仕掛けへの押し</a>。第30章は<a href="#guide-late-north-7s">終盤の[[N]]</a>、<a href="#guide-lone-hatsu-8s">孤立した[[F]]</a>。第31章は<a href="#guide-chiitoi-dora-tanki">七対子の待ち</a>、<a href="#guide-late-riichi-7m">13巡目のリーチ</a>、<a href="#guide-furiten-riichi-9p">フリテンリーチ</a>。第34章は<a href="#guide-live-east-seven-pairs">生牌の[[E]]</a>、<a href="#guide-all-last-3s">オーラスの[[3s]]</a>。第37章は<a href="#guide-newest-fold-8s">最新のオリ</a>。</p>
+            <p><b>作り直していないもの。</b>第37章の打ち直しは、今も全ての席をMortalが打っている。Mikiriに変えたのは各オリの読みだけで、章にもそう書いた。第53章の段位の並びは、今もすべての段位を以前のMortalで測っている。Mikiriでの採点には鳳凰卓約7,000半荘の全席が必要で、まだ計算中である。終わりしだい章を作り直す。玉の間の側は終わっている。あなたの361半荘で、Mikiriは段位をMortalと同じ順に並べる。雀豪1から雀聖3、その上にあなたである。低評価の割合はあなたの判断で13.1%、雀聖で13.5〜15.6%、雀豪で16.6〜19.6%だ。戦術書では、人間の約1,500席で測った2つの数字が今もMortalのもので、その旨を書いてある。</p>
+            <div class="rule">
+              <strong>ルール</strong> LuckyJの実測値に従って打ち続ける。Mikiriは1つの巡目についての第二の意見として使い、リーチについて両者が分かれたらLuckyJの側を取る。牌譜ページでは、最初の12巡の印から先に取り組む。そこでの低評価はあなたが12.7%と17.4%、LuckyJが4.3%と9.5%である。LuckyJ自身もゼロには届かないので、目標はLuckyJの数である。
+            </div>
+            <div class="exception">
+              <strong>例外</strong> Mortalで数えた印の数と、Mikiriで数えた印の数は並べて比べられない。Mikiriはあなたの選択に2倍近い印を付ける。新しい対局は、Mikiriが評価した他の対局と比べる。牌譜ページの対局は今すべてMikiriの評価である。
+            </div>
+            <p class="evidence-note"><b>根拠</b> 強さ：Mikiriの各設定についてMortal-S42の3体と4,000半荘（<code>analysis/mikiri-duel-2026-12-17.json</code>）。1つ目の表：12月17日の比較。LuckyJの70半荘、あなたの80半荘、2つの集団の各60席の同じ打牌を2つの検討AIで見た。Mikiriは均等な価値の設定（<code>scripts/mikiri_compare.py</code>）。2つ目と3つ目の表：あなたの玉の間370半荘を、サイトの牌譜が12月17日まで付けていた評価（Mortal）と今の評価（Mikiri）で見たもの、およびLuckyJの席の特上1,079半荘を同じ設定のMikiriで評価したもの。リーチは1つの判断として数え、アガリは除く（<code>scripts/mine_mikiri_rebuild.py</code>、<code>analysis/mikiri-rebuild-2026-12-18.json</code>）。各章の数字は、その章が書かれた時点の対局でそれぞれのスクリプトを走らせ直したものである。Mikiriはnanomena氏のMiai Mahjongのエンジンである（<a href="https://riichi.miai.moe/">riichi.miai.moe</a>）。</p>
           </div>
           <nav class="chapter-next" aria-label="本編の後"><a href="#method"><span class="chapter-next-label">本編の後 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span class="chapter-next-title">このガイドの作り方</span></a></nav>
         </section>

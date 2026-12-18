@@ -51,7 +51,8 @@
           <aside class="guide-news" id="whats-new" aria-labelledby="whats-new-title">
             <h2 id="whats-new-title">What&#8217;s new</h2>
             <ol>
-              <li class="is-latest"><span class="guide-news-date">23 Nov</span><p><span class="new-tag">Latest</span> <a href="#edge-split">Chapter 56 asks where an edge lands</a>: in the Jade room a stronger player&#8217;s edge turns into fewer fourths, in the Houou room it splits evenly between more firsts and fewer fourths. Saint 3 charges an average player 18 points a game, so the even split moves the line to Celestial from 2.49 to 2.47, where the average 8-dan sits, and an 8-dan who keeps it gains under half a point a game. In the Throne room the split stops mattering. Chapters 1 to 55 have not changed apart from the notes below.</p></li>
+              <li class="is-latest"><span class="guide-news-date">18 Dec</span><p><span class="new-tag">Latest</span> <a href="#mikiri-rebuild">Chapter 57 rebuilds the guide with a stronger reviewer</a>: Mikiri, which beats Mortal by about a tenth of a place a game, now rates every replay, and every chapter that quoted Mortal has been measured again. The rules that rest on LuckyJ&#8217;s rates stand. Mikiri rates 12.7% of your first six discards low against LuckyJ&#8217;s 4.3%, a gap Mortal could not see. Each rebuilt chapter opens with a line saying what changed in it, changed sentences are highlighted, and sixteen cards have a corrected answer; chapter 57 lists them all.</p></li>
+              <li><span class="guide-news-date">23 Nov</span><p><a href="#edge-split">Chapter 56 asks where an edge lands</a>: in the Jade room a stronger player&#8217;s edge turns into fewer fourths, in the Houou room it splits evenly between more firsts and fewer fourths. Saint 3 charges an average player 18 points a game, so the even split moves the line to Celestial from 2.49 to 2.47, where the average 8-dan sits, and an 8-dan who keeps it gains under half a point a game. In the Throne room the split stops mattering. Chapters 1 to 55 have not changed apart from the notes below.</p></li>
               <li class="is-correction"><span class="guide-news-date">23 Nov</span><p><span class="guide-news-tag">Added</span> Chapter 56 adds the two Mortals&#8217; splits: Mortal-S42 takes its edge over the earlier Mortal as more firsts, well past even, and the earlier Mortal was trained with a price on fourth place close to Saint 3&#8217;s. The new paragraph is <mark class="guide-changed">highlighted</mark> under <a href="#add-56-mortal">the two Mortals</a>.</p></li>
               <li class="is-correction"><span class="guide-news-date">23 Nov</span><p><span class="guide-news-tag">Added</span> Chapter 56 now prices fewer fourths at every table: 15 to 19% more than an even split at Saint 3 and in Houou, nothing at a Celestial table, where the step from third to second weighs most. Chapter 55&#8217;s strategy gets a sentence on that step. The additions are <mark class="guide-changed">highlighted</mark> under <a href="#add-56-worth">what fewer fourths are worth</a> and in <a href="#add-55-step">chapter 55&#8217;s strategy</a>.</p></li>
               <li><span class="guide-news-date">23 Nov</span><p><a href="#throne-strategy">Chapter 55 measures the Throne room</a> from 42 random Throne games: it is stronger, not faster, and its callers and open hands match Jade. Celestials push their tenpais against a riichi as much as Jade players (81.9%); you fold more (74.2%), most of all in third (62.9% against their 86.0%). Keep big tenpais, fold thin late ones and tenpais that cannot change your place. Chapters 1 to 54 have not changed apart from the notes below.</p></li>
@@ -208,6 +209,7 @@
             <li><a href="#throne-room"><span class="contents-num">54</span><span class="contents-title">Celestial, first day in the Throne room: fourth place stops being special</span><span class="contents-sub"><span class="new-tag">New</span> The Throne room &#183; added 21 November</span></a></li>
             <li><a href="#throne-strategy"><span class="contents-num">55</span><span class="contents-title">The Throne room is stronger, not faster: keep your big tenpais, above all from third</span><span class="contents-sub"><span class="new-tag">New</span> The Throne room &#183; added 23 November</span></a></li>
             <li><a href="#edge-split"><span class="contents-num">56</span><span class="contents-title">Fewer fourths or more firsts: an even split costs a Saint 3 what an 8-dan has to spare</span><span class="contents-sub"><span class="new-tag">New</span> The ladders &#183; added 23 November</span></a></li>
+            <li><a href="#mikiri-rebuild"><span class="contents-num">57</span><span class="contents-title">A stronger reviewer: LuckyJ&#8217;s rules hold, and your gap to LuckyJ now shows</span><span class="contents-sub"><span class="new-tag">New</span> The reviewer &#183; added 18 December</span></a></li>
           </ol>
         </nav>
 
@@ -6578,6 +6580,7 @@
             <p class="chapter-kicker">Chapter fifty-three &#183; The ladders &#183; added 21 November</p>
             <p class="guide-new-tag">New</p>
             <h3>Saint 2 to Celestial beside the Houou dans: Celestial takes what 8-dan takes</h3>
+            <p class="guide-rebuilt" id="mikiri-tier-ladder"><b>Not yet rebuilt, 18 December.</b> This chapter still places every tier with the earlier Mortal. Scoring the Houou and Jade tables with Mikiri, the reviewer since 17 December, is still running, and the chapter will be measured again when it ends. <a href="#mikiri-rebuild">Chapter 57</a> has what is known so far: Mikiri keeps the Jade-room tiers in the same order.</p>
             <p>
               The figure below ranks Saint 2 and above against the Houou dans, each rank a coloured range with
               the higher rank nearer the top. The rest of the chapter is the account of how it was made. Read it across: two lines at the same height take the same strength.
@@ -7675,6 +7678,219 @@
               copies of Mortal-S42 (<code>analysis/mikiri-duel-2026-12-17.json</code>); Mikiri is the engine of
               <a href="https://riichi.miai.moe/">Miai Mahjong by nanomena</a>. <code>mine_edge_split.py</code> and
               <code>build_edge_split.py</code>.
+            </p>
+          </div>
+          <nav class="chapter-next" aria-label="Next chapter"><a href="#mikiri-rebuild"><span class="chapter-next-label">Next chapter <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span class="chapter-next-title"><i>57</i>A stronger reviewer: LuckyJ&#8217;s rules hold, and your gap to LuckyJ now shows</span></a></nav>
+        </section>
+
+        <section class="point" id="mikiri-rebuild">
+          <div class="point-number">57</div>
+          <div class="point-body">
+            <p class="chapter-kicker">Chapter fifty-seven &#183; The reviewer &#183; added 18 December</p>
+            <p class="guide-new-tag">New</p>
+            <h3>A stronger reviewer: LuckyJ&#8217;s rules hold, and your gap to LuckyJ now shows</h3>
+            <p>
+              This chapter asks which of the guide&#8217;s findings rested on Mortal&#8217;s judgement, and whether they hold under a
+              stronger reviewer. Since 17 December the reviewer is Mikiri, the engine of
+              <a href="https://riichi.miai.moe/">Miai Mahjong by nanomena</a>. Every replay on the site and every chapter
+              that quoted Mortal has been measured again with it. Each of those chapters now opens with a line that says
+              what changed there, a changed sentence is highlighted, and this chapter collects the changes.
+            </p>
+            <p>
+              <b>The short answers.</b> The rules that rest on LuckyJ&#8217;s measured rates stand, and they are most of the
+              guide. Mortal rated your discards as cleaner than LuckyJ&#8217;s; Mikiri rates LuckyJ&#8217;s as the cleanest of any
+              group and puts yours between LuckyJ&#8217;s and the human fields&#8217;. Most of that gap is in the first twelve
+              turns of a hand. Mikiri keeps hands dama more than LuckyJ does, so on riichi the guide stays with LuckyJ.
+              More of your big deal-ins are now tiles the reviewer would not have thrown. Sixteen example cards changed
+              their answer.
+            </p>
+            <p>
+              <b>Why Mikiri.</b> In 4,000 hanchan against three copies of Mortal-S42, Mikiri finished at an average place of
+              2.39 to 2.43 under each of its settings, where an equal player finishes at 2.50. Mortal-S42 had been 0.04
+              ahead of the Mortal the guide started with. Mikiri is one model that is told what each place is worth. In
+              the Jade room the replays give it +30, +15, 0 and &#8722;45, a fourth three steps below a third, as Saint 3
+              points are. In the Throne room they give it +45, +15, &#8722;15 and &#8722;45, the even steps of Celestial points
+              that chapter 54 describes. The two settings name the same first choice on 94% of your Jade-room decisions.
+            </p>
+            <p>
+              <b>The words.</b> A reviewer gives every legal move a percentage. Its <i>first choice</i> is the move it
+              rates highest. A move is <i>rated low</i> here when the reviewer gives it under 5%, which is the mark the
+              replay page flags. A low rating says the reviewer saw a clearly better move. Many such moves cost nothing
+              in the hand, and LuckyJ makes them too.
+            </p>
+            <!-- mikiri-reviewers -->
+            <div class="guide-data-scroll">
+              <table class="guide-data mikiri-reviewers-table">
+                <thead>
+                  <tr><th>Whose discards</th><th>Discards</th><th>Mortal&#8217;s first choice</th><th>Mikiri&#8217;s first choice</th><th>Rated low by Mortal</th><th>Rated low by Mikiri</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>LuckyJ</td><td>8,386</td><td>72.7%</td><td>72.8%</td><td>6.9%</td><td>8.1%</td></tr>
+                  <tr><td>You</td><td>8,997</td><td>76.7%</td><td>63.6%</td><td>4.9%</td><td>14.8%</td></tr>
+                  <tr><td>Your Jade-room opponents</td><td>6,841</td><td>72.5%</td><td>58.4%</td><td>7.1%</td><td>19.1%</td></tr>
+                  <tr><td>Tokujou players at LuckyJ&#8217;s tables</td><td>7,493</td><td>72.1%</td><td>59.1%</td><td>7.7%</td><td>19.7%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- /mikiri-reviewers -->
+            <p>
+              <b>What the reviewer can see.</b> The table has both reviewers on the same discards. Mortal agrees with
+              all four groups about equally: its first choice is the tile thrown
+              72.7% of the time for LuckyJ, 76.7% for you and about 72% for the two fields. It
+              rated 4.9% of your discards low and 6.9% of LuckyJ&#8217;s, so by Mortal you threw
+              fewer bad tiles than LuckyJ. Mikiri agrees with LuckyJ as often as Mortal did, 72.8%, and with
+              people much less: 63.6% for you and 58 to 59% for the fields. It rates 8.1% of
+              LuckyJ&#8217;s discards low, 14.8% of yours and 19 to 20% of the fields&#8217;. This guide measures you
+              against LuckyJ, and Mikiri is the first reviewer it has had that tells LuckyJ&#8217;s play from a strong
+              human&#8217;s.
+            </p>
+            <!-- mikiri-kinds -->
+            <div class="guide-data-scroll">
+              <table class="guide-data mikiri-kinds-table">
+                <thead>
+                  <tr><th>Kind of decision</th><th>Yours</th><th>Rated low by Mortal</th><th>Rated low by Mikiri</th><th>LuckyJ&#8217;s, rated low by Mikiri</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Discards, turns 1 to 6</td><td>22,590</td><td>7.1%</td><td class="gap">12.7%</td><td>4.3%</td></tr>
+                  <tr><td>Discards, turns 7 to 12</td><td>15,278</td><td>9.1%</td><td class="gap">17.4%</td><td>9.5%</td></tr>
+                  <tr><td>Discards, turn 13 on</td><td>5,083</td><td>9.9%</td><td class="gap">17.3%</td><td>10.7%</td></tr>
+                  <tr><td>Riichi declared</td><td>678</td><td>4.0%</td><td class="gap">22.6%</td><td>15.6%</td></tr>
+                  <tr><td>Riichi open to you, not declared</td><td>1,037</td><td>12.0%</td><td class="gap">21.0%</td><td>14.9%</td></tr>
+                  <tr><td>Calls made</td><td>2,112</td><td>10.2%</td><td class="gap">15.8%</td><td>9.0%</td></tr>
+                  <tr><td>Calls passed</td><td>9,873</td><td>2.1%</td><td>3.7%</td><td>2.3%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- /mikiri-kinds -->
+            <p>
+              <b>Where your gap to LuckyJ sits.</b> The second table takes every decision of your 370 Jade-room
+              games and LuckyJ&#8217;s own seat in its 1,079 Tokujou games, both rated by Mikiri with the Jade-room
+              prices. Your discards are rated low 14.9% of the time and LuckyJ&#8217;s 6.9%. The widest
+              gap is early: in turns 1 to 6 it is 12.7% against 4.3%, three times LuckyJ&#8217;s rate,
+              and in turns 7 to 12 17.4% against 9.5%. The calls you make are rated
+              low 15.8% of the time against 9.0%. With Mortal none of this showed:
+              it rated 7.1% of your early discards low.
+            </p>
+            <!-- mikiri-early -->
+            <div class="guide-data-scroll">
+              <table class="guide-data mikiri-early-table">
+                <thead>
+                  <tr><th>Discards rated low, per 100 discards</th><th>You, turns 1 to 6</th><th>LuckyJ</th><th>You, turns 7 to 12</th><th>LuckyJ</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>You threw an outside tile; Mikiri wanted an inside one gone</td><td>3.8</td><td>1.0</td><td>5.5</td><td>2.6</td></tr>
+                  <tr><td>You threw an inside tile; Mikiri wanted an outside one gone</td><td>3.7</td><td>1.5</td><td>3.8</td><td>2.5</td></tr>
+                  <tr><td>Both inside tiles</td><td>2.7</td><td>1.0</td><td>6.0</td><td>3.1</td></tr>
+                  <tr><td>Both outside tiles</td><td>2.4</td><td>0.8</td><td>2.0</td><td>1.2</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- /mikiri-early -->
+            <p>
+              <b>The early discards.</b> An outside tile is an honor or a terminal, and an inside tile is a 2 to 8. The
+              third table splits the low-rated discards by what you threw and what Mikiri wanted thrown. The gap runs
+              both ways. In turns 1 to 6 you threw an outside tile where Mikiri wanted an inside one gone 3.8 times
+              in 100 discards, and LuckyJ 1.0. You threw an inside tile where it wanted an outside one gone
+              3.7 times, and LuckyJ 1.5. Three turns show it. In <a href="replay.html?g=261114-4f2914a8-5635-4f34-bf06-5fcbef2dc226&amp;r=East+2-0&amp;t=6" data-you="S">East 2 of the 13 November game at 23:42, your 6th turn</a>, you held
+              [[5m]][[6m]][[7m]] [[1p]][[2p]][[3p]] [[6p]][[7p]][[7p]][[8p]][[9p]] [[5s]][[6s]] and a guest [[S]],
+              and threw the [[S]], which Mortal rated 79%. Mikiri throws the [[7p]] at 99% and keeps the [[S]]. In
+              <a href="replay.html?g=261110-0b24a1d5-2225-4735-8507-cecb6b4c4ce5&amp;r=South+1-1&amp;t=6" data-you="F">South 1, one honba, of the 9 November game at 17:34, your 6th turn</a>, you threw a lone [[F]] from [[4m]][[4m]][[5m]][[5m]][[5m]][[6m]] [[3p]][[3p]][[4p]] [[2s]] [[5s]][[7s]][[9s]], and Mortal
+              rated it 83%. Mikiri throws the [[2s]] at 99% and keeps the [[F]]. The third runs the other way: in
+              <a href="replay.html?g=261113-4ffcd05d-7ff9-400f-a7a1-373a885ba0e9&amp;r=South+3-0&amp;t=2" data-you="8p">South 3 of the 13 November game at 00:02, your 2nd turn</a>, with [[2m]][[2m]][[3m]] [[2p]][[2p]][[4p]] [[8p]] [[7s]][[7s]][[8s]][[8s]][[9s]][[9s]] and a lone
+              [[C]], you threw the [[8p]] (Mortal 67%) and Mikiri throws the [[C]] at 99.8%.
+            </p>
+            <p>
+              I tested one simple reading of those turns, that the outside tile stays once the hand has its five blocks,
+              and it does not hold: the count of blocks is the same in both kinds. So this chapter gives no rule for the
+              early discards, only the count: 12.7% of your first six discards against LuckyJ&#8217;s
+              4.3%. Chapter 17&#8217;s measurements of what LuckyJ keeps stay the guide for which tile to hold.
+            </p>
+            <p>
+              <b>Riichi.</b> Mikiri rates 22.6% of your 678 riichis low, where Mortal rated 4.0%. It
+              also rates 15.6% of LuckyJ&#8217;s own 2,170 low. When riichi was open and the hand stayed
+              dama or folded, it rates your choice low 21.0% of the time and LuckyJ&#8217;s 14.9%. Mikiri and
+              LuckyJ part ways here: Mikiri stays dama far more often. The guide&#8217;s riichi rules were measured on
+              LuckyJ&#8217;s results, +2,941 a riichi over its Tokujou games, so chapters 24, 25, 31 and 52 keep LuckyJ&#8217;s rates
+              as the rule, and only the part of your rate above LuckyJ&#8217;s counts as yours to fix. Chapter 31&#8217;s four
+              checks hold nearly all of that part.
+            </p>
+            <p>
+              <b>What changed, chapter by chapter.</b> Each number links to the chapter&#8217;s own line. Chapters 1 to 14,
+              18, 19, 32, 33, 36, 39 to 41, 44 and 49 never used a reviewer for their findings and are as they were.
+            </p>
+            <!-- mikiri-changes -->
+            <div class="guide-data-scroll">
+              <table class="guide-data mikiri-changes-table">
+                <thead>
+                  <tr><th>Chapter</th><th>Stands</th><th>Changed</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><a href="#mikiri-mortal-review">15</a></td><td>The yakuless riichi, the second [[W]] and the dealer&#8217;s dama.</td><td>Mikiri&#8217;s first choice is your discard 63% of the time, where Mortal&#8217;s was 73%. It makes the [[9m]] pon that Mortal passed, so that pon is a close call.</td></tr>
+                  <tr><td><a href="#mikiri-fold-later">16</a></td><td>The two defense habits, which LuckyJ&#8217;s own choices measure.</td><td>Mikiri disagrees with you more than with LuckyJ at every kind of table. Three examples read differently.</td></tr>
+                  <tr><td><a href="#mikiri-early-safe-tiles">17</a></td><td>The leftover and genbutsu counts.</td><td>Mikiri throws the value honor sooner than you do, as LuckyJ does, so the order of your honors is a gap to close. It cuts a different tile in four of the ten deal-ins of 28 September.</td></tr>
+                  <tr><td><a href="#mikiri-break-folds">20</a></td><td>The conclusions.</td><td>In the first of the three turns Mikiri throws the tile you threw.</td></tr>
+                  <tr><td><a href="#mikiri-quiet-breaks">21</a></td><td>The conclusions.</td><td>Mikiri backs 4 of your 6 late breaks, where Mortal backed 3.</td></tr>
+                  <tr><td><a href="#mikiri-own-hand">22</a></td><td>Your dora hands fold where LuckyJ keeps going.</td><td>Against Mikiri your extra folds are small, and the round no longer moves them. The round shows in your riichi declarations.</td></tr>
+                  <tr><td><a href="#mikiri-pushes-pay">23</a></td><td>The pushes: Mikiri&#8217;s first choice is your tile on 17 of 23.</td><td>It passes on one of your four yakuless riichis.</td></tr>
+                  <tr><td><a href="#mikiri-big-hands">24</a></td><td>The rule, which rests on LuckyJ&#8217;s rates.</td><td>Mikiri expects about 2 of your 7 big-hand riichis.</td></tr>
+                  <tr><td><a href="#mikiri-riichi-place">25</a></td><td>The chapter, which rests on LuckyJ&#8217;s measured rates.</td><td>Only the two ratings it quotes.</td></tr>
+                  <tr><td><a href="#mikiri-losing-run">26</a></td><td>Your decisions held up over the run.</td><td>Two plays in the fourths are no longer backed: the [[6s]] declaration and the [[3s]] push.</td></tr>
+                  <tr><td><a href="#mikiri-plateau">27</a></td><td>The tables.</td><td>On the two-riichi card Mikiri throws the [[3p]], where Mortal chose the [[2s]].</td></tr>
+                  <tr><td><a href="#mikiri-dealer-call">28</a></td><td>The rule, which rests on LuckyJ&#8217;s rates.</td><td>Mikiri throws the East 3 genbutsu too, so by Mikiri it was no slip.</td></tr>
+                  <tr><td><a href="#mikiri-costly-run">29</a></td><td>Your attack and chapter 31&#8217;s checks.</td><td>Seven of the ten deal-ins of 7,000 or more were not Mikiri&#8217;s play, where five were not Mortal&#8217;s. The title changed.</td></tr>
+                  <tr><td><a href="#mikiri-defense-check">30</a></td><td>The safe-tile tables.</td><td>Mikiri made 7 of the 19 deal-ins at 50% or more, where Mortal made 13.</td></tr>
+                  <tr><td><a href="#mikiri-declined-riichis">31</a></td><td>The four checks and the rule.</td><td>Mikiri gives 90 of your 354 riichis under 25%, where Mortal gave 32, and it does the same to LuckyJ&#8217;s own.</td></tr>
+                  <tr><td><a href="#mikiri-three-fourths">34</a></td><td>The comparison with LuckyJ.</td><td>Mikiri declares seven of the eight riichis and would not have declared the one that won 9,500.</td></tr>
+                  <tr><td><a href="#mikiri-thin-pushes">35</a></td><td>The table, the luck and the rule.</td><td>Mikiri backs fewer of your pushes and keeps the tenpai in 3 of your 15 folds, where Mortal kept 6.</td></tr>
+                  <tr><td><a href="#mikiri-fold-whatif">37</a></td><td>The play-outs, which were not repeated.</td><td>The rule: push where Mikiri keeps the tenpai, in 3 of the 15 folds, and fold where it folds.</td></tr>
+                  <tr><td><a href="#mikiri-fold-theory">38</a></td><td>The figures.</td><td>One sentence, the advice for big hands on thin waits.</td></tr>
+                  <tr><td><a href="#mikiri-slide-check">42</a></td><td>The conclusions, which rest on LuckyJ&#8217;s rates.</td><td>Mikiri shows no shortfall in riichi where its own rating is high, and it throws other tiles at three of the deal-ins.</td></tr>
+                  <tr><td><a href="#mikiri-honor-wait">43</a></td><td>The seven-pairs table and LuckyJ&#8217;s choices.</td><td>In South 1 Mikiri stays dama on the dora, and it passes the [[5m]] pon.</td></tr>
+                  <tr><td><a href="#mikiri-rank-drain">45</a></td><td>The pace, the points by source and the size of your wins.</td><td>Mikiri rates 18 of the 34 big deal-ins under 25%, where Mortal rated 8. The list of cuts grows from six to sixteen.</td></tr>
+                  <tr><td><a href="#mikiri-count-copies">46</a></td><td>The counts of copies and ways.</td><td>Mikiri throws the [[5p]], the [[N]] and the [[3p]] in the three hands. The title changed.</td></tr>
+                  <tr><td><a href="#mikiri-point-gap">47</a></td><td>The figures.</td><td>The sixteen cuts of chapter 45 cost 148,200 points.</td></tr>
+                  <tr><td><a href="#mikiri-ten-games">48</a></td><td>The conclusions.</td><td>The early-game gap is smaller, 7.1 flags a game against 7.91.</td></tr>
+                  <tr><td><a href="#mikiri-run-update">50</a></td><td>The conclusions.</td><td>Mikiri rates 7 of the 17 deal-ins under 25%, as before, but a different 7.</td></tr>
+                  <tr><td><a href="#mikiri-steady-rise">51</a></td><td>The discard lever, which is larger.</td><td>The target is LuckyJ&#8217;s count: 0.35 deal-ins a game on flagged tiles against its 0.20.</td></tr>
+                  <tr><td><a href="#mikiri-draw-tenpai">52</a></td><td>Your calls and the table results.</td><td>Mikiri declares riichi less often than you do at the first chance, so the advice to declare more rests on LuckyJ alone.</td></tr>
+                  <tr><td><a href="#mikiri-throne-room">54</a></td><td>The points, the field and the cost of a deal-in.</td><td>Both of Mikiri&#8217;s price lists cut the [[2m]] at the worked hand. The reviewer for the Throne room is the one with even prices.</td></tr>
+                  <tr><td><a href="#mikiri-throne-strategy">55</a></td><td>Celestials push tenpai more than you do, most of all from third.</td><td>With even prices Mikiri pushes 75.2% of your spots, about your 74.2%. It does not back the push on big hands with thin waits, so that rule rests on the Celestials. At the fold example it folds too.</td></tr>
+                  <tr><td><a href="#mikiri-edge-split">56</a></td><td>The split by room and the line to Celestial.</td><td>The reading of the AI&#8217;s own split is now Mikiri&#8217;s: with a costly fourth its edge is all fewer fourths.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- /mikiri-changes -->
+            <p>
+              <b>The cards.</b> Sixteen example cards carry a corrected answer dated 18 December:
+              chapter 15, <a href="#guide-nine-man-pon">the [[9m]] pon</a>; chapter 16, <a href="#guide-first-row-genbutsu">the first-row genbutsu</a>, <a href="#guide-first-row-tie">the genbutsu or the live [[4s]]</a> and <a href="#guide-three-red-fives">the three red fives</a>; chapter 17, <a href="#guide-early-riichi-south">the [[S]] into an early riichi</a>; chapter 27, <a href="#guide-two-riichi-2s">the two riichis</a>; chapter 28, <a href="#guide-dealer-safe-tenpai-8p">the safe tile that kept the tenpai</a>; chapter 29, <a href="#guide-dealer-call-7s">the push into the dealer&#8217;s call</a>; chapter 30, <a href="#guide-late-north-7s">the late [[N]]</a> and <a href="#guide-lone-hatsu-8s">the lone [[F]]</a>; chapter 31, <a href="#guide-chiitoi-dora-tanki">the seven-pairs wait</a>, <a href="#guide-late-riichi-7m">the 13th-turn riichi</a> and <a href="#guide-furiten-riichi-9p">the furiten riichi</a>; chapter 34, <a href="#guide-live-east-seven-pairs">the live [[E]]</a> and <a href="#guide-all-last-3s">the all-last [[3s]]</a>; chapter 37, <a href="#guide-newest-fold-8s">the newest fold</a>.
+            </p>
+            <p>
+              <b>What was not rebuilt.</b> Chapter 37&#8217;s play-outs still have Mortal at every seat; only the reading of
+              each fold is Mikiri&#8217;s, and the chapter says so. Chapter 53&#8217;s ladder still places every tier with the earlier Mortal. Its scoring with Mikiri needs every seat of about 7,000 Houou games and is still running, and the chapter will be rebuilt when it ends. The Jade-room half is done: over your 361 games Mikiri keeps the tiers in Mortal&#8217;s order, from Master 1 up to Saint 3 and then you, and rates low 13.1% of your decisions, 13.5 to 15.6% of the Saints&#8217; and 16.6 to 19.6% of the Masters&#8217;. In the playbook two figures measured on about 1,500 human seats are still Mortal&#8217;s and say so.
+            </p>
+            <div class="rule">
+              <strong>Rule</strong> Keep playing by LuckyJ&#8217;s measured rates. Use Mikiri as the second opinion on a
+              single turn, and where the two disagree about a riichi, take LuckyJ&#8217;s side. On the replay page, work on
+              the flags of the first twelve turns first: 12.7% and 17.4% of your discards
+              there, against LuckyJ&#8217;s 4.3% and 9.5%. The target is LuckyJ&#8217;s count,
+              since LuckyJ itself does not reach zero.
+            </div>
+            <div class="exception">
+              <strong>Exception</strong> A count of flags made with Mortal cannot be set beside one made with Mikiri:
+              Mikiri flags nearly twice as many of your choices. Compare a new game with other games rated by Mikiri,
+              which is every game on the replay page now.
+            </div>
+            <p class="evidence-note">
+              <b>Evidence</b> Strength: 4,000 hanchan for each Mikiri setting against three copies of Mortal-S42
+              (<code>analysis/mikiri-duel-2026-12-17.json</code>). First table: the comparison of 17 December, both
+              reviewers on the same discards of 70 LuckyJ games, 80 of yours and 60 seats of each field, Mikiri with the
+              even prices (<code>scripts/mikiri_compare.py</code>). Second and third tables: your 370 Jade-room
+              games as the site&#8217;s replays rated them until 17 December (Mortal) and rate them now (Mikiri), and
+              LuckyJ&#8217;s seat in 1,079 Tokujou games rated by the same Mikiri setting; a riichi counts as one
+              decision and wins are left out (<code>scripts/mine_mikiri_rebuild.py</code>,
+              <code>analysis/mikiri-rebuild-2026-12-18.json</code>). The chapters&#8217; own numbers come from their own
+              scripts, run again on the games each chapter used when it was written. Mikiri is the engine of Miai
+              Mahjong by nanomena, <a href="https://riichi.miai.moe/">riichi.miai.moe</a>.
             </p>
           </div>
           <nav class="chapter-next" aria-label="After the chapters"><a href="#method"><span class="chapter-next-label">After the chapters <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span class="chapter-next-title">How this guide was built</span></a></nav>

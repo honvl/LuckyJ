@@ -1,0 +1,179 @@
+{
+ "low_means_under": 0.05,
+ "reviewers": {
+  "luckyj": {
+   "label": "LuckyJ",
+   "discards": 8386,
+   "seat_games": 70,
+   "mortal_first": 72.7,
+   "mikiri_first": 72.8,
+   "mortal_low": 6.9,
+   "mikiri_low": 8.1
+  },
+  "honver": {
+   "label": "You",
+   "discards": 8997,
+   "seat_games": 80,
+   "mortal_first": 76.7,
+   "mikiri_first": 63.6,
+   "mortal_low": 4.9,
+   "mikiri_low": 14.8
+  },
+  "tokujou-opponents": {
+   "label": "Tokujou players at LuckyJ's tables",
+   "discards": 7493,
+   "seat_games": 60,
+   "mortal_first": 72.1,
+   "mikiri_first": 59.1,
+   "mortal_low": 7.7,
+   "mikiri_low": 19.7
+  },
+  "majsoul-opponents": {
+   "label": "Your Jade-room opponents",
+   "discards": 6841,
+   "seat_games": 60,
+   "mortal_first": 72.5,
+   "mikiri_first": 58.4,
+   "mortal_low": 7.1,
+   "mikiri_low": 19.1
+  }
+ },
+ "you_games": 370,
+ "luckyj_games": 1079,
+ "kinds": {
+  "discard_1-6": {
+   "you_n": 22590,
+   "you_mortal_first": 70.8,
+   "you_mikiri_first": 60.5,
+   "you_mortal_low": 7.1,
+   "you_mikiri_low": 12.7,
+   "luckyj_n": 64889,
+   "luckyj_mikiri_first": 73.3,
+   "luckyj_mikiri_low": 4.3
+  },
+  "discard_7-12": {
+   "you_n": 15278,
+   "you_mortal_first": 75.8,
+   "you_mikiri_first": 67.0,
+   "you_mortal_low": 9.1,
+   "you_mikiri_low": 17.4,
+   "luckyj_n": 42888,
+   "luckyj_mikiri_first": 75.2,
+   "luckyj_mikiri_low": 9.5
+  },
+  "discard_13+": {
+   "you_n": 5083,
+   "you_mortal_first": 77.7,
+   "you_mikiri_first": 70.0,
+   "you_mortal_low": 9.9,
+   "you_mikiri_low": 17.3,
+   "luckyj_n": 14681,
+   "luckyj_mikiri_first": 75.7,
+   "luckyj_mikiri_low": 10.7
+  },
+  "riichi_declared": {
+   "you_n": 678,
+   "you_mortal_first": 86.7,
+   "you_mikiri_first": 75.1,
+   "you_mortal_low": 4.0,
+   "you_mikiri_low": 22.6,
+   "luckyj_n": 2170,
+   "luckyj_mikiri_first": 80.6,
+   "luckyj_mikiri_low": 15.6
+  },
+  "riichi_not_declared": {
+   "you_n": 1037,
+   "you_mortal_first": 74.9,
+   "you_mikiri_first": 72.8,
+   "you_mortal_low": 12.0,
+   "you_mikiri_low": 21.0,
+   "luckyj_n": 2422,
+   "luckyj_mikiri_first": 78.0,
+   "luckyj_mikiri_low": 14.9
+  },
+  "call_taken": {
+   "you_n": 2112,
+   "you_mortal_first": 82.1,
+   "you_mikiri_first": 78.1,
+   "you_mortal_low": 10.2,
+   "you_mikiri_low": 15.8,
+   "luckyj_n": 5926,
+   "luckyj_mikiri_first": 85.4,
+   "luckyj_mikiri_low": 9.0
+  },
+  "call_passed": {
+   "you_n": 9873,
+   "you_mortal_first": 95.2,
+   "you_mikiri_first": 94.5,
+   "you_mortal_low": 2.1,
+   "you_mikiri_low": 3.7,
+   "luckyj_n": 27864,
+   "luckyj_mikiri_first": 96.1,
+   "luckyj_mikiri_low": 2.3
+  },
+  "discard_all": {
+   "you_n": 42951,
+   "you_mortal_first": 73.4,
+   "you_mikiri_first": 63.9,
+   "you_mortal_low": 8.1,
+   "you_mikiri_low": 14.9,
+   "luckyj_n": 122458,
+   "luckyj_mikiri_first": 74.2,
+   "luckyj_mikiri_low": 6.9
+  }
+ },
+ "early": {
+  "1-6": {
+   "outside>inside": {
+    "you": 865,
+    "you_per_100": 3.83,
+    "luckyj": 657,
+    "luckyj_per_100": 1.01
+   },
+   "inside>outside": {
+    "you": 841,
+    "you_per_100": 3.72,
+    "luckyj": 965,
+    "luckyj_per_100": 1.49
+   },
+   "inside>inside": {
+    "you": 605,
+    "you_per_100": 2.68,
+    "luckyj": 628,
+    "luckyj_per_100": 0.97
+   },
+   "outside>outside": {
+    "you": 540,
+    "you_per_100": 2.39,
+    "luckyj": 549,
+    "luckyj_per_100": 0.85
+   }
+  },
+  "7-12": {
+   "outside>inside": {
+    "you": 836,
+    "you_per_100": 5.47,
+    "luckyj": 1137,
+    "luckyj_per_100": 2.65
+   },
+   "inside>outside": {
+    "you": 580,
+    "you_per_100": 3.8,
+    "luckyj": 1065,
+    "luckyj_per_100": 2.48
+   },
+   "inside>inside": {
+    "you": 924,
+    "you_per_100": 6.05,
+    "luckyj": 1328,
+    "luckyj_per_100": 3.1
+   },
+   "outside>outside": {
+    "you": 311,
+    "you_per_100": 2.04,
+    "luckyj": 503,
+    "luckyj_per_100": 1.17
+   }
+  }
+ }
+}
