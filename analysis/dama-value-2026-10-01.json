@@ -2551,7 +2551,7 @@
     "hands": 7,
     "declared": 5,
     "luckyj_expects": 2.77,
-    "mortal_expects": 1.89,
+    "mortal_expects": 2.03,
     "turns": [
      {
       "g": "261001-45a82545-fd6f-4c20-8bb0-63b7c10ec22b",
@@ -2561,7 +2561,7 @@
       "two": true,
       "riichi": true,
       "luckyj": 0.179,
-      "mortal": 0.055
+      "mortal": 0.0
      },
      {
       "g": "261001-45a82545-fd6f-4c20-8bb0-63b7c10ec22b",
@@ -2571,7 +2571,7 @@
       "two": true,
       "riichi": true,
       "luckyj": 0.93,
-      "mortal": 0.988
+      "mortal": 1.0
      },
      {
       "g": "260930-6ab24ddd-af6b-4240-84fa-4b02f3e38b65",
@@ -2581,7 +2581,7 @@
       "two": false,
       "riichi": false,
       "luckyj": 0.257,
-      "mortal": 0.069
+      "mortal": 0.0
      },
      {
       "g": "260930-f5119e21-21f2-4600-9de2-d28bb0a16427",
@@ -2591,7 +2591,7 @@
       "two": true,
       "riichi": true,
       "luckyj": 0.56,
-      "mortal": 0.682
+      "mortal": 1.0
      },
      {
       "g": "260930-f5119e21-21f2-4600-9de2-d28bb0a16427",
@@ -2601,7 +2601,7 @@
       "two": true,
       "riichi": false,
       "luckyj": 0.114,
-      "mortal": 0.037
+      "mortal": 0.0
      },
      {
       "g": "260930-f5119e21-21f2-4600-9de2-d28bb0a16427",
@@ -2611,7 +2611,7 @@
       "two": true,
       "riichi": true,
       "luckyj": 0.475,
-      "mortal": 0.017
+      "mortal": 0.027
      },
      {
       "g": "260930-ce150fc2-e87e-4953-8ee4-76b25f7a61c6",
@@ -2621,7 +2621,7 @@
       "two": false,
       "riichi": true,
       "luckyj": 0.257,
-      "mortal": 0.046
+      "mortal": 0.0
      }
     ]
    },
@@ -2629,7 +2629,7 @@
     "hands": 2,
     "declared": 2,
     "luckyj_expects": 1.11,
-    "mortal_expects": 1.04,
+    "mortal_expects": 1.0,
     "turns": [
      {
       "g": "261001-45a82545-fd6f-4c20-8bb0-63b7c10ec22b",
@@ -2639,7 +2639,7 @@
       "two": true,
       "riichi": true,
       "luckyj": 0.179,
-      "mortal": 0.055
+      "mortal": 0.0
      },
      {
       "g": "261001-45a82545-fd6f-4c20-8bb0-63b7c10ec22b",
@@ -2649,7 +2649,7 @@
       "two": true,
       "riichi": true,
       "luckyj": 0.93,
-      "mortal": 0.988
+      "mortal": 1.0
      }
     ]
    }
@@ -2672,7 +2672,7 @@
     "first_tenpais": 45,
     "first_tenpais_per_100": 26.8,
     "first_declared_pct": 80.0,
-    "first_mortal_pct": 72.0
+    "first_mortal_pct": 62.7
    },
    "newest": {
     "games": 5,
@@ -2682,7 +2682,7 @@
     "first_tenpais": 13,
     "first_tenpais_per_100": 28.3,
     "first_declared_pct": 92.3,
-    "first_mortal_pct": 87.0
+    "first_mortal_pct": 84.5
    },
    "luckyj": {
     "hands": 11272,
@@ -2698,9 +2698,9 @@
    "won": 4,
    "dealt": 3,
    "dealt_mortal": [
-    0.023,
-    0.997,
-    0.999
+    0.0,
+    1.0,
+    1.0
    ],
    "neither": 7
   }
@@ -2960,23 +2960,19 @@
    "g": "261001-45a82545-fd6f-4c20-8bb0-63b7c10ec22b",
    "round": "East 2-3",
    "t": 11,
-   "mortal_riichi": 0.055,
+   "mortal_riichi": 0.0,
    "mortal_first": [
     "7p",
-    0.942
+    1.0
    ],
    "mortal_top": [
     [
      "7p",
-     0.942
+     1.0
     ],
     [
      "riichi",
-     0.055
-    ],
-    [
-     "6p",
-     0.001
+     0.0
     ]
    ],
    "you": "riichi"
@@ -2985,19 +2981,19 @@
    "g": "260930-f5119e21-21f2-4600-9de2-d28bb0a16427",
    "round": "South 2-0",
    "t": 11,
-   "mortal_riichi": 0.017,
+   "mortal_riichi": 0.027,
    "mortal_first": [
     "8p",
-    0.98
+    0.973
    ],
    "mortal_top": [
     [
      "8p",
-     0.98
+     0.973
     ],
     [
      "riichi",
-     0.017
+     0.027
     ]
    ],
    "you": "riichi"
@@ -3006,23 +3002,19 @@
    "g": "260930-ce150fc2-e87e-4953-8ee4-76b25f7a61c6",
    "round": "South 4-0",
    "t": 12,
-   "mortal_riichi": 0.046,
+   "mortal_riichi": 0.0,
    "mortal_first": [
-    "5s",
-    0.584
+    "3s",
+    1.0
    ],
    "mortal_top": [
     [
-     "5s",
-     0.584
-    ],
-    [
      "3s",
-     0.342
+     1.0
     ],
     [
      "riichi",
-     0.046
+     0.0
     ]
    ],
    "you": "riichi"
@@ -3031,23 +3023,19 @@
    "g": "261001-e54fc15b-92d2-4286-b911-41ba6d0629ca",
    "round": "East 1-0",
    "t": 13,
-   "mortal_riichi": 0.023,
+   "mortal_riichi": 0.0,
    "mortal_first": [
     "7m",
-    0.971
+    1.0
    ],
    "mortal_top": [
     [
      "7m",
-     0.971
+     1.0
     ],
     [
      "riichi",
-     0.023
-    ],
-    [
-     "7s",
-     0.003
+     0.0
     ]
    ],
    "you": "riichi"
@@ -3056,23 +3044,19 @@
    "g": "260930-f5119e21-21f2-4600-9de2-d28bb0a16427",
    "round": "East 4-0",
    "t": 12,
-   "mortal_riichi": 0.037,
+   "mortal_riichi": 0.0,
    "mortal_first": [
     "2m",
-    0.959
+    1.0
    ],
    "mortal_top": [
     [
      "2m",
-     0.959
+     1.0
     ],
     [
      "riichi",
-     0.037
-    ],
-    [
-     "9p",
-     0.001
+     0.0
     ]
    ],
    "you": "2m"
@@ -3081,19 +3065,15 @@
    "g": "261001-45a82545-fd6f-4c20-8bb0-63b7c10ec22b",
    "round": "South 1-0",
    "t": 7,
-   "mortal_riichi": 0.988,
+   "mortal_riichi": 1.0,
    "mortal_first": [
     "riichi",
-    0.988
+    1.0
    ],
    "mortal_top": [
     [
      "riichi",
-     0.988
-    ],
-    [
-     "3p",
-     0.011
+     1.0
     ]
    ],
    "you": "riichi"

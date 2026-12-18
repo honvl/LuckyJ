@@ -65,3 +65,15 @@ Declare rates by turn band, first decision of each hand, callers only (turn 10â€
 Chasing a riichi with a closed tenpai (`mine_tenpai_push.py` rows, closed pushes, han counted with the
 riichi): LuckyJ by its 9th turn declared 76% of 98 pushes at 3 han or less and 43% of 61 at 4 han or more;
 from its 10th turn 54% of 130 and 31% of 144. The 260930-e1e10294 East 4-1 chase was a 4-han push at turn 7.
+
+## Rebuilt with Mikiri, 18 December 2026
+
+The ratings above are Mortal's. With Mikiri (the site's replays now carry its `p`; time machine at 27ddabb,
+decisions matched to the 23 spots of `mine_tenpai_push.py`): Mikiri's first choice matches the user's tile on 17 of
+the 23 spots again, and on every cheap open push. Disagreements: 261001-8fda859e South 1-0 turn 16 (6p 94%),
+260930-e1e10294 East 4-1 turn 7 (2m 100%, riichi 0%) and East 4-2 turn 12 (7m 100%, dama), 260930-ce150fc2 South
+3-0 turn 11 (kan 100%), 260930-af991ffc South 3-0 turn 14 (riichi 90%), and the cheap fold 260930-22b377c9 East
+2-0 turn 14 (4p 100%). Quoted turns: 22b377c9 East 4-1 turn 13 7m 100%; East 2-0 turn 14 4p 100%.
+Late riichis, the eight spots: of the four yakuless riichis Mikiri's first choice was the riichi on three (94, 99,
+100%); 260930-6ab24ddd East 4-0 turn 10 gave the riichi 4% and 9m 63%. 260930-ce150fc2 South 4-0 turn 12: riichi 0%;
+260930-f5119e21 South 2-0 turn 11: riichi 3%; East 4-0 turn 12: dama 100%.

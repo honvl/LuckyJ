@@ -15,7 +15,7 @@ hands stay together (``turn_offsets`` checks that LuckyJ treats them alike).
 - ``curves``: LuckyJ's riichi share for two-sided tenpais of 3 han pinfu, 4 han and 5 han or more, one
   point per turn of its own and a fitted curve (``fit_series``), with the turn where the fit crosses one half.
 - ``you``: the same decisions in your games, split at 29 September 16:00 (``RECENT_FROM``), with what
-  LuckyJ's rates and Mortal's weights (``site/replays``) expect from the same hands; your riichis per 100
+  LuckyJ's rates and Mikiri's weights (``site/replays``; the keys keep the name ``mortal``) expect from the same hands; your riichis per 100
   hands; and what became of the riichis in the five newest games.
 - ``trade``: what a riichi does to a two-sided 5-han hand, a 4-han hand at 40 fu and a pinfu 4-han hand at
   one turn. Win rates by ron and by tsumo
@@ -184,7 +184,7 @@ def turn_curve(rows: list[dict]) -> dict:
             "crossings_50": fit["crossings_50"], "grid": fit["grid"], "at": at, "hands": len(rows)}
 
 
-# --- Mortal on your turns ------------------------------------------------------------------------------
+# --- Mikiri on your turns (the replays' ratings; the names say mortal) ------------------------------------------------------------------------------
 
 _games: dict[str, dict] = {}
 
@@ -205,7 +205,7 @@ def turn_marks(hand: dict, hero: int) -> list[int]:
 
 
 def mortal_at(g: str, li: int, t: int) -> dict:
-    """Mortal's weight on riichi, and its first choice, on your draw at turn t."""
+    """Mikiri's weight on riichi, and its first choice, on your draw at turn t."""
     game = replay(g)
     hand = game["hands"][li]
     turns = turn_marks(hand, game["hero"])
