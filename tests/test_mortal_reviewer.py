@@ -76,5 +76,14 @@ class ReviewerTests(unittest.TestCase):
             self.assertEqual(self.pick(folder([10503]))[1], "policy")
         self.assertEqual(self.pick(folder([10503]), MORTAL_REVIEWER="mikiri")[1], "mikiri")
 
+    def test_mikiri_prices_the_places_as_the_table_does(self):
+        """Bot B's even gaps for a Throne room (Celestial points), bot C's costly fourth everywhere else."""
+        with mock.patch.object(me, "MIKIRI_BOT", ""):
+            self.assertEqual(me.mikiri_bot("Throne South"), "B")
+            self.assertEqual(me.mikiri_bot("Jade South"), "C")
+            self.assertEqual(me.mikiri_bot(), "C")  # LuckyJ's Tenhou tables
+        with mock.patch.object(me, "MIKIRI_BOT", "A"):
+            self.assertEqual(me.mikiri_bot("Jade South"), "A")
+
 if __name__ == "__main__":
     unittest.main()

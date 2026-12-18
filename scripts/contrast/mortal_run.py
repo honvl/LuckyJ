@@ -1,6 +1,7 @@
 """Run the project's Mortal model (scripts/mortal_model.py) for every seat of every LuckyJ game and record its action probabilities.
 
-usage: mortal_run.py MANIFEST OUT.jsonl [--limit N] [--procs P]
+usage: mortal_run.py MANIFEST OUT.jsonl [--limit N] [--procs P] [--hero-only]
+``--hero-only`` rates only each game's ``hero_seat`` (a quarter of the work).
 Rows: one per decision the seat faced, keyed (g, li, s, kind, n) where kind is 'discard' (own tsumo or
 after own call) or 'call' (another seat's discard), n counts that kind per seat per kyoku.
 """
@@ -11,6 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) 
 MJAI_DIR = os.path.expanduser('~/Downloads/mjlog_combined_local_mjai')
 MODEL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'mortal_model.py')  # Mortal-S42
 ENGINE = None
+HERO_ONLY = '--hero-only' in sys.argv
 
 
 def load_engine():
@@ -48,7 +50,7 @@ def work(g):
         return []
     events = [json.loads(l) for l in gzip.open(path, 'rt') if l.strip()]
     out = []
-    for seat in range(4):
+    for seat in ([g['hero_seat']] if HERO_ONLY else range(4)):
         bot = Bot(ENGINE, seat)
         li = -1
         ndis = 0; ncall = 0

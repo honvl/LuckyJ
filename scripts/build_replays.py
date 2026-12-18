@@ -579,7 +579,14 @@ def decode(reaction: dict) -> list[list]:
     return out
 
 
-def load_engine():
+def load_engine(room: str | None = None):
+    """The reviewer for a table. Mikiri prices the places by room (``mortal_engines.mikiri_bot``); a Mortal is one
+    engine for every room."""
+    import mortal_engines
+
+    if mortal_engines.reviewer() == "mikiri":
+        return mortal_engines.default_engine(room=room)
+
     import build_mortal_analysis as bma
 
     import torch
@@ -742,13 +749,17 @@ def main() -> None:
         previous = {g["id"]: g for g in json.loads(index_path.read_text(encoding="utf-8"))["games"]}
     if not args.only and not args.rebuild:
         rows = [r for r in rows if not (r["uuid"] in previous and (args.out / f"{r['uuid']}.json").exists())]
-    engine = None if args.no_mortal or not rows else load_engine()
-    label = None if engine is None else mortal_engines.default_label()
+    rate = not args.no_mortal and bool(rows)
+    engines: dict[str, object] = {}  # one engine a label: Mikiri's bot follows the room, a Mortal is the same everywhere
 
     for n, row in enumerate(rows, 1):
         game = build_game(row)
-        if engine is not None:
-            annotate(game, engine)
+        label = None
+        if rate:
+            label = mortal_engines.default_label(game["room"])
+            if label not in engines:
+                engines[label] = load_engine(game["room"])
+            annotate(game, engines[label])
             add_importance(game)
             game["model"] = label  # the replay page names the model that rated the game
         path = args.out / f"{row['uuid']}.json"

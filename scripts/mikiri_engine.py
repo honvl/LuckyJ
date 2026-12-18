@@ -11,8 +11,8 @@ beside it, the ``mikiri`` Python package from ``bindings/python`` and the ``.saf
 The bot ID picks the placement payoff the model plays for (``mikiri.json``; four players, in pt):
 
     A  +45 / 0 / -15 / -30      first-chasing
-    B  +45 / +15 / -15 / -45    symmetric, like Celestial points (+50 / +20 / -20 / -50)
-    C  +30 / +15 / 0 / -45      fourth-avoiding, like Jade and Tenhou
+    B  +45 / +15 / -15 / -45    even gaps, like Celestial points (+50 / +20 / -20 / -50): Throne-room games
+    C  +30 / +15 / 0 / -45      a fourth costs three gaps, like Saint 3 points and Tenhou: every other game
     H  same payoff as C, meant for the separate ``riichi-4p-H`` weights
 
 Two uses:
@@ -35,7 +35,7 @@ WEIGHTS = {
     "main": "riichi-4p-2612.safetensors",
     "H": "riichi-4p-H-2612.safetensors",
 }
-DEFAULT_BOT = "B"
+DEFAULT_BOT = "C"  # mortal_engines.mikiri_bot() picks B for a Throne room
 _LIB = None
 _MODELS: dict[str, object] = {}
 _LOCK = threading.Lock()

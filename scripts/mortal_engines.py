@@ -29,7 +29,7 @@ S42_WEIGHTS = os.path.expanduser(os.environ.get("MORTAL_S42_WEIGHTS", "~/Downloa
 # See analysis/mortal-s42-switch-2026-11-20.md.
 TEMPERATURE = 0.6
 # Mikiri's bot when it reviews (mikiri_engine.py): B plays for +45 / +15 / -15 / -45, the shape of Celestial points.
-MIKIRI_BOT = os.environ.get("MIKIRI_BOT", "B")
+MIKIRI_BOT = os.environ.get("MIKIRI_BOT", "").strip().upper()  # set it to rate every table with one bot
 _WARNED_NO_MIKIRI = False
 _MOD = None
 
@@ -131,7 +131,7 @@ def reviewer() -> str:
     """Which model reviews: ``mikiri``, ``s42`` or ``policy``. MORTAL_REVIEWER sets it. In a tutor sandbox it follows
     the player's rank: below Celestial the earlier policy model, whose reward (3 / 1.5 / 0 / -4.5 by place) prices a
     fourth about as Saint 3 and the Houou dans do; Celestials get Mortal-S42, whose reward (6 / 4 / 2 / 0) counts only
-    the average place, as Celestial points do (guide chapter 56). Elsewhere Mikiri (bot ``MIKIRI_BOT``, default B)
+    the average place, as Celestial points do (guide chapter 56). Elsewhere Mikiri (its bot by table, ``mikiri_bot()``)
     since 17 December 2026 (analysis/mikiri-switch-2026-12-17.md), or S42 where Mikiri is not installed."""
     chosen = os.environ.get("MORTAL_REVIEWER", "").strip().lower()
     if chosen in ("policy", "s42", "mikiri"):
@@ -140,7 +140,7 @@ def reviewer() -> str:
     if rank is not None:
         return "policy" if rank < CELESTIAL else "s42"
     import mikiri_engine
-    if mikiri_engine.installed(MIKIRI_BOT):
+    if mikiri_engine.installed(mikiri_bot()):
         return "mikiri"
     global _WARNED_NO_MIKIRI
     if not _WARNED_NO_MIKIRI:
@@ -149,14 +149,24 @@ def reviewer() -> str:
     return "s42"
 
 
-def default_engine(quick_eval: bool = False):
+def mikiri_bot(room: str | None = None) -> str:
+    """Mikiri's bot for a table. A bot is the price the model puts on each place (``mikiri.json``): B has even gaps
+    between places, as Celestial points do, and rates Throne-room games; C has a fourth cost three gaps, as Saint 3
+    points and Tenhou's do (guide chapter 56), and rates every other game: the Jade room and LuckyJ's Tenhou tables.
+    Against Mortal-S42 the two finish alike at those prices (analysis/mikiri-switch-2026-12-17.md)."""
+    if MIKIRI_BOT:
+        return MIKIRI_BOT
+    return "B" if room and "throne" in room.lower() else "C"
+
+
+def default_engine(quick_eval: bool = False, room: str | None = None):
     """The reviewer (``reviewer()``) with probabilities. Where S42's weights are not on disk (a tutor thread started
     before the switch), the earlier policy model answers and a line on stderr says so."""
     pick = reviewer()
     if pick == "mikiri":
         import mikiri_engine
         install_libriichi_aliases()
-        return mikiri_engine.MikiriReviewer(MIKIRI_BOT)
+        return mikiri_engine.MikiriReviewer(mikiri_bot(room))
     if pick == "s42" and not os.path.exists(S42_WEIGHTS):
         print(f"mortal_engines: {S42_WEIGHTS} not found, using the earlier policy model", file=sys.stderr)
         pick = "policy"
@@ -174,11 +184,11 @@ def default_engine(quick_eval: bool = False):
 POLICY_LABEL = "Mortal policy model (local weights)"
 
 
-def default_label() -> str:
+def default_label(room: str | None = None) -> str:
     """What ``default_engine()`` is, for files that record which model made their numbers."""
     if reviewer() == "mikiri":
         import mikiri_engine
-        return mikiri_engine.label(MIKIRI_BOT)
+        return mikiri_engine.label(mikiri_bot(room))
     if reviewer() == "policy" or not os.path.exists(S42_WEIGHTS):
         return POLICY_LABEL
     return f"Mortal-S42 (softmax of Q at {TEMPERATURE})"
