@@ -6843,10 +6843,11 @@
             <p class="chapter-kicker">Chapter fifty-four &#183; The Throne room &#183; added 21 November</p>
             <p class="guide-new-tag">New</p>
             <h3>Celestial, first day in the Throne room: fourth place stops being special</h3>
+            <p class="guide-rebuilt" id="mikiri-throne-room"><b>Rebuilt with Mikiri, 18 December.</b> The points, the field and the cost of a deal-in never used a reviewer and stand. The paragraph on which reviewer fits the Throne room now names Mikiri&#8217;s two bots, and the worked hand is read by both.</p>
             <p>
               You made Celestial on 20 November. This chapter asks how play should change in the Throne room.
               Your first three games there went third, second and fourth. Three things are different: the points, the
-              people, and which Mortal should review you. The points matter most, and they move one kind of decision.
+              people, and which Mikiri bot should review you. The points matter most, and they move one kind of decision.
             </p>
             <p>
               <b>The short answers.</b> From third place with a mangan-size hand, push: a deal-in there used to cost
@@ -7020,7 +7021,9 @@
               riichi. Keeping it meant cutting a live 2m, and you cut the safe 2s. From that position a mangan-size win was
               worth 118 rank points at Saint 3 and a deal-in cost 120, a cost of 1.02 wins. With Celestial points
               the win is worth 23 and the deal-in costs 18, which is 0.78. Your chance of fourth stood at 38%,
-              3% after a win and 79% after a deal-in. Both Mortals cut the 2m there. At Saint 3 the win
+              3% after a win and 79% after a deal-in. <mark id="fix-54-mikiri-1" class="guide-changed">Mikiri&#8217;s bot C, priced as Saint 3 points are, and bot B, priced as Celestial points
+              are, both cut the 2m there, each at more than 99.9%. The two price lists give the same answer on this hand, which
+              keeps a five-han tenpai on a live tile; they differ in what the fold costs.</mark> At Saint 3 the win
               and the deal-in weighed the same there, so the fold cost little. In the Throne room the win outweighs the
               deal-in before the tiles are counted.
             </p>
@@ -7057,10 +7060,11 @@
               2.54, so expect a mean place near 2.40 to 2.44 where the Jade room gave you 2.32.
             </p>
             <p>
-              <b>Which Mortal.</b> The earlier Mortal was trained to rank places 3, 1.5, 0 and &#8722;4.5, a fourth three steps
-              under a third. That is Saint 3&#8217;s price list almost exactly. Mortal-S42 was trained with places evenly
-              spaced, 6, 4, 2 and 0, on Houou games and on Throne games between four Celestials. For Throne games it is the
-              reviewer whose prices match yours, and the site&#8217;s new replays already use it.
+              <mark id="fix-54-mikiri-2" class="guide-changed"><b>Which Mikiri.</b> Mikiri, the reviewer this guide now uses, is one model that takes the price of each place as a
+              setting, called its bot. Bot C prices the places +30, +15, 0 and &#8722;45, a fourth three steps under a third. That is
+              Saint 3&#8217;s price list almost exactly. Bot B prices them +45, +15, &#8722;15 and &#8722;45, evenly spaced, as Celestial
+              points are. The guide rates Jade games with bot C and Throne games with bot B, and the site&#8217;s replays of your nine
+              Throne games already use bot B.</mark>
             </p>
             <div class="exception">
               <strong>Exception</strong> In South 4 as the leader, guard more than you did: over 87 positions a
@@ -7073,7 +7077,8 @@
               those same games, so the finishes follow Jade-room hand sizes and the Throne room may differ a little. The
               swings are a plain win or deal-in of a fixed size with no riichi stick, honba or tsumo. Field statistics:
               the public records site&#8217;s figures for 45 and 45 players, no names kept. You have three Throne games
-              and none of them has been reviewed here. <code>mine_throne_shift.py</code> and
+              and none of them has been reviewed here. The worked hand is read by both Mikiri bots with <code>mikiri_worked_hands.py</code>;
+              Mikiri is the engine of <a href="https://riichi.miai.moe/">Miai Mahjong by nanomena</a>. <code>mine_throne_shift.py</code> and
               <code>build_throne_shift.py</code>.
             </p>
           </div>
@@ -7086,6 +7091,7 @@
             <p class="chapter-kicker">Chapter fifty-five &#183; The Throne room &#183; added 23 November</p>
             <p class="guide-new-tag">New</p>
             <h3>The Throne room is stronger, not faster: keep your big tenpais, above all from third</h3>
+            <p class="guide-rebuilt" id="mikiri-throne-strategy"><b>Rebuilt with Mikiri, 18 December.</b> The Throne room and the Celestials&#8217; play never used a reviewer and stand. Your 500 spots are now rated by Mikiri with each of its two bots, and the strategy keeps its rules. On thin waits with 4 han or more Mikiri pushes less than you do, so that rule rests on the Celestials and on whether pushing paid.</p>
             <p>
               This chapter looks at Throne hands in general and measures how the Throne room differs from the Jade room: how fast
               players reach tenpai and declare, how often a caller is tenpai after a first call, how big open hands are, how
@@ -7095,7 +7101,7 @@
               <b>The short answers.</b> The room is stronger than the Jade room, and that is why your placement is down. It
               is not faster: players reach tenpai and declare at about the same turn, and callers are tenpai after each call
               as often as in Jade. What differs is that more players stay in to the end. Celestials do not fold their
-              tenpais against a riichi more than Jade players do, and neither does the Mortal trained on their games. Keep
+              tenpais against a riichi more than Jade players do. <mark id="fix-55-mikiri-1" class="guide-changed">Mikiri with Celestial prices pushes 75.2% of your spots, about what you do (74.2%); with Saint 3 prices it pushes 69.3%.</mark> Keep
               your big tenpais, above all from third, fold the thin late ones, and fold a tenpai that cannot change your
               place, as you did in your last game.
             </p>
@@ -7109,8 +7115,8 @@
             <p>
               <b>Where the numbers come from.</b> Three sources. The 42 Throne games, downloaded with your account and a
               fetch account. Play statistics of 100 Celestials and 100 Jade-room Saint 3s over the last four months. And
-              your own 500 spots since January, rated by Mortal-S42, which was trained on Throne games between four
-              Celestials. The Jade baseline is every other seat at your Jade tables, 1322 spots.
+              your own 500 spots since January, rated by Mikiri with both of its bots: bot B, which prices the places as Celestial points do and
+              reviews the Throne room, and bot C, which prices them as Saint 3 points do. The Jade baseline is every other seat at your Jade tables, 1322 spots.
             </p>
             <!-- throne-room -->
             <div class="guide-data-scroll">
@@ -7168,9 +7174,9 @@
               <div class="timing-plate">
                 <p class="timing-title">Tenpai against a riichi: how often each side keeps the tenpai</p>
                 <p class="timing-sub">Spots where every tile that keeps the tenpai is unsafe against the riichi. Each row is a kind of hand; the dots are push rates. The right-hand figure is how often pushing paid in Celestial points at your spots of that kind.</p>
-                <p class="timing-legend"><span class="timing-key tier-youkey">You</span><span class="timing-key tier-ms">Mortal-S42</span><span class="timing-key tier-th">Celestials, Throne games</span></p>
+                <p class="timing-legend"><span class="timing-key tier-youkey">You</span><span class="timing-key tier-ms">Mikiri, Celestial prices (bot B)</span><span class="timing-key split-throne">Mikiri, Saint 3 prices (bot C)</span><span class="timing-key tier-th">Celestials, Throne games</span></p>
                 <div class="timing-plot">
-              <svg viewBox="0 0 470 234" role="img" aria-label="Push rates by hand: you, Mortal-S42, Celestials. 1-2 han, 4+ live tiles 66%, 75%, 76%; 1-2 han, 3 or fewer 38%, 40%, 62%; 3 han, 4+ live tiles 91%, 90%, 83%; 3 han, 3 or fewer 63%, 71%, 77%; 4+ han, 4+ live tiles 94%, 94%, 98%; 4+ han, 3 or fewer 82%, 83%, 94%.">
+              <svg viewBox="0 0 470 234" role="img" aria-label="Push rates by hand: you, Mikiri bot B, Mikiri bot C, Celestials. 1-2 han, 4+ live tiles 66%, 75%, 68%, 76%; 1-2 han, 3 or fewer 38%, 39%, 34%, 62%; 3 han, 4+ live tiles 91%, 82%, 80%, 83%; 3 han, 3 or fewer 63%, 70%, 61%, 77%; 4+ han, 4+ live tiles 94%, 94%, 89%, 98%; 4+ han, 3 or fewer 82%, 76%, 67%, 94%.">
                 <line class="timing-grid" x1="150" x2="150" y1="16" y2="194" />
                 <text class="timing-axis" x="150" y="210">0%</text>
                 <line class="timing-grid" x1="215" x2="215" y1="16" y2="194" />
@@ -7184,63 +7190,69 @@
                 <text class="timing-axis" x="280" y="228">Share of spots pushed</text>
                 <text class="timing-cat tier-row" x="140" y="28">1-2 han, 4+ live tiles</text>
                 <line class="throne-move" x1="321.6" x2="347.3" y1="24" y2="24" />
-                <circle class="tier-dot ms" cx="346" cy="24" r="5"><title>1-2 han, 4+ live tiles: Mortal-S42 75%</title></circle>
+                <circle class="tier-dot ms" cx="344" cy="24" r="5"><title>1-2 han, 4+ live tiles: Mikiri, Celestial prices (bot B) 75%</title></circle>
+                <circle class="tier-dot mik-c" cx="327.6" cy="24" r="5"><title>1-2 han, 4+ live tiles: Mikiri, Saint 3 prices (bot C) 68%</title></circle>
                 <circle class="tier-dot th" cx="347.3" cy="24" r="5"><title>1-2 han, 4+ live tiles: Celestials, Throne games 76%</title></circle>
                 <circle class="tier-you" cx="321.6" cy="24" r="5"><title>1-2 han, 4+ live tiles: You 66%</title></circle>
                 <text class="timing-note is-start" x="422" y="28">pays 27%</text>
                 <text class="timing-cat tier-row" x="140" y="58">1-2 han, 3 or fewer</text>
-                <line class="throne-move" x1="250.1" x2="312.5" y1="54" y2="54" />
-                <circle class="tier-dot ms" cx="255" cy="54" r="5"><title>1-2 han, 3 or fewer: Mortal-S42 40%</title></circle>
+                <line class="throne-move" x1="237.1" x2="312.5" y1="54" y2="54" />
+                <circle class="tier-dot ms" cx="252.4" cy="54" r="5"><title>1-2 han, 3 or fewer: Mikiri, Celestial prices (bot B) 39%</title></circle>
+                <circle class="tier-dot mik-c" cx="237.1" cy="54" r="5"><title>1-2 han, 3 or fewer: Mikiri, Saint 3 prices (bot C) 34%</title></circle>
                 <circle class="tier-dot th" cx="312.5" cy="54" r="5"><title>1-2 han, 3 or fewer: Celestials, Throne games 62%</title></circle>
                 <circle class="tier-you" cx="250.1" cy="54" r="5"><title>1-2 han, 3 or fewer: You 38%</title></circle>
                 <text class="timing-note is-start" x="422" y="58">pays 2%</text>
                 <text class="timing-cat tier-row" x="140" y="88">3 han, 4+ live tiles</text>
-                <line class="throne-move" x1="366.6" x2="386.1" y1="84" y2="84" />
-                <circle class="tier-dot ms" cx="382.7" cy="84" r="5"><title>3 han, 4+ live tiles: Mortal-S42 90%</title></circle>
+                <line class="throne-move" x1="357" x2="386.1" y1="84" y2="84" />
+                <circle class="tier-dot ms" cx="362.9" cy="84" r="5"><title>3 han, 4+ live tiles: Mikiri, Celestial prices (bot B) 82%</title></circle>
+                <circle class="tier-dot mik-c" cx="357" cy="84" r="5"><title>3 han, 4+ live tiles: Mikiri, Saint 3 prices (bot C) 80%</title></circle>
                 <circle class="tier-dot th" cx="366.6" cy="84" r="5"><title>3 han, 4+ live tiles: Celestials, Throne games 83%</title></circle>
                 <circle class="tier-you" cx="386.1" cy="84" r="5"><title>3 han, 4+ live tiles: You 91%</title></circle>
                 <text class="timing-note is-start" x="422" y="88">pays 87%</text>
                 <text class="timing-cat tier-row" x="140" y="118">3 han, 3 or fewer</text>
-                <line class="throne-move" x1="313.5" x2="349.9" y1="114" y2="114" />
-                <circle class="tier-dot ms" cx="335.6" cy="114" r="5"><title>3 han, 3 or fewer: Mortal-S42 71%</title></circle>
+                <line class="throne-move" x1="309.4" x2="349.9" y1="114" y2="114" />
+                <circle class="tier-dot ms" cx="331" cy="114" r="5"><title>3 han, 3 or fewer: Mikiri, Celestial prices (bot B) 70%</title></circle>
+                <circle class="tier-dot mik-c" cx="309.4" cy="114" r="5"><title>3 han, 3 or fewer: Mikiri, Saint 3 prices (bot C) 61%</title></circle>
                 <circle class="tier-dot th" cx="349.9" cy="114" r="5"><title>3 han, 3 or fewer: Celestials, Throne games 77%</title></circle>
                 <circle class="tier-you" cx="313.5" cy="114" r="5"><title>3 han, 3 or fewer: You 63%</title></circle>
                 <text class="timing-note is-start" x="422" y="118">pays 9%</text>
                 <text class="timing-cat tier-row" x="140" y="148">4+ han, 4+ live tiles</text>
-                <line class="throne-move" x1="393.6" x2="404.5" y1="144" y2="144" />
-                <circle class="tier-dot ms" cx="393.6" cy="144" r="5"><title>4+ han, 4+ live tiles: Mortal-S42 94%</title></circle>
+                <line class="throne-move" x1="381.4" x2="404.5" y1="144" y2="144" />
+                <circle class="tier-dot ms" cx="394.7" cy="144" r="5"><title>4+ han, 4+ live tiles: Mikiri, Celestial prices (bot B) 94%</title></circle>
+                <circle class="tier-dot mik-c" cx="381.4" cy="144" r="5"><title>4+ han, 4+ live tiles: Mikiri, Saint 3 prices (bot C) 89%</title></circle>
                 <circle class="tier-dot th" cx="404.5" cy="144" r="5"><title>4+ han, 4+ live tiles: Celestials, Throne games 98%</title></circle>
                 <circle class="tier-you" cx="394.9" cy="144" r="5"><title>4+ han, 4+ live tiles: You 94%</title></circle>
                 <text class="timing-note is-start" x="422" y="148">pays 93%</text>
                 <text class="timing-cat tier-row" x="140" y="178">4+ han, 3 or fewer</text>
-                <line class="throne-move" x1="362.4" x2="395.4" y1="174" y2="174" />
-                <circle class="tier-dot ms" cx="366.3" cy="174" r="5"><title>4+ han, 3 or fewer: Mortal-S42 83%</title></circle>
+                <line class="throne-move" x1="323.2" x2="395.4" y1="174" y2="174" />
+                <circle class="tier-dot ms" cx="348.9" cy="174" r="5"><title>4+ han, 3 or fewer: Mikiri, Celestial prices (bot B) 76%</title></circle>
+                <circle class="tier-dot mik-c" cx="323.2" cy="174" r="5"><title>4+ han, 3 or fewer: Mikiri, Saint 3 prices (bot C) 67%</title></circle>
                 <circle class="tier-dot th" cx="395.4" cy="174" r="5"><title>4+ han, 3 or fewer: Celestials, Throne games 94%</title></circle>
                 <circle class="tier-you" cx="362.4" cy="174" r="5"><title>4+ han, 3 or fewer: You 82%</title></circle>
                 <text class="timing-note is-start" x="422" y="178">pays 53%</text>
               </svg>
                 </div>
               </div>
-              <figcaption id="throne-push-figure-caption">Your 500 spots since January, all in the Jade room; Mortal-S42 rated on the same spots; 215 spots of Celestials and Throne Saints in 42 random Throne games of 18 to 23 November.</figcaption>
+              <figcaption id="throne-push-figure-caption">Your 500 spots since January, all in the Jade room; Mikiri rated on the same spots with each bot; 215 spots of Celestials and Throne Saints in 42 random Throne games of 18 to 23 November.</figcaption>
             </figure>
             <!-- /throne-push -->
             <p>
               <b>Pushing against a riichi.</b> Celestials pushed 81.9% of their spots and your Jade opponents 80.6%. Celestial
               pushes won 36.9% of the time and dealt in 20.5%; Jade pushes 28.7% and 23.0%. You push 74.2%, with 30.7%
-              won and 22.1% dealt in, and Mortal-S42 pushes 77.7% of your spots. You already fold more than the room. The
-              figure splits the spots by your hand. With 4 han or more and 4 live tiles you push 94.2%, S42 93.7%, Celestials
-              97.9%. With 3 han and 4 live tiles 90.8%, 89.5% and 83.3%. With 4 han or more on 3 live tiles or fewer you push
-              81.7% against Celestials&#8217; 94.4%. The right-hand figure, how often pushing paid in Celestial points at your
+              won and 22.1% dealt in, and Mikiri pushes 75.2% of your spots with bot B and 69.3% with bot C. You already fold more than the room. The
+              figure splits the spots by your hand. With 4 han or more and 4 live tiles you push 94.2%, bot B 94.1%, bot C 89.0%,
+              Celestials 97.9%. With 3 han and 4 live tiles 90.8%, 81.9%, 79.6% and 83.3%. With 4 han or more on 3 live tiles or fewer you push
+              81.7%, bot B 76.5%, bot C 66.6% and Celestials 94.4%. <mark id="fix-55-mikiri-2" class="guide-changed">On those thin waits Mikiri does not back the push: its rates are below yours, so the case for keeping a big tenpai on a thin wait rests on the Celestials&#8217; 94.4% and on the 53.3% of your pushes that paid, not on Mikiri.</mark> The right-hand figure, how often pushing paid in Celestial points at your
               spots, is 93.2%, 87.4% and 53.3% for those three rows.
             </p>
             <!-- throne-place -->
             <figure class="timing-figure is-single tier-figure" id="throne-place-figure">
               <div class="timing-plate">
                 <p class="timing-title">The same push rates by your place at the start of the hand</p>
-                <p class="timing-sub">Celestials and the Throne-trained Mortal push from third as often as from fourth. You fold there.</p>
-                <p class="timing-legend"><span class="timing-key tier-youkey">You</span><span class="timing-key tier-ms">Mortal-S42</span><span class="timing-key tier-th">Celestials, Throne games</span></p>
+                <p class="timing-sub">Celestials push from third nearly as often as from fourth. You fold there. Mikiri pushes more from third with Celestial prices than with Saint 3 prices.</p>
+                <p class="timing-legend"><span class="timing-key tier-youkey">You</span><span class="timing-key tier-ms">Mikiri, Celestial prices (bot B)</span><span class="timing-key split-throne">Mikiri, Saint 3 prices (bot C)</span><span class="timing-key tier-th">Celestials, Throne games</span></p>
                 <div class="timing-plot">
-              <svg viewBox="0 0 470 174" role="img" aria-label="Push rates by place: you, Mortal-S42, Celestials. In 1st 71%, 69%, 72%; In 2nd 82%, 81%, 76%; In 3rd 63%, 76%, 86%; In 4th 86%, 89%, 90%.">
+              <svg viewBox="0 0 470 174" role="img" aria-label="Push rates by place: you, Mikiri bot B, Mikiri bot C, Celestials. In 1st 71%, 69%, 64%, 72%; In 2nd 82%, 80%, 75%, 76%; In 3rd 63%, 74%, 65%, 86%; In 4th 86%, 81%, 77%, 90%.">
                 <line class="timing-grid" x1="150" x2="150" y1="16" y2="134" />
                 <text class="timing-axis" x="150" y="150">0%</text>
                 <line class="timing-grid" x1="215" x2="215" y1="16" y2="134" />
@@ -7253,23 +7265,27 @@
                 <text class="timing-axis" x="410" y="150">100%</text>
                 <text class="timing-axis" x="280" y="168">Share of spots pushed</text>
                 <text class="timing-cat tier-row" x="140" y="28">In 1st</text>
-                <line class="throne-move" x1="329.9" x2="336.4" y1="24" y2="24" />
-                <circle class="tier-dot ms" cx="329.9" cy="24" r="5"><title>In 1st: Mortal-S42 69%</title></circle>
+                <line class="throne-move" x1="315.9" x2="336.4" y1="24" y2="24" />
+                <circle class="tier-dot ms" cx="329.4" cy="24" r="5"><title>In 1st: Mikiri, Celestial prices (bot B) 69%</title></circle>
+                <circle class="tier-dot mik-c" cx="315.9" cy="24" r="5"><title>In 1st: Mikiri, Saint 3 prices (bot C) 64%</title></circle>
                 <circle class="tier-dot th" cx="336.4" cy="24" r="5"><title>In 1st: Celestials, Throne games 72%</title></circle>
                 <circle class="tier-you" cx="334.1" cy="24" r="5"><title>In 1st: You 71%</title></circle>
                 <text class="timing-cat tier-row" x="140" y="58">In 2nd</text>
-                <line class="throne-move" x1="348.9" x2="362.7" y1="54" y2="54" />
-                <circle class="tier-dot ms" cx="361.6" cy="54" r="5"><title>In 2nd: Mortal-S42 81%</title></circle>
+                <line class="throne-move" x1="344.7" x2="362.7" y1="54" y2="54" />
+                <circle class="tier-dot ms" cx="358" cy="54" r="5"><title>In 2nd: Mikiri, Celestial prices (bot B) 80%</title></circle>
+                <circle class="tier-dot mik-c" cx="344.7" cy="54" r="5"><title>In 2nd: Mikiri, Saint 3 prices (bot C) 75%</title></circle>
                 <circle class="tier-dot th" cx="348.9" cy="54" r="5"><title>In 2nd: Celestials, Throne games 76%</title></circle>
                 <circle class="tier-you" cx="362.7" cy="54" r="5"><title>In 2nd: You 82%</title></circle>
                 <text class="timing-cat tier-row" x="140" y="88">In 3rd</text>
                 <line class="throne-move" x1="313.5" x2="373.6" y1="84" y2="84" />
-                <circle class="tier-dot ms" cx="347.1" cy="84" r="5"><title>In 3rd: Mortal-S42 76%</title></circle>
+                <circle class="tier-dot ms" cx="342.1" cy="84" r="5"><title>In 3rd: Mikiri, Celestial prices (bot B) 74%</title></circle>
+                <circle class="tier-dot mik-c" cx="319" cy="84" r="5"><title>In 3rd: Mikiri, Saint 3 prices (bot C) 65%</title></circle>
                 <circle class="tier-dot th" cx="373.6" cy="84" r="5"><title>In 3rd: Celestials, Throne games 86%</title></circle>
                 <circle class="tier-you" cx="313.5" cy="84" r="5"><title>In 3rd: You 63%</title></circle>
                 <text class="timing-cat tier-row" x="140" y="118">In 4th</text>
-                <line class="throne-move" x1="372.6" x2="383.2" y1="114" y2="114" />
-                <circle class="tier-dot ms" cx="380.9" cy="114" r="5"><title>In 4th: Mortal-S42 89%</title></circle>
+                <line class="throne-move" x1="350.2" x2="383.2" y1="114" y2="114" />
+                <circle class="tier-dot ms" cx="360.3" cy="114" r="5"><title>In 4th: Mikiri, Celestial prices (bot B) 81%</title></circle>
+                <circle class="tier-dot mik-c" cx="350.2" cy="114" r="5"><title>In 4th: Mikiri, Saint 3 prices (bot C) 77%</title></circle>
                 <circle class="tier-dot th" cx="383.2" cy="114" r="5"><title>In 4th: Celestials, Throne games 90%</title></circle>
                 <circle class="tier-you" cx="372.6" cy="114" r="5"><title>In 4th: You 86%</title></circle>
               </svg>
@@ -7278,26 +7294,26 @@
             </figure>
             <!-- /throne-place -->
             <p>
-              <b>Third place.</b> In third you push 62.9% of your spots. S42 pushes 75.8%, your Jade opponents 81.3% and
-              Celestials 86.0%, close to their 89.7% from fourth. On your 61 third-place spots with 3 han or more you push
-              73.8% and S42 86.8%; pushing paid at 73.8% of them, worth +2.5 Celestial points a spot. In third you are
+              <b>Third place.</b> In third you push 62.9% of your spots. Mikiri pushes 73.9% with bot B and 65.0% with bot C, your Jade opponents 81.3% and
+              Celestials 86.0%, close to their 89.7% from fourth. <mark id="fix-55-mikiri-3" class="guide-changed">The prices alone move the push most in third: bot B pushes 9.0 points more than bot C there (error 2.3), against 5.2, 5.1 and 4.0 points in first, second and fourth.</mark> On your 61 third-place spots with 3 han or more you push
+              73.8%, bot B 87.8% and bot C 82.7%; pushing paid at 73.8% of them, worth +2.5 Celestial points a spot. In third you are
               folding to protect a fourth place that Celestial points no longer charge extra for.
             </p>
             <p>
               <b>One of your hands.</b> In
               <a href="replay.html?g=261103-82cf8c27-9a05-4d52-b545-507700652102&amp;r=South+3-2&amp;t=16" data-you="4m">South 3, 2 honba of the 2 November game at 13:07, your 16th turn</a>, you
               were third with 21,600, fourth far behind at 8,100, and second was in riichi. You drew the red 5p; cutting it
-              kept a four-han tenpai on six live tiles, and you cut 4m and folded. Both Mortals keep the tenpai at about
-              97%. From that position a win of the hand&#8217;s size was worth 34 Celestial points and a deal-in
+              kept a four-han tenpai on six live tiles, and you cut 4m and folded. Mikiri keeps the tenpai with either bot, at more than
+              99.9%. From that position a win of the hand&#8217;s size was worth 34 Celestial points and a deal-in
               would cost 15; with the push rates measured for six live tiles late in the hand, keeping the tenpai was
               worth 5.4 more than the fold.
             </p>
             <p>
               <b>Thin and late.</b> From turn 12 with 3 live tiles or fewer, 219 pushes across all three groups won 14.6%
-              and dealt in 25.1%. With 1 or 2 han there you push 38.5%, S42 40.4%, and pushing paid at 1.5% of your spots:
-              keep folding those. With 3 han on a thin wait you push 62.9%, S42 71.4% and Celestials 76.9%, while pushing paid at
+              and dealt in 25.1%. With 1 or 2 han there you push 38.5%, bot B 39.4% and bot C 33.5%, and pushing paid at 1.5% of your spots:
+              keep folding those. With 3 han on a thin wait you push 62.9%, bot B 69.6%, bot C 61.3% and Celestials 76.9%, while pushing paid at
               8.6% of your spots; treat it as a fold from turn 12. Cheap hands on good waits (1 or 2 han, 4 live tiles) are
-              close: you push 66.0%, S42 75.4%, Celestials 75.9%. Push them early and fold them late.
+              close: you push 66.0%, bot B 74.6%, bot C 68.3% and Celestials 75.9%. Push them early and fold them late.
             </p>
             <p>
               <b>When folding a tenpai is right.</b> In
@@ -7305,8 +7321,7 @@
               were second with 31,100, 8,700 behind first, holding an open 1 or 2 han tenpai on 4m and 7m. The only tile
               that kept it was 2m, and you cut 8s. 2m was the winning tile of all three opponents: two closed hands of 4 and 3
               han and an open hand. Folding was right, and it would have been right without knowing the hands: a 1 or 2 han win could not
-              catch first, so the tenpai had nothing to win. S42 pushes there 81% of the time, because it cannot see the
-              hands. In the last two Throne games that is the only tenpai you broke, along with one on 22 November at 00:34.
+              catch first, so the tenpai had nothing to win. <mark id="fix-55-mikiri-4" class="guide-changed">Mikiri folds there too, with bot B and with bot C, each at more than 99.9%, and it cannot see the hands either.</mark> In the last two Throne games that is the only tenpai you broke, along with one on 22 November at 00:34.
             </p>
             <p>
               <b>The draw.</b> In your 90 Throne hands you were tenpai at the draw 30.0% of the time; Celestials are
@@ -7322,16 +7337,16 @@
             </p>
             <div class="exception">
               <strong>Exception</strong> From first place in South 1 to 3, mangan-size deal-ins still cost more than wins
-              gain (chapter 54), and your folds there match S42. The change is in third, not everywhere.
+              gain (chapter 54), and your folds there match Mikiri with Celestial prices (you push 70.8% from first, bot B 69.0%). The change is in third, not everywhere.
             </div>
             <p class="evidence-note">
               <b>Evidence</b> 42 Throne games of 18 to 23 November, ids taken from five Celestials&#8217; record lists,
               215 spots at all four seats; play statistics of 100 Celestials and 100 Jade-room Saint 3s with 40 hands
               or more; your 500 Jade spots since 1 January and every other seat at those tables (1322 spots), rated by
-              both Mortals; your 9 Throne games. Whether pushing paid: each spot&#8217;s win and deal-in valued from its
+              both Mikiri bots; your 9 Throne games. Whether pushing paid: each spot&#8217;s win and deal-in valued from its
               real position in Celestial points (chapter 54&#8217;s model), with win and deal-in rates of pushes and folds
               measured by live tiles and turn across all groups; draw payments are left out, which slightly favours folding.
-              The Throne columns carry errors of 3 to 12 points. <code>mine_throne_strategy.py</code> and
+              The Throne columns carry errors of 3 to 12 points. Mikiri is the engine of <a href="https://riichi.miai.moe/">Miai Mahjong by nanomena</a>; its push rate at a spot is the weight on a riichi plus every tile that keeps the tenpai. <code>mine_throne_strategy.py</code> and
               <code>build_throne_strategy.py</code>.
             </p>
           </div>
@@ -7344,6 +7359,7 @@
             <p class="chapter-kicker">Chapter fifty-six &#183; The ladders &#183; added 23 November</p>
             <p class="guide-new-tag">New</p>
             <h3>Fewer fourths or more firsts: an even split costs a Saint 3 what an 8-dan has to spare</h3>
+            <p class="guide-rebuilt" id="mikiri-edge-split"><b>Rebuilt with Mikiri, 18 December.</b> Only the paragraph on the reviewers changed: it now reads Mikiri&#8217;s bots in place of two Mortals. The splits, the lines and the points never used a reviewer and stand.</p>
             <p>
               This chapter asks where a player&#8217;s edge lands among the four places, from first to fourth, and what that does to
               each rank&#8217;s line on chapter 53&#8217;s scale once fourth-place avoidance is valued.
@@ -7540,14 +7556,26 @@
               fourth rate comes from the size of its edge, and it does not give up firsts to get it.
             </p>
             <p>
-              <mark id="add-56-mortal" class="guide-changed"><b>The two Mortals.</b> In 8,000 hanchan against three copies of the
-              earlier Mortal, Mortal-S42 took 27.5% firsts, 24.6% seconds, 22.6% thirds and 25.3% fourths. It is about 0.04
-              places a game stronger, all of it as more firsts and fewer thirds, with a few more fourths than a quarter. It
-              reads 4.3 on the same scale, 95% range 2.7 to 9.1, well past even. That follows from how each was trained:
-              the earlier Mortal was rewarded 3, 1.5, 0 and &#8722;4.5 by place, close to Saint 3&#8217;s price of a
-              fourth, and S42 6, 4, 2 and 0, which counts only the average place. S42 suits a Celestial table, where the
-              split does not count. Below Celestial, the earlier Mortal&#8217;s reward is the one that matches the
-              table.</mark>
+              <mark id="add-56-mortal" class="guide-changed"><b>Mikiri&#8217;s two bots.</b> Mikiri, the reviewer this guide now uses, is one network
+              that takes its prices as a setting. Bot B prices the places +45, +15, &#8722;15 and &#8722;45, evenly spaced like Celestial points.
+              Bot C prices them +30, +15, 0 and &#8722;45, a fourth costing three gaps like Saint 3 points. In 4,000 hanchan each,
+              seated against three copies of Mortal-S42, bot B took 27.6% firsts, 26.9% seconds, 24.7% thirds and 20.8% fourths
+              (average place 2.388), and bot C 25.0%, 26.8%, 28.6% and 19.6% (2.429). Bot B&#8217;s edge is 2.6 points more firsts and
+              4.2 points fewer fourths. It reads 0.37 on this chapter&#8217;s scale, 95% range &#8722;0.41 to 0.99, between Jade&#8217;s
+              split and Houou&#8217;s, and the range tells neither apart. Bot C gains no firsts and 5.4 points fewer fourths. It
+              reads &#8722;2.90, range &#8722;6.35 to &#8722;1.26, past the Jade split. Bot H, which has C&#8217;s prices on separate weights,
+              reads &#8722;1.89, range &#8722;4.02 to &#8722;0.83. So one network takes its edge as more firsts when the places are priced
+              evenly, and as fewer fourths and more thirds when a fourth is priced high. The opponents here are three copies of
+              Mortal-S42, not the three earlier Mortals of the 23 November version, where Mortal-S42 read 4.3 (range 2.7 to 9.1);
+              that figure is kept as history.</mark>
+            </p>
+            <p>
+              <mark id="fix-56-mikiri-1" class="guide-changed">Pick the bot by the table. At a Celestial table the split does not count, and bot B&#8217;s prices are
+              Celestial points, so bot B reviews the Throne room. It is also the stronger seat, 0.041 places a game ahead of bot C
+              (paired range 0.008 to 0.074). At Saint 3 and at Tenhou a fourth costs three gaps, which is bot C&#8217;s price, so bot C
+              reviews the Jade room and LuckyJ&#8217;s Tenhou games. The duel does not show that bot C wins more at Saint 3: valued
+              with Saint 3&#8217;s points, bot B averages &#8722;1.9 a game and bot C &#8722;2.8, each with an error of 2.4, so they are level.
+              Valued with Celestial points, bot B averages 3.8 and bot C 2.3, each with an error of 0.6.</mark>
             </p>
             <p>
               <b>In the Throne room.</b> Celestial points add up to zero, so the break-even is 2.50 under any split, and per
@@ -7599,7 +7627,9 @@
               all 79,867 Throne South tables from 20 July to 20 November, and 15,929 Houou hanchan of 6 October to
               5 November, each seat&#8217;s place against its strength over the other three. Saint 3&#8217;s points by
               place are averages over 10,000 tables; Houou&#8217;s are fixed. Your 370 Jade games and LuckyJ&#8217;s 1,079
-              Tokujou games for the two splits, with 2,000 bootstrap draws over games. <code>mine_edge_split.py</code> and
+              Tokujou games for the two splits, with 2,000 bootstrap draws over games. Mikiri&#8217;s bots: 4,000 hanchan each against three
+              copies of Mortal-S42 (<code>analysis/mikiri-duel-2026-12-17.json</code>); Mikiri is the engine of
+              <a href="https://riichi.miai.moe/">Miai Mahjong by nanomena</a>. <code>mine_edge_split.py</code> and
               <code>build_edge_split.py</code>.
             </p>
           </div>

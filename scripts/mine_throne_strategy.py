@@ -13,9 +13,15 @@ points and joined to Mortal's weights.
 from replay files built with each model (``build_replays.py --out DIR``): ``--policy DIR`` for the earlier policy
 model, ``--s42 DIR`` for Mortal-S42.
 
+``mikiri``: the same weight under Mikiri's two bots, B (even gaps between places, like Celestial points) and C (a
+fourth costs three gaps, like Saint 3 points). Replay files built with each bot hold it: ``MIKIRI_BOT=B
+build_replays.py --since 2000-01-01 --out DIR_B --only <uuids>`` (and the same with ``C``). A seat-game is replayed once
+per bot, however many spots it holds. Each replay's ``model`` names its bot and the script checks it.
+
     .venv/bin/python scripts/mine_throne_strategy.py speed OUT.json
     .venv/bin/python scripts/mine_throne_strategy.py spots OUT.json
     .venv/bin/python scripts/mine_throne_strategy.py mortal SPOTS.json --policy DIR --s42 DIR OUT.json
+    .venv/bin/python scripts/mine_throne_strategy.py mikiri SPOTS.json --b DIR --c DIR OUT.json
 """
 
 from __future__ import annotations
@@ -259,6 +265,26 @@ def mortal(spots_path: str, policy_dir: str, s42_dir: str, out: str) -> None:
     print(out, sum(r["policy_push"] is not None for r in rows), sum(r["s42_push"] is not None for r in rows), "of", len(rows))
 
 
+def mikiri(spots_path: str, b_dir: str, c_dir: str, out: str) -> None:
+    """Each spot's weight on pushing under Mikiri's bot B (``mik_b_push``) and bot C (``mik_c_push``). The two folders
+    hold replays built with MIKIRI_BOT=B and MIKIRI_BOT=C; a file built with the other bot is refused."""
+    rows = json.loads(Path(spots_path).read_text())
+    checked: dict[tuple[str, str], bool] = {}
+
+    def read(folder: str, bot: str, r: dict):
+        key = (folder, r["game"])
+        if key not in checked:
+            path = Path(folder) / f"{r['game']}.json"
+            checked[key] = path.exists() and f"bot {bot}" in json.loads(path.read_text()).get("model", "")
+        return push_weight(Path(folder), r) if checked[key] else None
+
+    for r in rows:
+        r["mik_b_push"] = read(b_dir, "B", r)
+        r["mik_c_push"] = read(c_dir, "C", r)
+    Path(out).write_text(json.dumps(rows))
+    print(out, sum(r["mik_b_push"] is not None for r in rows), sum(r["mik_c_push"] is not None for r in rows), "of", len(rows))
+
+
 # Ron payments by han for a non-dealer winner at typical fu (30 fu below mangan, 40 fu for 1 han); a dealer is paid 1.5x.
 RON = {0: 1000, 1: 1300, 2: 2000, 3: 3900, 4: 7700, 5: 8000, 6: 12000, 7: 12000, 8: 16000, 9: 16000, 10: 16000, 11: 24000,
        12: 24000}
@@ -407,6 +433,20 @@ def report(out: Path = REPORT) -> None:
         v = r["value"]["celestial"]
         r["ev"] = (w - fw) * v["gain"] - (d - fd) * v["cost"]
 
+    def mean_push(rows, key):
+        """Mean weight on pushing under one model, in percent; None where the spots carry no such column."""
+        v = [r[key] for r in rows if r.get(key) is not None]
+        return round(float(np.mean(v)) * 100, 1) if v else None
+
+    def models(rows):
+        """The reviewers' push rates on a set of the user's spots: Mortal-S42 as it was, then Mikiri's bots."""
+        out = {"s42": mean_push(rows, "s42_push"), "mik_b": mean_push(rows, "mik_b_push"), "mik_c": mean_push(rows, "mik_c_push")}
+        both = [r["mik_b_push"] - r["mik_c_push"] for r in rows if r.get("mik_b_push") is not None and r.get("mik_c_push") is not None]
+        if len(both) > 1:  # the same spots under both bots: the paired gap, in points of push rate
+            out["b_minus_c"] = {"n": len(both), "mean": round(float(np.mean(both)) * 100, 1),
+                                "se": round(float(np.std(both, ddof=1) / np.sqrt(len(both))) * 100, 1)}
+        return out
+
     def side(rows, s42=False):
         return {"push": rate(r["pushed"] for r in rows),
                 "push_won": rate(r["won"] for r in rows if r["pushed"]),
@@ -416,7 +456,7 @@ def report(out: Path = REPORT) -> None:
     for name, sel in CELLS:
         x, t = [r for r in you if sel(r)], [r for r in throne if sel(r)]
         cells.append({"cell": name, "you": rate(r["pushed"] for r in x),
-                      "s42": round(float(np.mean([r["s42_push"] for r in x if r["s42_push"] is not None])) * 100, 1),
+                      **models(x),
                       "celestials": rate(r["pushed"] for r in t),
                       "push_right_pct": round(float(np.mean([r["ev"] > 0 for r in x])) * 100, 1),
                       "push_ev": round(float(np.mean([r["ev"] for r in x])), 2)})
@@ -424,7 +464,7 @@ def report(out: Path = REPORT) -> None:
     for p in (1, 2, 3, 4):
         x = [r for r in you if r["place"] == p]
         places[str(p)] = {"you": rate(r["pushed"] for r in x),
-                          "s42": round(float(np.mean([r["s42_push"] for r in x if r["s42_push"] is not None])) * 100, 1),
+                          **models(x),
                           "celestials": rate(r["pushed"] for r in throne if r["place"] == p),
                           "jade_field": rate(r["pushed"] for r in jade if r["place"] == p)}
     third_big = [r for r in you if r["place"] == 3 and r["han"] >= 3]
@@ -500,11 +540,11 @@ def report(out: Path = REPORT) -> None:
                     "spots": {"you": len(you), "jade_field": len(jade), "throne": len(throne), "you_throne": len(you_all) - len(you)}},
         "results": results, "field": field, "speed": speed, "callers": callers_out, "open_wins": open_out,
         "pushes": {"you": side(you), "jade_field": side(jade), "throne": side(throne),
-                   "s42": round(float(np.mean([r["s42_push"] for r in you if r["s42_push"] is not None])) * 100, 1),
+                   **models(you),
                    "earlier": round(float(np.mean([r["policy_push"] for r in you if r["policy_push"] is not None])) * 100, 1)},
         "cells": cells, "places": places,
         "third_big": {"spots": len(third_big), "you": rate(r["pushed"] for r in third_big),
-                      "s42": round(float(np.mean([r["s42_push"] for r in third_big if r["s42_push"] is not None])) * 100, 1),
+                      **models(third_big),
                       "push_right_pct": round(float(np.mean([r["ev"] > 0 for r in third_big])) * 100, 1),
                       "push_ev": round(float(np.mean([r["ev"] for r in third_big])), 2)},
         "late_thin_pushes": {"won": rate(r["won"] for r in late_thin), "dealt": rate(r["dealt"] for r in late_thin)},
@@ -512,7 +552,7 @@ def report(out: Path = REPORT) -> None:
         "folds": {"won": round(fw * 100, 1), "dealt": round(fd * 100, 1), "n": len(folds)},
         "fold_example": broken_tenpai(*FOLD_EXAMPLE),
         "draw_tenpai_opponents": {g: round(3 * field["tenpai_at_draw"][g]["mean"], 2) for g in ("jade_saint3", "celestial")},
-        "example": {k: ex[k] for k in ("game", "round", "turn", "place", "han", "live", "scores", "hero", "riichi_seats", "s42_push", "policy_push")}
+        "example": {k: ex[k] for k in ("game", "round", "turn", "place", "han", "live", "scores", "hero", "riichi_seats", "s42_push", "policy_push", "mik_b_push", "mik_c_push")}
         | {"ev": round(ex["ev"], 2), "gain": ex["value"]["celestial"]["gain"], "cost": ex["value"]["celestial"]["cost"]},
     }
     out.write_text(json.dumps(rep, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -538,6 +578,9 @@ if __name__ == "__main__":
         spots(args[0])
     elif cmd == "values":
         values(args[0], args[1])
+    elif cmd == "mikiri":
+        i, j = args.index("--b"), args.index("--c")
+        mikiri(args[0], args[i + 1], args[j + 1], args[-1])
     elif cmd == "mortal":
         i, j = args.index("--policy"), args.index("--s42")
         mortal(args[0], args[i + 1], args[j + 1], args[-1])
