@@ -183,10 +183,13 @@ class ReplayFileTests(unittest.TestCase):
     def test_index_counts_match_the_files(self):
         for entry, game in games():
             with self.subTest(game=entry["id"]):
-                # "model" names the Mortal that rated the game; the builder adds it beside the counts
+                # "model" names the reviewer that rated the game; the builder adds it beside the counts and in the
+                # game file. Since the rebuild of 17 December 2026 it is Mikiri, whose bot prices the places as the
+                # room does: B (even gaps) in the Throne room, C (a costly fourth) in the Jade room.
                 self.assertEqual({k: v for k, v in entry.items() if k != "model"}, br.summarise(game))
-                self.assertIn(entry.get("model", "Mortal policy model (local weights)"),
-                              ("Mortal policy model (local weights)", "Mortal-S42 (softmax of Q at 0.6)"))
+                bot = "B" if game["room"] == "Throne South" else "C"
+                self.assertEqual(entry["model"], f"Mikiri 2612 bot {bot} (riichi-4p-2612.safetensors)")
+                self.assertEqual(game["model"], entry["model"])
 
     def test_flag_threshold_matches_the_viewer(self):
         script = (SITE / "replay.js").read_text(encoding="utf-8")

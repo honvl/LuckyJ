@@ -159,8 +159,8 @@
       <section class="replay-masthead">
         <p class="guide-eyebrow">Replays &#183; ${games.length} Jade South games since ${escapeHtml(dateText(first?.date, false))}</p>
         <h1>Your games, replayed here.</h1>
-        <p class="standfirst">Each game opens here with all four hands face up and an AI's rating of every choice you made: Mikiri for games added from 17 December 2026, Mortal before that. The links under the guide's tables open the hand at the turn they discuss.</p>
-        <p class="replay-masthead-note">Across these games you played the AI's first choice on ${whole.format(matched)} of ${whole.format(turns)} turns (${turns ? Math.round((100 * matched) / turns) : 0}%). A flagged choice is one the AI gives under 5%.</p>
+        <p class="standfirst">Each game opens here with all four hands face up and Mikiri's rating of every choice you made. The links under the guide's tables open the hand at the turn they discuss.</p>
+        <p class="replay-masthead-note">Across these games you played Mikiri's first choice on ${whole.format(matched)} of ${whole.format(turns)} turns (${turns ? Math.round((100 * matched) / turns) : 0}%). A flagged choice is one Mikiri gives under 5%. Mikiri is stricter than the Mortal that rated these games until 17 December 2026: it flags nearly twice as many choices.</p>
       </section>
       <div class="replay-games-scroll">
         <table class="replay-games">
@@ -170,8 +170,8 @@
               <th scope="col">Place</th>
               <th scope="col">Score</th>
               <th scope="col" class="replay-games-num replay-games-hands">Hands</th>
-              <th scope="col" class="replay-games-num"><abbr title="Turns where you played the AI's first choice">AI's pick</abbr></th>
-              <th scope="col" class="replay-games-num"><abbr title="Choices the AI gives under 5%">Flagged</abbr></th>
+              <th scope="col" class="replay-games-num"><abbr title="Turns where you played Mikiri's first choice">Mikiri's pick</abbr></th>
+              <th scope="col" class="replay-games-num"><abbr title="Choices Mikiri gives under 5%">Flagged</abbr></th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>
@@ -679,15 +679,15 @@
 
   // ------------------------------------------------------------------ one game: page
 
-  // The model that rated a game: Mikiri (Miai Mahjong by nanomena) for games added from 17 December 2026,
-  // Mortal before that. build_replays.py records it in each game file and in replays/index.json.
+  // The model that rated a game: Mikiri (Miai Mahjong by nanomena) since the rebuild of 17 December 2026; a game
+  // file without a model was rated by Mortal. build_replays.py records it in each game file and in replays/index.json.
   function aiName(game = view.game) {
     return /^Mikiri/.test((game && game.model) || "") ? "Mikiri" : "Mortal";
   }
 
   function aiNote(game) {
     return aiName(game) === "Mikiri"
-      ? 'Mikiri is the engine of <a href="https://riichi.miai.moe/">Miai Mahjong by nanomena</a>, a mahjong AI trained by self-play. These numbers come from its four-player model, the one the playbook uses for its cross-checks since 17 December 2026, run over each of your games.'
+      ? 'Mikiri is the engine of <a href="https://riichi.miai.moe/">Miai Mahjong by nanomena</a>, a mahjong AI trained by self-play. These numbers come from its four-player model, the one the playbook uses for its cross-checks, run over each of your games. It prices the places as your table did: a fourth costs most in the Jade room, and the steps are even in the Throne room.'
       : "Mortal is an open-source mahjong AI. These numbers come from the Mortal weights the playbook used for its cross-checks when this game was added, run over each of your games.";
   }
 
