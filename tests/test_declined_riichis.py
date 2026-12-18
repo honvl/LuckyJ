@@ -118,7 +118,7 @@ class TheCardsTests(unittest.TestCase):
         for lang in PAGES:
             text = section(lang)
             self.assertIn('data-guide-examples="declined-riichis"', text, lang)
-            for fragment in ("354", "90", "64", "290", "154", "22%", "53%", "56", "34", "18.9", "29", "30", "10", "16"):
+            for fragment in ("354", "90", "64", "290", "154", "22%", "53%", "56", "34", "18.1", "29", "30", "10", "16"):
                 self.assertIn(fragment, text, (lang, fragment))
             self.assertIn('href="#costly-run"', text, lang)
 

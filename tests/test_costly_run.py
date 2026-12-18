@@ -99,7 +99,7 @@ class TheCardsTests(unittest.TestCase):
             text = section(lang)
             self.assertIn('data-guide-examples="costly-run"', text, lang)
             self.assertIn("75,900", text, lang)
-            for fragment in ("20", "24", "90", "354", "163", "264", "1,241", "19,486", "5,777", "7,317", "18.9"):
+            for fragment in ("20", "24", "90", "354", "163", "264", "1,241", "19,486", "5,777", "7,317", "18.1"):
                 self.assertIn(fragment, text, (lang, fragment))
             self.assertIn('href="#plateau"', text, lang)
             self.assertIn('id="costly-run"', page.read_text(encoding="utf-8"), lang)
