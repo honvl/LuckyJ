@@ -66,8 +66,8 @@ new chapters read like the old ones.
 | 12 | open-hands | 副露テンパイは保ち、鳴くなら打点のために | 副露手 |
 | 13 | caller-defense | 副露者への守備は追いついた | 最近の対局 |
 | 14 | three-calls | 副露者は段で数え、3副露のテンパイは保つ | 最近の対局 |
-| 15 | mortal-review | 必要な対子を残し、役のない手では追わずにオリる | Mortalの検討 |
-| 16 | fold-later | 安全牌は必要になるまで取っておく | 全対局のMortal検討 |
+| 15 | mortal-review | 必要な対子を残し、役のない手では追わずにオリる | Mikiriの検討 |
+| 16 | fold-later | 安全牌は必要になるまで取っておく | 全対局のMikiri検討 |
 | 17 | early-safe-tiles | 安全牌の残し方は正しい。早いリーチに気をつける | 最近の対局 |
 | 18 | caller-grid | どの副露者も1枚の表で読む | 副露者を読む |
 | 19 | fold-line | 表の上でLuckyJがオリる位置と、ツモ切りの連続の数え方 | 副露者を読む |
