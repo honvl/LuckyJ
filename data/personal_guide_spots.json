@@ -1530,13 +1530,13 @@
    "situation": "South 4, turn 12, 25 tiles left. You are last on 13,400, and kamicha, the dealer, is third on 22,700 and declared riichi on their 8th turn. Shimocha has one call. You are two-shanten and draw [[P]]. Cutting it leaves 28 tiles to improve your hand. The genbutsu [[7s]] leaves 23, the red [[5s]] 25 and the [[3s]] 10, and all three are safe against the riichi.",
    "did": "You cut the [[P]]. Kamicha held [[P]][[P]] and [[2p]][[2p]] beside a [[C]] triplet: haku, chun, riichi, dora and ura dora, 12,000 for the dealer.",
    "luckyj": "Facing a riichi with a safe tile in hand, LuckyJ cuts a live tile from two-shanten on 6.2% of turns and from three-shanten on 2.9% (chapter 26).",
-   "fix": "Cut a safe tile. Mortal chose the [[7s]] 52%, the [[3s]] 33% and the [[P]] 12%. Each safe tile left you two-shanten, and the [[P]] bought 5 more tiles of improvement than the [[7s]] at the price of a dealer mangan. Chapter 26's rule covers this turn as it stands.",
+   "fix": "Cut a safe tile. Mikiri chose the [[3s]] 98%, the [[P]] 2% and the [[7s]] 0%. Each safe tile left you two-shanten, and the [[P]] bought 5 more tiles of improvement than the [[7s]] at the price of a dealer mangan. Chapter 26's rule covers this turn as it stands.",
    "ja": {
     "title": "親のリーチに生牌の白",
     "situation": "南4局、12巡目、残り25枚。13,400点でラス。上家の親は22,700点で3位で、8巡目にリーチしている。下家は1副露。2シャンテンで[[P]]を引いた。これを切ると有効牌は28枚。現物の[[7s]]を切れば23枚、赤の[[5s]]なら25枚、[[3s]]なら10枚で、この3枚はどれもリーチに対して安全である。",
     "did": "[[P]]を切った。上家は[[P]][[P]]と[[2p]][[2p]]のシャンポン待ちで、[[C]]の暗刻があり、白・中・リーチ・ドラ・裏ドラで親の12,000点。",
     "luckyj": "安全牌を持ってリーチを受けたとき、LuckyJは2シャンテンで生牌を切るのが6.2%、3シャンテンで2.9%である（第26章）。",
-    "fix": "安全牌を切る。Mortalは[[7s]]を52%、[[3s]]を33%、[[P]]を12%で選んだ。どの安全牌でも2シャンテンは保て、[[P]]を切って増えるのは[[7s]]より5枚多い有効牌だけで、その代わりに親の満貫を打つ危険がある。この巡目は第26章のルールがそのまま当てはまる。"
+    "fix": "安全牌を切る。Mikiriは[[3s]]を98%、[[P]]を2%、[[7s]]を0%で選んだ。どの安全牌でも2シャンテンは保て、[[P]]を切って増えるのは[[7s]]より5枚多い有効牌だけで、その代わりに親の満貫を打つ危険がある。この巡目は第26章のルールがそのまま当てはまる。"
    }
   },
   {
@@ -1555,13 +1555,19 @@
    "situation": "South 2, turn 15, 13 tiles left. You lead on 40,300, and kamicha, the dealer, is last on 12,100 with a [[2m]][[3m]] chi of [[4m]]; they have made 15 discards. You are one-shanten with three [[7p]] and draw [[7s]]. Cutting it leaves 4 tiles to improve your hand. A [[7p]], which kamicha threw, leaves 5.",
    "did": "You cut the [[7s]]. Kamicha was ready on [[4s]] and [[7s]] with tanyao, a dora and two red fives: 11,600. The game ended third.",
    "luckyj": "Against the dealer's one call, LuckyJ's one-shanten hands fold from the dealer's 12th discard (chapter 28). This was their 15th.",
-   "fix": "Cut the [[7p]], as Mortal did at 82%; it gave the [[7s]] 0%, less than the [[1m]] that breaks the hand back to two-shanten. The genbutsu left one more tile to improve, and you led the table, so the live tile had nothing to win.",
+   "fix": "Cut a safe tile. Mikiri cut the safe [[N]] at 89%, giving up the one-shanten, and gave the [[7s]] 0%. Mortal chose the genbutsu [[7p]] at 82%, and Mikiri gave it under 0.1%. The [[7p]] left one more tile to improve than the [[7s]], and you led the table, so the live tile had nothing to win.",
    "ja": {
     "title": "親の副露に1シャンテンで押す",
     "situation": "南2局、15巡目、残り13枚。40,300点でトップ。上家の親は12,100点でラスで、[[4m]]を[[2m]][[3m]]でチーしていて、15打を切っている。あなたは[[7p]]3枚を持つ1シャンテンで、[[7s]]を引いた。これを切ると有効牌は4枚。上家が切っている[[7p]]を切れば5枚である。",
     "did": "[[7s]]を切った。上家は[[4s]]と[[7s]]待ちでテンパイしていて、タンヤオ・ドラ1・赤2で11,600点。この半荘は3位で終わった。",
     "luckyj": "親の1副露に対して、LuckyJの1シャンテンは親の12打目からオリる（第28章）。ここは15打目だった。",
-    "fix": "[[7p]]を切る。Mortalも82%でそうし、[[7s]]は0%で、2シャンテンに戻る[[1m]]よりも低かった。現物を切れば有効牌が1枚多く残り、トップ目だったので、生牌を切って得るものはなかった。"
+    "fix": "安全牌を切る。Mikiriは安全な[[N]]を89%で切り、1シャンテンを崩した。[[7s]]は0%だった。Mortalは現物の[[7p]]を82%で選んだが、Mikiriは0.1%未満である。[[7p]]を切れば[[7s]]より有効牌が1枚多く残り、トップ目だったので、生牌を切って得るものはなかった。"
+   },
+   "corrected": {
+    "date": "18 Dec",
+    "fields": [
+     "fix"
+    ]
    }
   },
   {
@@ -1581,13 +1587,13 @@
    "situation": "East 1, one honba, turn 13, 18 tiles left. You are third on 25,000, and shimocha, the dealer, leads on 32,700. Nobody has called or declared. You draw [[3p]] into tenpai: cut [[7m]] and you wait on [[1p]]-[[4p]], 5 tiles live, with a red [[5m]] and the dora [[2p]]. Dama it pays 7,700 on the [[4p]] (tanyao, pinfu, dora and a red five) and 3,900 on the [[1p]] (pinfu, dora and a red five). Riichi adds a han to each.",
    "did": "You declared with [[7m]]. A hand in riichi cuts what it draws, and your next three cuts were [[3p]], [[8s]] and [[4s]]. The dealer, who was not ready when you declared, took the [[4s]] with tanyao, three dora and a red five: 12,000 and the honba.",
    "luckyj": "LuckyJ declares 88% of two-sided pinfu hands worth 3 han on their cheapest winning tile, and still 80% or more at its 13th turn (chapter 24).",
-   "fix": "Close. A hand chapter 24's table would declare and Mortal would not: it cut the [[7m]] and kept the hand dama 89%, cut the [[4m]] and kept it dama 4%, and declared 6%. The table measures LuckyJ, not Mortal, so this turn is where the two part, and the result followed Mortal, though one hand cannot settle it. A dama hand chooses again at every draw; a riichi hand cuts its draw, and this one cut the dealer's winning tile on its third.",
+   "fix": "Close. A hand chapter 24's table would declare and Mikiri would not: it cut the [[7m]] and kept the hand dama 91%, cut the [[4m]] and kept it dama 9%, and declared 0%. The table measures LuckyJ, not Mikiri, so this turn is where the two part, and the result followed Mikiri, though one hand cannot settle it. A dama hand chooses again at every draw; a riichi hand cuts its draw, and this one cut the dealer's winning tile on its third.",
    "ja": {
     "title": "誰も動いていない13巡目の両面テンパイ",
     "situation": "東1局1本場、13巡目、残り18枚。25,000点で3位。下家の親が32,700点でトップ。誰も鳴いておらず、リーチもない。[[3p]]を引いてテンパイ。[[7m]]を切れば[[1p]]-[[4p]]待ちで残り5枚、赤[[5m]]とドラの[[2p]]がある。ダマなら[[4p]]で7,700点（タンヤオ・平和・ドラ・赤）、[[1p]]で3,900点（平和・ドラ・赤）。リーチはどちらにも1翻足す。",
     "did": "[[7m]]でリーチした。リーチした手はツモった牌を切るしかなく、続く3打は[[3p]]、[[8s]]、[[4s]]だった。リーチしたとき親はまだテンパイしておらず、3打目の[[4s]]がタンヤオ・ドラ3・赤1に当たった。12,000点と1本場である。",
     "luckyj": "LuckyJは、両面待ちで最も安い和了牌でも3翻になる平和の手の88%でリーチし、13巡目でもまだ80%以上でリーチする（第24章）。",
-    "fix": "際どい判断。第24章の表なら宣言する手で、Mortalは宣言しない。[[7m]]を切ってダマが89%、[[4m]]を切ってダマが4%で、リーチは6%だった。この表が測ったのはMortalではなくLuckyJなので、この巡目は表とMortalの意見が分かれる場面である。結果はMortalの側に出たが、1局では決められない。ダマの手はツモのたびにもう一度選べる。リーチの手はツモ切りで、この手は3回目のツモ切りで親の当たり牌を切った。"
+    "fix": "際どい判断。第24章の表なら宣言する手で、Mikiriは宣言しない。[[7m]]を切ってダマが91%、[[4m]]を切ってダマが9%で、リーチは0%だった。この表が測ったのはMikiriではなくLuckyJなので、この巡目は表とMikiriの意見が分かれる場面である。結果はMikiriの側に出たが、1局では決められない。ダマの手はツモのたびにもう一度選べる。リーチの手はツモ切りで、この手は3回目のツモ切りで親の当たり牌を切った。"
    }
   },
   {
@@ -1606,13 +1612,19 @@
    "situation": "South 2, turn 8, 40 tiles left. You lead on 37,700 and nobody has called or declared. You hold six pairs, [[2m]], [[2s]], [[3s]], [[7s]], [[P]] and [[F]], a single [[1m]] and the dora [[5p]]; toimen has thrown a [[1m]]. Cut the [[5p]] and you wait on the [[1m]] with 2 live tiles. Cut the [[1m]] and you wait on the dora [[5p]] with 3.",
    "did": "You cut the dora [[5p]] and declared riichi on the [[1m]]: chiitoitsu and riichi, 3 han for 3,200. The hand ended in a draw.",
    "luckyj": "",
-   "fix": "Cut the [[1m]] and stay dama on the [[5p]], as Mortal did at 83%; it gave the riichi 8%. The same chiitoitsu has 3 live tiles instead of 2, and winning on the dora pair makes it 4 han, 6,400, without the stick. You gave up the dora to declare.",
+   "fix": "Stay dama. Mikiri cut the [[5p]], the tile you cut, without declaring 100% of the time, and gave the riichi 0%. The cheapest remedy is a different wait: cut the [[1m]] and stay dama on the [[5p]]. The same chiitoitsu has 3 live tiles instead of 2, and winning on the dora pair makes it 4 han, 6,400, without the stick. Mikiri did not choose that cut, and you gave up the dora to declare.",
    "ja": {
     "title": "七対子の悪い待ちで残り2枚",
     "situation": "南2局、8巡目、残り40枚。37,700点でトップ。誰も鳴いておらず、リーチもない。[[2m]]、[[2s]]、[[3s]]、[[7s]]、[[P]]、[[F]]の対子が6つあり、[[1m]]が1枚とドラの[[5p]]が1枚。対面が[[1m]]を切っている。[[5p]]を切れば[[1m]]待ちで残り2枚。[[1m]]を切れば、ドラの[[5p]]待ちで残り3枚である。",
     "did": "ドラの[[5p]]を切り、[[1m]]待ちでリーチした。七対子とリーチで3翻、3,200点。この局は流局になった。",
     "luckyj": "",
-    "fix": "[[1m]]を切って、[[5p]]待ちのダマにする。Mortalも83%でそうし、リーチは8%だった。同じ七対子で、残りは2枚ではなく3枚になり、ドラの対子でアガれば4翻の6,400点で、供託の1,000点もいらない。リーチするためにドラを手放した。"
+    "fix": "ダマにする。Mikiriはあなたが切った[[5p]]をリーチせずに100%で切り、リーチは0%だった。最も安い手直しは待ちを変えることで、[[1m]]を切って[[5p]]待ちのダマにする。同じ七対子で、残りは2枚ではなく3枚になり、ドラの対子でアガれば4翻の6,400点で、供託の1,000点もいらない。Mikiriはその切り方を選ばなかった。リーチするためにドラを手放した。"
+   },
+   "corrected": {
+    "date": "18 Dec",
+    "fields": [
+     "fix"
+    ]
    }
   },
   {
@@ -1631,13 +1643,13 @@
    "situation": "East 4, turn 8, 39 tiles left. You lead on 32,500, and kamicha declared riichi on their 5th turn. You draw [[7m]] into tenpai. Cut the genbutsu [[8s]] and you hold six pairs and a single [[3m]], with 3 live tiles. Chiitoitsu and a red five make 3 han dama, and 4 with the riichi.",
    "did": "You declared with the [[8s]] and cut your next draws, [[9p]], [[8m]], [[3s]], [[6s]] and, on your 13th turn, the [[C]]. Kamicha was waiting on the [[C]] for chiitoitsu and riichi: 3,200, which cost you 4,200 with your stick.",
    "luckyj": "",
-   "fix": "Stay dama. Mortal cut the [[3m]] or the [[8s]] without declaring 95% of the time and gave the riichi 4%. It is chapter 24's exception: chasing a riichi on three live tiles or fewer with a yaku, stay dama and push the same tile. Chiitoitsu and a red five were a yaku without the riichi. In riichi your draws are cut as they come, the [[C]] included.",
+   "fix": "Stay dama. Mikiri cut the [[3m]] without declaring 100% of the time and gave the riichi 0%. It is chapter 24's exception: chasing a riichi on three live tiles or fewer with a yaku, stay dama and push the same tile. Chiitoitsu and a red five were a yaku without the riichi. In riichi your draws are cut as they come, the [[C]] included.",
    "ja": {
     "title": "リーチに向かう、残り3枚の七対子（トップ目から）",
     "situation": "東4局、8巡目、残り39枚。32,500点でトップ。上家が5巡目にリーチしている。[[7m]]を引いてテンパイ。現物の[[8s]]を切れば、対子が6つと[[3m]]が1枚で、残り3枚の待ちになる。七対子と赤1でダマ3翻、リーチをかければ4翻である。",
     "did": "[[8s]]でリーチし、続くツモ切りは[[9p]]、[[8m]]、[[3s]]、[[6s]]、13巡目の[[C]]だった。上家は[[C]]待ちの七対子で、リーチ・七対子の3,200点。供託も合わせて4,200点を失った。",
     "luckyj": "",
-    "fix": "ダマにする。Mortalは[[3m]]か[[8s]]を、リーチせずに95%で切り、リーチは4%だった。第24章の例外のとおりである。リーチに追っかけるとき、残り3枚以下で役があるなら、ダマにして同じ牌を押す。七対子と赤1はリーチなしでも役になっていた。リーチをかけると、引いた牌は引いたまま切ることになり、[[C]]もその1枚だった。"
+    "fix": "ダマにする。Mikiriは[[3m]]をリーチせずに100%で切り、リーチは0%だった。第24章の例外のとおりである。リーチに追っかけるとき、残り3枚以下で役があるなら、ダマにして同じ牌を押す。七対子と赤1はリーチなしでも役になっていた。リーチをかけると、引いた牌は引いたまま切ることになり、[[C]]もその1枚だった。"
    }
   },
   {
@@ -1656,13 +1668,20 @@
    "situation": "South 3, turn 13, 19 tiles left. You lead on 38,900, and toimen declared riichi on their 13th turn; shimocha has two calls. You draw the red [[5m]] into tenpai. Cut [[7m]] and you wait on [[1s]], [[4s]] and [[7s]] with 6 live tiles, with tanyao and the red five already making 2 han dama.",
    "did": "You declared with the [[7m]] and cut your next draw, [[2p]]. Toimen won by tsumo on their next turn, a haneman, 3,000 and 6,000: you paid 3,000, and the 1,000 stick went with it.",
    "luckyj": "",
-   "fix": "Stay dama. Mortal cut the [[4m]] or the [[7m]] without declaring 96% of the time and gave the riichi 2%. Tenpai on six tiles was not the question; the 13th turn was. From your 13th turn your riichis won 2 times in 30 and dealt in 7 times. Toimen's tsumo cost you 3,000 either way, and the riichi added the stick.",
+   "fix": "Mikiri would not declare this hand and would not keep the tenpai: it cut the [[2m]], a fold against toimen's riichi, 99.9% of the time, and gave the riichi 0%. LuckyJ chasing a riichi with a 1- or 2-han tenpai on 6 live tiles or more declares 87% of the time (chapter 34), so here LuckyJ and Mikiri part. Toimen's tsumo cost you 3,000 either way, and the riichi added the stick.",
    "ja": {
     "title": "残り6枚の待ちでも13巡目",
     "situation": "南3局、13巡目、残り19枚。38,900点でトップ。対面が13巡目にリーチしていて、下家は2副露している。赤[[5m]]を引いてテンパイ。[[7m]]を切れば[[1s]]、[[4s]]、[[7s]]待ちで残り6枚。タンヤオと赤1でダマでも2翻ある。",
     "did": "[[7m]]でリーチし、次のツモ切りは[[2p]]だった。対面は次の巡目にツモアガリし、跳満の3,000-6,000点。3,000点を払い、供託の1,000点も失った。",
     "luckyj": "",
-    "fix": "ダマにする。Mortalは[[4m]]か[[7m]]を、リーチせずに96%で切り、リーチは2%だった。6枚待ちのテンパイは問題ではなく、問題は13巡目だったことである。13巡目以降のあなたのリーチは、30回で2回アガり、7回放銃した。対面のツモは、どちらでも3,000点払うことになり、リーチはそこに供託を足した。"
+    "fix": "Mikiriはこの手をリーチせず、テンパイも保たない。対面のリーチに対してオリる[[2m]]を99.9%で切り、リーチは0%だった。LuckyJは、リーチに追っかけるとき残り6枚以上の1翻か2翻のテンパイを87%リーチする（第34章）ので、ここではLuckyJとMikiriの意見が分かれる。対面のツモは、どちらでも3,000点払うことになり、リーチはそこに供託を足した。"
+   },
+   "verdict": "close",
+   "corrected": {
+    "date": "18 Dec",
+    "fields": [
+     "fix"
+    ]
    }
   },
   {
@@ -1681,13 +1700,19 @@
    "situation": "South 2, one honba, turn 6, 49 tiles left. You are third on 7,400; shimocha leads on 59,600 and toimen, the dealer, is second on 31,000. All three have called: shimocha ponned [[P]], toimen ponned [[1p]] and chied [[5p]], and kamicha ponned [[S]]. You draw [[8p]]. Cut [[3m]] and you are tenpai on [[6p]]-[[9p]] with 5 live tiles and a red five, but your own river holds a [[9p]] from your 3rd turn. That makes the hand furiten: it can win only by tsumo. Cut [[8p]] and you stay one-shanten with 32 tiles to improve your hand.",
    "did": "You declared riichi with the [[3m]], then cut your draws, [[1m]], [[3s]], [[2m]], [[4p]] and [[7m]]. The [[7m]] on your 11th turn dealt in to toimen, the dealer: chun, three dora and a red five, 12,000 and the honba. The [[9p]] you threw on your 3rd turn had already taken ron away from the hand.",
    "luckyj": "",
-   "fix": "Look at your river before you declare. Mortal cut the [[8p]] 89%, staying one-shanten with a hand that could still ron, and gave the riichi 4% and the dama tenpai 2%. Four of your riichis since January were furiten, and none won. Mortal declared the other three, at 87% to 98%, so furiten alone is not what it objected to here; but this hand could win only on its own draw, into three callers, from a hand you could not fold.",
+   "fix": "Look at your river before you declare. Mikiri cut the [[3m]], the tile you cut, but stayed dama on the furiten wait, 97%, and gave the riichi 0%. Mortal had cut the [[8p]] at 89%, staying one-shanten with a hand that could still ron, and Mikiri gave that under 0.1%. Four of your riichis since January were furiten, and none won. Mikiri declared three of them, at 93% to 100%, so furiten alone is not what it objected to here; but this hand could win only on its own draw, into three callers, from a hand you could not fold.",
    "ja": {
     "title": "フリテンの待ちでかけたリーチ",
     "situation": "南2局1本場、6巡目、残り49枚。7,400点で3位。下家が59,600点でトップ、親の対面が31,000点で2位。3人とも鳴いていて、下家は[[P]]をポン、対面は[[1p]]をポンして[[5p]]をチー、上家は[[S]]をポンしている。[[8p]]を引いた。[[3m]]を切れば[[6p]]-[[9p]]待ちでテンパイ、残り5枚で赤もある。ただし自分の河に、3巡目に切った[[9p]]がある。そのためフリテンで、アガれるのはツモだけになる。[[8p]]を切れば1シャンテンのままで、有効牌は32枚。",
     "did": "[[3m]]でリーチし、続くツモ切りは[[1m]]、[[3s]]、[[2m]]、[[4p]]、[[7m]]だった。11巡目の[[7m]]が親の対面に当たった。中・ドラ3・赤1で12,000点と1本場である。3巡目に切った[[9p]]が、この手からロンを奪っていた。",
     "luckyj": "",
-    "fix": "リーチの前に自分の河を見る。Mortalは[[8p]]を89%で切って、ロンのできる1シャンテンを保ち、リーチは4%、ダマテンパイは2%だった。1月以降のあなたのリーチのうちフリテンは4回で、1回もアガれなかった。残りの3回はMortalも87〜98%でリーチしているので、Mortalが嫌ったのはフリテンだけではない。ただしこの手は、アガれるのが自分のツモだけで、副露者3人に向かい、オリることもできなかった。"
+    "fix": "リーチの前に自分の河を見る。Mikiriはあなたが切った[[3m]]を切りながら、フリテンの待ちのままダマにして97%、リーチは0%だった。Mortalは[[8p]]を89%で切って、ロンのできる1シャンテンを保ったが、Mikiriはこれを0.1%未満にした。1月以降のあなたのリーチのうちフリテンは4回で、1回もアガれなかった。残りの3回はMikiriも93〜100%でリーチしているので、Mikiriが嫌ったのはフリテンだけではない。ただしこの手は、アガれるのが自分のツモだけで、副露者3人に向かい、オリることもできなかった。"
+   },
+   "corrected": {
+    "date": "18 Dec",
+    "fields": [
+     "fix"
+    ]
    }
   },
   {
@@ -1706,13 +1731,13 @@
    "situation": "East 3, turn 9, 37 tiles left. You lead on 32,000. Shimocha declared riichi on their 4th turn and toimen has one call. You are two-shanten and draw [[1s]], shimocha's genbutsu. Cutting it or the [[1m]], suji against shimocha's [[4m]], leaves the same 17 tiles to improve your hand, and [[3p]] and [[6p]] are safe against the riichi too.",
    "did": "You cut the [[1m]]. Shimocha was waiting on [[1m]] and [[4p]] with two pairs: riichi and a red five, 2,600.",
    "luckyj": "When LuckyJ folds against a riichi with a safe tile that keeps its hand, it throws a weaker kind of safe tile than the best one kept on 4.0% of those turns, most often a suji where a genbutsu was there; you did on 5.0% in these games. Against one riichi, LuckyJ's suji terminals dealt in 1.1 times per 100 cuts and its genbutsu never.",
-   "fix": "Cut the [[1s]], as Mortal did at 46%, or another genbutsu; it gave the [[1m]] 0.4%. Suji covers only a two-sided wait, and a shanpon or a tanki can still take it. With a genbutsu that leaves the same hand, there is nothing to weigh.",
+   "fix": "Cut the [[1s]], or another genbutsu. Mikiri cut the [[3p]], safe against the riichi, 81% and gave the [[1m]] 0%. Suji covers only a two-sided wait, and a shanpon or a tanki can still take it. With a genbutsu that leaves the same hand, there is nothing to weigh.",
    "ja": {
     "title": "現物で同じ手が残るのに筋を切る",
     "situation": "東3局、9巡目、残り37枚。32,000点でトップ。下家が4巡目にリーチし、対面が1副露している。2シャンテンで、下家の現物の[[1s]]を引いた。これを切っても、下家の[[4m]]の筋の[[1m]]を切っても、有効牌は同じ17枚残る。[[3p]]と[[6p]]もリーチには安全である。",
     "did": "[[1m]]を切った。下家は[[1m]]と[[4p]]のシャンポン待ちで、リーチ・赤1の2,600点。",
     "luckyj": "リーチに対して、手を保てる安全牌でオリるとき、LuckyJが保てる安全牌のうち最も安全な種類より弱いものを切るのは4.0%で、多くは現物があるのに筋を切る場合である。この16半荘のあなたは5.0%。リーチ1人に対して、LuckyJの筋の端牌の放銃は100回あたり1.1回で、現物は0回である。",
-    "fix": "[[1s]]を切る。Mortalも46%でそうし、ほかの現物も選んだ。[[1m]]は0.4%だった。筋が防ぐのは両面待ちだけで、シャンポンや単騎には当たる。同じ手が残る現物があるなら、比べるものはない。"
+    "fix": "[[1s]]か、ほかの現物を切る。Mikiriはリーチに対して安全な[[3p]]を81%で切り、[[1m]]は0%だった。筋が防ぐのは両面待ちだけで、シャンポンや単騎には当たる。同じ手が残る現物があるなら、比べるものはない。"
    }
   },
   {
@@ -1731,19 +1756,25 @@
    "situation": "South 1, turn 19, 2 tiles left. You are third on 24,800. Toimen has three calls and kamicha two, and both are far past chapter 19's line. You have three calls of your own and hold [[7s]], a pair of [[N]], your seat wind, and a [[P]], and you draw the dora [[3m]]. Cut the [[7s]], suji against both callers, and you stay one-shanten.",
    "did": "You cut a [[N]], live against both. Kamicha's chun hand was waiting on [[N]] and [[P]]: 2,000.",
    "luckyj": "Against two or more calls, LuckyJ's line from one-shanten is the caller's 12th discard (chapter 19). Past it, the safe tile that keeps the hand is the one it cuts.",
-   "fix": "Cut the [[7s]], as Mortal did at 96.5%. The [[N]] was live, and it was half of the pair that could still give your three calls a yaku.",
+   "fix": "Cut the [[7s]], as LuckyJ's line says. The [[N]] was live, and it was half of the pair that could still give your three calls a yaku. Mikiri disagrees: it threw the [[N]] at 100% and gave the [[7s]] under 0.1%, so here LuckyJ's measured habit and the reviewer part.",
    "ja": {
     "title": "流局2枚前の生牌の北",
     "situation": "南1局、19巡目、残り2枚。24,800点で3位。対面が3副露、上家が2副露で、どちらも第19章のオリラインをとうに過ぎている。こちらも3副露で、手は[[7s]]、自風の[[N]]の対子、[[P]]。ドラの[[3m]]を引いた。両方の副露者に筋の[[7s]]を切れば、1シャンテンのままである。",
     "did": "両方に生牌の[[N]]を切った。上家の中の手が[[N]]と[[P]]のシャンポン待ちで、2,000点。",
     "luckyj": "2副露以上に対して、1シャンテンのLuckyJのオリラインは副露者の12打目である（第19章）。それを過ぎたら、手を保てる安全牌を切る。",
-    "fix": "[[7s]]を切る。Mortalも96.5%でそうした。[[N]]は生牌で、しかも3副露の手に役をつけられる対子の片方だった。"
+    "fix": "[[7s]]を切る。LuckyJの線がそう示している。[[N]]は生牌で、しかも3副露の手に役をつけられる対子の片方だった。Mikiriはこれに反対で、[[N]]を100%で切り、[[7s]]は0.1%未満だった。この場面ではLuckyJの測った打ち方とMikiriの意見が分かれる。"
+   },
+   "verdict": "close",
+   "corrected": {
+    "date": "18 Dec",
+    "fields": [
+     "fix"
+    ]
    }
   },
   {
    "id": "lone-hatsu-8s",
    "chapter": "defense-check",
-   "verdict": "close",
    "game": "261011-285cf167",
    "round": "East 4-2",
    "frames": [
@@ -1756,13 +1787,19 @@
    "situation": "East 4, two honba, turn 10, 30 tiles left. You are third on 27,500, and toimen, last on 6,200, declared riichi on their 7th turn. You are one-shanten with 11 tiles to improve your hand and draw [[F]], with one other copy out. Cutting the [[8s]], genbutsu, keeps the one-shanten with 9.",
    "did": "You threw the [[F]] back. Toimen's chiitoitsu was waiting on it alone, and with ura dora it was a mangan: 8,600.",
    "luckyj": "At one-shanten against a riichi, when a safe tile keeps the shanten, LuckyJ cuts a live tile 7.8% of the time; you did 6.6% in these 16 games. Against one riichi, its live honors with one copy showing dealt in 2.1 times per 100.",
-   "fix": "Close. Mortal split 58% for your [[F]] and 41% for the [[8s]]. By LuckyJ's average this is a fold, and a lone honor is still among the safer live tiles. A tanki on the one dragon you drew is the unlucky part.",
+   "fix": "Cut the [[8s]]. Mikiri threw it at 100% and gave your [[F]] 0%, where Mortal split 58% and 41%. By LuckyJ's average this is a fold, and the genbutsu cost only 2 tiles of improvement, 11 down to 9. A tanki on the one dragon you drew is the unlucky part.",
    "ja": {
     "title": "1枚見えの發か、有効牌が2枚減る現物か",
     "situation": "東4局2本場、10巡目、残り30枚。27,500点で3位。6,200点でラスの対面が7巡目にリーチしている。1シャンテンで有効牌は11枚、[[F]]を引いた。ほかに1枚見えている。現物の[[8s]]を切っても1シャンテンは保て、有効牌は9枚になる。",
     "did": "[[F]]をツモ切りした。対面の七対子がその牌の単騎待ちで、裏ドラで満貫になり8,600点。",
     "luckyj": "リーチに対して1シャンテンで、安全牌がシャンテン数を保てるとき、LuckyJが生牌を切るのは7.8%。この16半荘のあなたは6.6%。リーチ1人に対して、1枚見えの字牌の放銃は100回あたり2.1回である。",
-    "fix": "際どい判断。Mortalはあなたの[[F]]に58%、[[8s]]に41%と分かれた。LuckyJの平均ならオリる場面だが、1枚見えの字牌は生牌の中では安全なほうである。引いた1枚の發に単騎で待たれていたのが不運だった。"
+    "fix": "[[8s]]を切る。Mikiriはこれを100%で切り、あなたの[[F]]は0%だった。Mortalは58%と41%に分かれていた。LuckyJの平均ならオリる場面で、現物を切っても有効牌は2枚、11枚から9枚に減るだけだった。引いた1枚の發に単騎で待たれていたのが不運だった。"
+   },
+   "corrected": {
+    "date": "18 Dec",
+    "fields": [
+     "fix"
+    ]
    }
   },
   {
@@ -2008,13 +2045,13 @@
    "title": "A dealer's riichi that drew a mangan",
    "situation": "East 2, turn 12, 27 tiles left. You are the dealer and first on 28,600. You draw [[3s]] into tenpai: cut [[3p]] and you wait on [[2s]], [[5s]] and [[8s]] with 7 live tiles. Without riichi the hand has no yaku, since the [[P]] pair is only a pair. Toimen has ponned [[E]].",
    "did": "You declared with [[3p]]. The next turn you drew [[1m]] and, in riichi, had to throw it: toimen's toitoi and half flush with East, 8,000 and your stick.",
-   "luckyj": "LuckyJ's rate for this tenpai, a dealer's 7-tile wait with no yaku at the 12th turn and one call across the table, is 98%. Mortal declared it at 99.9%.",
+   "luckyj": "LuckyJ's rate for this tenpai, a dealer's 7-tile wait with no yaku at the 12th turn and one call across the table, is 98%. Mikiri declared it at 100%.",
    "fix": "No mistake. Dama, this hand can win only by its own tsumo, and the riichi gives it every ron. What a riichi costs is that you throw what you draw, and this time the first draw was toimen's winning tile.",
    "ja": {
     "title": "満貫を引いた親のリーチ",
     "situation": "東2局、12巡目、残り27枚。あなたは親で1位、28,600点。[[3s]]を引いてテンパイ。[[3p]]を切れば[[2s]]、[[5s]]、[[8s]]待ちで、残り7枚。[[P]]は対子なので、リーチなしでは役がない。対面が[[E]]をポンしている。",
     "did": "[[3p]]でリーチした。次の巡目に[[1m]]を引き、リーチ中なので切るしかなかった。対面の対々和、混一色、東で8,000点と供託。",
-    "luckyj": "12巡目、親で、役なしの残り7枚の待ち、相手に1副露がいるこのテンパイで、LuckyJのリーチ率は98%。Mortalは99.9%でリーチした。",
+    "luckyj": "12巡目、親で、役なしの残り7枚の待ち、相手に1副露がいるこのテンパイで、LuckyJのリーチ率は98%。Mikiriは100%でリーチした。",
     "fix": "ミスではない。ダマでは自分のツモでしかアガれず、リーチすればどのロンでもアガれる。リーチの代償は引いた牌を切ることで、今回はその最初の1枚が対面の和了牌だった。"
    }
   },
@@ -2033,13 +2070,13 @@
    "title": "A chase riichi from fourth into the dealer's riichi",
    "situation": "South 1, one honba, turn 11, 28 tiles left. You are fourth on 18,100. Kamicha, the dealer, is in riichi. You draw [[7s]] into tenpai: cut [[4m]] and you wait on [[3p]]-[[6p]] with 5 live tiles. Your three [[F]] and a red five make the hand 2 han without riichi.",
    "did": "You declared with [[4m]]. On your 14th turn you drew [[4s]] and had to throw it into kamicha's riichi: 7,700, 8,000 with the honba, and your stick.",
-   "luckyj": "With someone already in riichi, LuckyJ declares a 1- or 2-han tenpai on 4 or 5 live tiles 59% of the time, and 14 of its 16 two-sided ones between the 10th and 12th turns. Mortal declared this one at 99.8%.",
+   "luckyj": "With someone already in riichi, LuckyJ declares a 1- or 2-han tenpai on 4 or 5 live tiles 59% of the time, and 14 of its 16 two-sided ones between the 10th and 12th turns. Mikiri declared this one at 100%.",
    "fix": "No mistake. From fourth, a 2-han tenpai on 5 live tiles is a hand to push, and LuckyJ keeps a tenpai against a riichi 82% of the time even when every tile that keeps it is unsafe. Dama or riichi, you were going to meet kamicha's tiles; the riichi made the hand worth meeting them for.",
    "ja": {
     "title": "4位から、親のリーチへの追っかけリーチ",
     "situation": "南1局1本場、11巡目、残り28枚。あなたは4位で18,100点。親の上家がリーチしている。[[7s]]を引いてテンパイ。[[4m]]を切れば[[3p]]-[[6p]]待ちで、残り5枚。[[F]]の暗刻と赤ドラで、リーチなしでも2翻。",
     "did": "[[4m]]でリーチした。14巡目に[[4s]]を引き、上家のリーチに切るしかなかった。7,700点、本場込みで8,000点と供託。",
-    "luckyj": "誰かがすでにリーチしているとき、LuckyJは残り4枚か5枚の1翻か2翻のテンパイを59%リーチし、10巡目から12巡目の両面待ちでは16回のうち14回リーチしている。Mortalはこの手を99.8%でリーチした。",
+    "luckyj": "誰かがすでにリーチしているとき、LuckyJは残り4枚か5枚の1翻か2翻のテンパイを59%リーチし、10巡目から12巡目の両面待ちでは16回のうち14回リーチしている。Mikiriはこの手を100%でリーチした。",
     "fix": "ミスではない。4位から、残り5枚の2翻のテンパイは押す手で、LuckyJはテンパイを保つ牌がすべて危険なときでも、リーチに対して82%テンパイを保つ。ダマでもリーチでも上家の危険牌には向かうことになり、リーチはその価値のある手にした。"
    },
    "corrected": {
@@ -2062,14 +2099,21 @@
    "title": "A live East into a quiet seven pairs",
    "situation": "South 2, three honba, turn 11, 29 tiles left. You are the dealer and fourth on 11,100. You are one-shanten and draw [[E]], your seat wind, with no copy seen. Kamicha has a chi and shimocha a pon. Toimen has not called, and threw [[4s]], [[7m]], [[4m]] and [[5s]] among its first six tiles.",
    "did": "You threw the [[E]] at once. Toimen was waiting on it alone in seven pairs: 1,600 and 900 for the honba, 2,500.",
-   "luckyj": "Mortal kept the [[E]] and cut [[2s]] 98.7% of the time, and threw the [[E]] 0.7%. Both cuts leave the same one-shanten with 7 tiles that improve it.",
-   "fix": "Cut [[2s]]. Against the two callers the [[E]] looks the safer tile; the danger was toimen. Late in a hand, a live honor is the wait a seven-pairs hand hopes for, and a quiet player who throws middle tiles early is a common sign of one. The [[E]] is also your seat wind, so a second one would give your hand a yaku.",
+   "luckyj": "Mikiri cut the [[W]], an honor with two copies seen, 99.7% of the time, and threw the [[E]] 0.2%. The [[W]] gives up the one-shanten, which then has 13 tiles to improve it instead of 7.",
+   "fix": "Cut [[2s]]. Against the two callers the [[E]] looks the safer tile; the danger was toimen. Late in a hand, a live honor is the wait a seven-pairs hand hopes for, and a quiet player who throws middle tiles early is a common sign of one. The [[E]] is also your seat wind, so a second one would give your hand a yaku. Mikiri folds with the [[W]] where the [[2s]] keeps the hand.",
    "ja": {
     "title": "黙った七対子への生牌の東",
     "situation": "南2局3本場、11巡目、残り29枚。あなたは親で4位、11,100点。1シャンテンで、自風の[[E]]を引いた。1枚も見えていない。上家が1回チー、下家が1回ポンしている。対面は副露しておらず、最初の6枚のうちに[[4s]]、[[7m]]、[[4m]]、[[5s]]を切っていた。",
     "did": "[[E]]をそのまま切った。対面は七対子でその単騎待ちだった。1,600点と本場の900点で2,500点。",
-    "luckyj": "Mortalは98.7%で[[E]]を残して[[2s]]を切り、[[E]]を切るのは0.7%だった。どちらを切っても、受け入れ7枚の同じ1シャンテンが残る。",
-    "fix": "[[2s]]を切る。2人の副露者に対しては[[E]]の方が安全に見えるが、危険だったのは対面である。局の終盤、生牌の字牌は七対子が待ちたい牌で、序盤に中張牌を切る黙った相手はその典型的なサインである。[[E]]は自風でもあり、もう1枚来れば手に役がつく。"
+    "luckyj": "Mikiriは2枚見えの字牌[[W]]を99.7%で切り、[[E]]を切るのは0.2%だった。[[W]]を切れば1シャンテンは崩れ、有効牌は7枚から13枚になる。",
+    "fix": "[[2s]]を切る。2人の副露者に対しては[[E]]の方が安全に見えるが、危険だったのは対面である。局の終盤、生牌の字牌は七対子が待ちたい牌で、序盤に中張牌を切る黙った相手はその典型的なサインである。[[E]]は自風でもあり、もう1枚来れば手に役がつく。Mikiriは[[2s]]で手を保たず、[[W]]でオリる。"
+   },
+   "corrected": {
+    "date": "18 Dec",
+    "fields": [
+     "luckyj",
+     "fix"
+    ]
    }
   },
   {
@@ -2087,14 +2131,21 @@
    "title": "All-last: level for third, and the tenpai tile dealt in",
    "situation": "South 4, all-last, turn 10, 33 tiles left. You are third on 16,900, level with shimocha and ahead of them on the tie; toimen has 33,900 and kamicha, the dealer, 32,300. You draw [[7m]]: cut [[3s]] and you are tenpai on [[4p]]-[[7p]] with 7 live tiles, tanyao. Shimocha has ponned [[3p]] and thrown honors, terminals, an [[8s]] and an [[8p]].",
    "did": "You cut [[3s]] and stayed dama. Shimocha ronned it, tanyao, dora and a red five, 3,900, and you finished fourth, 7,800 behind third.",
-   "luckyj": "Mortal threw [[3s]] too, 99.9% of the time, and declared riichi with it 95.5% of the time. Every other cut broke the tenpai.",
-   "fix": "No mistake. The tile went out either way; Mortal would have declared with it and been ronned on the declaration, so the stick would have stayed with you. This game started before chapter 33 went up.",
+   "luckyj": "Mikiri threw [[3s]] too, 100% of the time, and did not declare, 0%. Every other cut broke the tenpai.",
+   "fix": "No mistake. The tile went out either way, and you threw the tile Mikiri throws and stayed dama as it did. This game started before chapter 33 went up.",
    "ja": {
     "title": "オーラス、3位で並び、テンパイ打牌が放銃",
     "situation": "南4局オーラス、10巡目、残り33枚。あなたは3位で16,900点、下家と同点で、同点の順位では上。対面は33,900点、親の上家は32,300点。[[7m]]を引き、[[3s]]を切れば[[4p]]-[[7p]]待ちで残り7枚、タンヤオのテンパイ。下家は[[3p]]をポンし、字牌、么九牌、[[8s]]、[[8p]]を切っている。",
     "did": "[[3s]]を切ってダマにした。下家のロンで、タンヤオ、ドラ、赤ドラの3,900点。3位と7,800点差の4位で終わった。",
-    "luckyj": "Mortalも99.9%で[[3s]]を切り、95.5%はそれでリーチした。ほかのどの牌を切ってもテンパイが崩れる。",
-    "fix": "ミスではない。どちらにしてもこの牌は出ていく。Mortalならこの牌でリーチを宣言し、宣言牌でロンされるので、供託は出ずに済んだ。この半荘は第33章の公開前に始まっている。"
+    "luckyj": "Mikiriも100%で[[3s]]を切り、リーチは0%だった。ほかのどの牌を切ってもテンパイが崩れる。",
+    "fix": "ミスではない。どちらにしてもこの牌は出ていく。あなたはMikiriが切る牌を切り、Mikiriと同じようにダマにした。この半荘は第33章の公開前に始まっている。"
+   },
+   "corrected": {
+    "date": "18 Dec",
+    "fields": [
+     "luckyj",
+     "fix"
+    ]
    }
   },
   {

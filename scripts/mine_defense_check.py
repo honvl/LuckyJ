@@ -13,8 +13,8 @@ ten games (3 October 14:11 to 7 October 15:27), the games before them, and Lucky
   (chapter 28's one-call curves by dealer, chapter 19's two-or-more-call curves);
 - safe tiles held: from ``mine_early_safe_tiles.py riichi`` rows, the safe tiles and genbutsu the user held when an
   opponent declared, against LuckyJ's average at the same declarer discard;
-- deal-ins: each one rated by Mortal's weight on the user's choice (``mine_costly_run.deal_ins_and_riichis``), with
-  Mortal's top choice;
+- deal-ins: each one rated by Mikiri's weight on the user's choice (``mine_costly_run.deal_ins_and_riichis``), with
+  Mikiri's top choice;
 - rank points: the amae-koromo records, anchored as chapter 27 was (6,700 before the 3 October 14:11 game).
 
 usage: mine_defense_check.py RF_YOU RF_LJ ESR_YOU ESR_LJ VC_YOU_CUTS CHOICES_YOU OUT.json

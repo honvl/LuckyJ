@@ -5,11 +5,11 @@ The window is the user's three newest games, 11 October 20:27 to 21:33 (the firs
 the other two after it). Every riichi of the window is set against the riichi rows of ``contrast/tenpai.py``:
 
 - the window's games: place, final score, rank points (amae-koromo, anchored as in chapter 27), and how often your
-  discards and calls were Mortal's top choice there and in your games before (``site/replays/index.json``);
-- every riichi: turn, wait, live tiles, value, whether another player was in riichi, Mortal's weight on declaring
+  discards and calls were Mikiri's top choice there and in your games before (``site/replays/index.json``);
+- every riichi: turn, wait, live tiles, value, whether another player was in riichi, Mikiri's weight on declaring
   (``site/replays``), LuckyJ's rate for the same first tenpai (chapter 33's fit, ``mine_climb_check``) when nobody
   was in riichi, and the hand's result;
-- every deal-in, with Mortal's top choices at the discard that was ronned;
+- every deal-in, with Mikiri's top choices at the discard that was ronned;
 - where the window's points went, from the scores before and after each hand (riichi sticks included): hands with
   your riichi, deal-ins without one, other players' tsumo, draws, and your wins without a riichi;
 - the user's riichis since January before the window against LuckyJ's 2,171 Tokujou riichis: won, dealt in, the
@@ -79,7 +79,7 @@ def replay(game: str) -> dict:
 
 
 def mortal_riichi(game: str, rnd: str) -> list[float]:
-    """Mortal's weight on declaring, for each riichi the user declared in the hand, in order."""
+    """Mikiri's weight on declaring, for each riichi the user declared in the hand, in order."""
     d = replay(game)
     h = next(h for h in d["hands"] if h["round"] == rnd)
     ais = {a["i"]: a for a in h["ai"]}

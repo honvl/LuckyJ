@@ -4,8 +4,9 @@
 Every riichi the user declared in the replays (354 in 173 games since January) is read at the moment of
 declaring: how many winning tiles were live, whether a yaku stood without the riichi, whether the wait was
 furiten (a winning tile already in the user's own river), whether another player was already in riichi,
-the turn, and how the hand ended. Mortal's weight on declaring comes from ``site/replays/*.json``; a
-riichi it gave under 25% is one it would not declare.
+the turn, and how the hand ended. Mikiri's weight on declaring comes from ``site/replays/*.json``; a
+riichi it gave under 25% is one it would not declare. ``prefers`` is Mikiri's first choice at that turn: ``riichi``, ``dama``
+(the same tile without declaring), ``other_tenpai`` (a different tile that keeps a tenpai), ``break`` or ``kan``.
 
 Four screens are read off the table, each from what the user can see when declaring:
 
@@ -56,12 +57,13 @@ def riichi_rows(manifest: list[dict]) -> list[dict]:
     for g in manifest:
         replay = json.loads((REPLAYS / f"{g['uuid']}.json").read_text(encoding="utf-8"))
         hero = replay["hero"]
-        weights, results = {}, {}
+        weights, results, tops = {}, {}, {}
         for h in replay["hands"]:
             ais = {a["i"]: a for a in h["ai"]}
             for i, x in enumerate(h["ev"]):
                 if x[0] == "r" and x[1] == hero:
                     weights[h["round"]] = dict(ais[i - 1]["p"]).get("riichi", 0.0)
+                    tops[h["round"]] = max(ais[i - 1]["p"], key=lambda kv: kv[1])
                     end, result = h["end"], "draw"
                     if end["kind"] == "win":
                         if any(w["seat"] == hero for w in end["wins"]):
@@ -83,6 +85,21 @@ def riichi_rows(manifest: list[dict]) -> list[dict]:
                 winning = tr.waits(rest, e["meld_tiles"], e["closed"])
                 river = [base(m["tile"]) for m in mine[:k]] + [base(e["tile"])]
                 spot = {"id": "scan", "game": g["uuid"][:15], "round": name}
+                top, top_p = tops[name]
+                if top == "riichi":
+                    prefers = "riichi"
+                elif top in ("kan", "ankan", "kakan", "daiminkan"):
+                    prefers = "kan"
+                else:
+                    code = bpg.parse_tile(top)
+                    after = list(e["hand_before"])
+                    after.remove(code if code in after else next(c for c in after if base(c) == base(code)))
+                    if base(code) == base(e["tile"]):
+                        prefers = "dama"
+                    elif tr.waits(after, e["meld_tiles"], e["closed"]):
+                        prefers = "other_tenpai"
+                    else:
+                        prefers = "break"
                 frame, _ = bpg.build_frame(spot, {"turn": e["turn"], "kind": "riichi"}, g, log, game)
                 rows.append({
                     "game": g["uuid"], "date": g["date"], "round": name, "turn": e["turn"],
@@ -93,6 +110,7 @@ def riichi_rows(manifest: list[dict]) -> list[dict]:
                     "callers": sum(1 for t in frame["threats"] if "call" in t["label"]),
                     "rank": next(s["rank"] for s in frame["table"]["scores"] if s["seat"] == "self"),
                     "left": frame["left"], "mortal": weights[name], "result": results[name],
+                    "prefers": prefers, "prefers_p": top_p,
                 })
     return rows
 

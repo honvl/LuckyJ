@@ -43,13 +43,16 @@ class TheGamesTests(unittest.TestCase):
         self.assertEqual((g[0]["before"], g[-1]["after"]), (6278, 5484))
         a = DATA["agreement"]
         self.assertEqual((a["window"]["discards"], a["before"]["discards"], a["window"]["calls"], a["before"]["calls"], a["before"]["games"]),
-                         (74.4, 73.2, 94.2, 93.1, 196))
+                         (64.7, 64.2, 89.5, 92.0, 196))
 
     def test_the_riichis(self):
         r = DATA["riichis"]
         self.assertEqual(len(r), 8)
         mortal = sorted(x["mortal"] for x in r)
-        self.assertEqual((sum(m >= 0.94 for m in mortal), half_up(100 * mortal[0])), (7, 60))
+        self.assertEqual((sum(m >= 0.9 for m in mortal), half_up(100 * mortal[0])), (7, 0))
+        self.assertEqual(half_up(100 * min(m for m in mortal if m > 0)), 92)
+        wins = [x for x in r if x["won"] and x["net"] == 9500]
+        self.assertEqual([x["mortal"] for x in wins], [0.0])
         lj = [x["luckyj"] for x in r if x["luckyj"] is not None]
         self.assertEqual((len(lj), half_up(100 * min(lj)), half_up(100 * max(lj))), (5, 82, 98))
         self.assertEqual((sum(x["won"] for x in r), sum(x["dealt"] for x in r), sum(x["net"] for x in r)), (2, 3, -5800))
@@ -77,10 +80,10 @@ class TheGamesTests(unittest.TestCase):
     def test_the_deal_ins_without_a_riichi(self):
         d = [x for x in DATA["deal_ins"] if not x["in_riichi"]]
         tops = [x["mortal_top"][0] for x in d]
-        self.assertEqual([t for t, _ in tops], ["6m", "riichi", "8s", "8p", "2s"])
-        self.assertEqual([half_up(100 * p) for t, p in tops if t not in ("riichi", "2s")], [58, 52, 64])
+        self.assertEqual([t for t, _ in tops], ["6m", "3s", "8s", "8p", "W"])
+        self.assertEqual([half_up(100 * p) for t, p in tops if t not in ("W",)], [89, 100, 100, 97])
         east = d[-1]
-        self.assertEqual((east["tile"], east["paid"], dict(east["mortal_top"])["E"]), ("E", 2500, 0.007))
+        self.assertEqual((east["tile"], east["paid"], dict(east["mortal_top"])["E"]), ("E", 2500, 0.002))
 
 
 class TheCardsTests(unittest.TestCase):
@@ -105,10 +108,10 @@ class TheCardsTests(unittest.TestCase):
 class TheChapterTests(unittest.TestCase):
     def test_the_prose_carries_the_figures(self):
         text = prose("en")
-        for phrase in ("13,000, 15,200 and 16,200", "6,278 to 5,484", "74.4%", "73.2%", "196", "94.2% against 93.1%",
-                       "8 riichis", "7 of them at 94%", "at 60%", "82% to 98%", "5,800 points with the sticks",
+        for phrase in ("13,000, 15,200 and 16,200", "6,278 to 5,484", "64.7%", "64.2%", "196", "89.5% against 92.0%",
+                       "8 riichis", "7 of them at 92%", "9,500, 0%", "82% to 98%", "5,800 points with the sticks",
                        "3,900, 8,000 and 7,700", "2,171", "8.4%", "6.2%", "34.7%", "1,255", "51.3%", "199 games",
-                       "+2,464", "+2,941", "30,600", "58%, 52% and 64%", "7,800 behind", "2,500 points", "0.7%"):
+                       "+2,464", "+2,941", "30,600", "89%, 100% and 97%", "7,800 behind", "2,500 points", "0.2%"):
             self.assertIn(phrase, text, phrase)
 
     def test_the_japanese_keeps_every_number(self):
