@@ -11,7 +11,9 @@ it splits evenly between more firsts and fewer fourths. This script asks what th
   how many games a player at a given strength needs for 1,000 Saint 3 points;
 - the split in the Throne room, measured the same way on its tables;
 - the user's split (370 Jade games) and LuckyJ's (1,079 Tokujou games), as a mix ``lambda`` between the Jade split
-  (0) and the Houou split (1), with a bootstrap over games.
+  (0) and the Houou split (1), with a bootstrap over games;
+- the same reading for Mortal-S42 against the earlier Mortal (``s42``) and for Mikiri's bots B, C and H against three
+  Mortal-S42s (``mikiri``, from ``data/ladder_skill/mikiri_duel_merged.jsonl``).
 
     .venv/bin/python scripts/mine_edge_split.py [OUT.json]
 """
@@ -150,9 +152,24 @@ def main():
     s42["opponents"] = "three copies of the earlier policy Mortal"
     s42["rewards"] = {"s42": [6, 4, 2, 0], "policy": [3, 1.5, 0, -4.5]}
 
+    # Mikiri's three bots against three copies of Mortal-S42 (the 17 December duel, 4,000 hanchan a bot); drawn after the
+    # others, so every earlier range is unchanged
+    mik_duel = [json.loads(l) for l in (ROOT / "data" / "ladder_skill" / "mikiri_duel_merged.jsonl").open(encoding="utf-8") if l.strip()]
+    mikiri = {}
+    for bot, payoff in (("mikB", [45, 15, -15, -45]), ("mikC", [30, 15, 0, -45]), ("mikH", [30, 15, 0, -45])):
+        counts = np.sum([r["rankings"] for r in mik_duel if r["challenger"] == bot], axis=0)
+        row = mix(np.repeat([1, 2, 3, 4], counts), J, H)
+        row["opponents"] = "three copies of Mortal-S42"
+        row["payoff"] = payoff
+        # what each bot's finishes are worth under each table's points, a game, with the standard error of a mean
+        for name, pts in (("saint3", s3), ("celestial", CELESTIAL)):
+            pl = np.array(pts)[np.repeat([0, 1, 2, 3], counts)]
+            row[name + "_points_a_game"] = {"mean": round(float(pl.mean()), 2), "se": round(float(pl.std(ddof=1) / np.sqrt(len(pl))), 2)}
+        mikiri[bot] = row
+
     out = {"splits": splits, "lines": lines, "worth": worth, "saint3_pace": pace,
            "saint3_jade_opponents": opp, "average_saint3": anchor,
-           "you": you_mix, "luckyj": lj_mix, "s42": s42,
+           "you": you_mix, "luckyj": lj_mix, "s42": s42, "mikiri": mikiri,
            "eight_dan_holder_a": ladder["tenhou_on_the_scale"]["八段"]["a_fit"],
            "you_scale": {"mortal": round(2.5 - ladder["you"]["a_from_mortal"], 3),
                          "results": round(2.5 - ladder["you"]["a_from_results"], 3)}}

@@ -97,6 +97,24 @@ class ThroneShiftTests(unittest.TestCase):
                 self.assertIn(number, text, f"{lang}: {number}")
             self.assertEqual(section(lang).count('data-you="2s"'), 1)
 
+    def test_mikiri_reads_the_worked_hand(self):
+        """Both of Mikiri's bots (``scripts/mikiri_worked_hands.py``) cut the 2m at the worked hand, as the chapter says."""
+        hands = json.loads((ROOT / "analysis" / "mikiri-worked-hands-2026-12-18.json").read_text(encoding="utf-8"))
+        hand = hands["throne-room"]
+        self.assertEqual((hand["round"], hand["turn"]), ("South 3-0", 14))
+        for bot in "BC":
+            row = hand["bots"][bot]
+            self.assertEqual((row["you"], row["top"][0][0]), ("2s", "2m"))
+            self.assertGreater(row["top"][0][1], 0.999)
+        for lang in PAGES:
+            page = PAGES[lang].read_text(encoding="utf-8")
+            for mark in ("fix-54-mikiri-1", "fix-54-mikiri-2"):
+                self.assertEqual(page.count(f'<mark id="{mark}" class="guide-changed">'), 1, f"{lang}: {mark}")
+            self.assertEqual(page.count('id="mikiri-throne-room"'), 1)
+            text = prose(lang)
+            for number in ("99.9%", "+30", "+45", "−45"):
+                self.assertIn(number, text.replace("&#8722;", "−"), f"{lang}: {number}")
+
     def test_the_voice(self):
         for lang in PAGES:
             self.assertNotIn("&#8212;", section(lang))
