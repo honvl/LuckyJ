@@ -49,6 +49,8 @@ def actual_action(events: list[dict], i: int, seat: int) -> int | None:
             if own_turn:
                 return None
             return me.PASS  # another seat moved first: the seat let the tile go
+        if t == "tsumo" and not own_turn:
+            return me.PASS  # the seat drew its own tile: it passed the chi (or pon) the last discard offered
         if t == "dahai":
             return me.mortal_action({"mjai": nxt, "label": ""})
         if t == "reach":
@@ -60,6 +62,21 @@ def actual_action(events: list[dict], i: int, seat: int) -> int | None:
         if t == "chi":
             return chi_kind(nxt)
     return None
+
+
+_CLAIM = {"hora": 3, "pon": 2, "daiminkan": 2, "chi": 1}
+
+
+def overridden(events: list[dict], i: int, seat: int, legal) -> bool:
+    """A pass that cannot be read from the log: another seat took the tile with a claim that outranks one the seat
+    could have made (a ron over its pon, a pon over its chi), so the seat may have asked and lost. The Miai viewer
+    leaves these out the same way."""
+    nxt = events[i + 1] if i + 1 < len(events) else None
+    if nxt is None or nxt.get("actor") == seat or nxt["type"] not in _CLAIM:
+        return False
+    mine = [3 if a == me.HORA else 2 if a in (me.PON, me.KAN) else 1
+            for a in legal if a in (me.HORA, me.PON, me.KAN, me.CHI_LOW, me.CHI_MID, me.CHI_HIGH)]
+    return any(c < _CLAIM[nxt["type"]] for c in mine)
 
 
 def decode(raw: str | None):
@@ -91,6 +108,8 @@ def compare(events: list[dict], seat: int, log_id: str, engine, out):
                 raise RuntimeError(f"{log_id} event {i}: legal actions differ {sorted(pm)} vs {sorted(pk)}")
             played = actual_action(events, i, seat)
             if played is None or played not in pm:
+                continue
+            if played == me.PASS and overridden(events, i, seat, pm):
                 continue
             out.write(json.dumps({
                 "log": log_id, "i": i, "seat": seat, "kind": "draw" if ev["type"] == "tsumo" else
@@ -146,7 +165,9 @@ if __name__ == "__main__":
         report(out_path)
         sys.exit()
     import mortal_engines
-    engine = mortal_engines.default_engine()
+    # Mortal-S42 by name: the project's default reviewer is Mikiri itself since 17 December 2026
+    mortal_engines.install_libriichi_aliases()
+    engine = mortal_engines.with_probabilities(mortal_engines.q_engine(mortal_engines.S42_WEIGHTS, "s42", False))
     jobs = []
     if "--luckyj" in args:
         import build_mortal_analysis as bma
@@ -170,10 +191,10 @@ if __name__ == "__main__":
                 jobs.append((Path(path).name, [json.loads(l) for l in fh if l.strip()], int(seat)))
     done = set()
     if Path(out_path).exists():
-        done = {json.loads(l)["log"] for l in open(out_path) if l.strip()}
+        done = {(r["log"], r["seat"]) for r in map(json.loads, filter(str.strip, open(out_path)))}
     with open(out_path, "a") as out:
         for k, (log_id, events, seat) in enumerate(jobs, 1):
-            if log_id in done:
+            if (log_id, seat) in done:
                 continue
             n = compare(events, seat, log_id, engine, out)
             out.flush()

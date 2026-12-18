@@ -78,6 +78,24 @@ class PlayedMoveTests(unittest.TestCase):
         self.assertEqual(mc.actual_action(events, 1, 3), me.PASS)  # seat 3 let the 6p go
         self.assertEqual(mc.actual_action(events, 2, 1), 27)  # E after the call
 
+    def test_passing_the_left_players_tile_then_drawing_is_a_pass(self):
+        # seat 1 could chi seat 0's 6p, let it go and drew: the answer is the pass, never the discard after the draw
+        events = [{"type": "dahai", "actor": 0, "pai": "6p", "tsumogiri": False},
+                  {"type": "tsumo", "actor": 1, "pai": "9m"},
+                  {"type": "dahai", "actor": 1, "pai": "9m", "tsumogiri": True}]
+        self.assertEqual(mc.actual_action(events, 0, 1), me.PASS)
+        self.assertEqual(mc.actual_action(events, 1, 1), 8)  # the draw's own decision is the 9m
+
+    def test_a_pass_under_a_higher_claim_is_unknown(self):
+        ron = [{"type": "dahai", "actor": 0, "pai": "6p", "tsumogiri": False},
+               {"type": "hora", "actor": 2, "target": 0}]
+        pon = [ron[0], {"type": "pon", "actor": 2, "target": 0, "pai": "6p", "consumed": ["6p", "6p"]}]
+        draw = [ron[0], {"type": "tsumo", "actor": 1, "pai": "?"}]
+        self.assertTrue(mc.overridden(ron, 0, 3, {me.PON: .1, me.PASS: .9}))   # a ron outranks the pon
+        self.assertTrue(mc.overridden(pon, 0, 1, {me.CHI_LOW: .1, me.PASS: .9}))  # a pon outranks the chi
+        self.assertFalse(mc.overridden(ron, 0, 3, {me.HORA: .9, me.PASS: .1}))  # two can ron: this seat passed
+        self.assertFalse(mc.overridden(draw, 0, 3, {me.PON: .1, me.PASS: .9}))
+
     def test_riichi(self):
         events = [{"type": "tsumo", "actor": 2, "pai": "1s"}, {"type": "reach", "actor": 2},
                   {"type": "dahai", "actor": 2, "pai": "5sr", "tsumogiri": False}]
