@@ -11,8 +11,8 @@ games and the humans at its tables.
   over the other players at their tables and LuckyJ's over the humans at its tables, with the standard error of yours;
 - the size of the wins: how often, how much, by riichi, dama and open hands;
 - the deal-ins of 7,000 or more per 100 hands by stretch, the hands the other players won at those tables, and the
-  cases of the stretch since the peak (Mortal's rating of the tile thrown, the riichis declared into an open hand);
-- tilt and the end of the game: a game after a fourth, the place in a session, Mortal's agreement by stretch, the last
+  cases of the stretch since the peak (the reviewer's rating of the tile thrown, the riichis declared into an open hand);
+- tilt and the end of the game: a game after a fourth, the place in a session, the reviewer's agreement by stretch, the last
   hand from third and from fourth.
 
 usage: mine_rank_drain.py OUT.json

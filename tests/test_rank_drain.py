@@ -95,27 +95,37 @@ class TheBigDealInTests(unittest.TestCase):
         self.assertEqual([t[k]["big_wins_per_100"] for k in ("before", "climb", "since")], [9.01, 8.76, 10.11])
         self.assertEqual([t[k]["riichi_per_100"] for k in ("before", "climb", "since")], [19.9, 18.4, 18.7])
 
-    def test_what_mortal_thought_of_them(self):
+    def test_what_mikiri_thought_of_them(self):
         c = DATA["cases"]
-        self.assertEqual((c["since"], c["mortal_under_25"], c["mortal_under_25_points"]), (34, 8, 92800))
+        self.assertEqual((c["since"], c["mortal_under_25"], c["mortal_under_25_points"]), (34, 18, 172800))
         self.assertEqual([(c["by_period"][k]["big"], c["by_period"][k]["flagged"], c["by_period"][k]["other"]) for k in ("before", "climb", "since")],
-                         [(25, 3, 22), (17, 4, 13), (34, 8, 26)])
-        self.assertEqual([c["by_period"][k]["flagged_per_100"] for k in ("before", "climb", "since")], [0.33, 0.63, 1.14])
-        self.assertEqual([c["by_period"][k]["other_per_100"] for k in ("before", "climb", "since")], [2.42, 2.03, 3.72])
-        self.assertEqual((c["excess_since"]["flagged"], c["excess_since"]["other"]), (4.8, 10.2))
+                         [(25, 6, 19), (17, 7, 10), (34, 18, 16)])
+        self.assertEqual([c["by_period"][k]["flagged_per_100"] for k in ("before", "climb", "since")], [0.66, 1.1, 2.58])
+        self.assertEqual([c["by_period"][k]["other_per_100"] for k in ("before", "climb", "since")], [2.09, 1.56, 2.29])
+        self.assertEqual((c["excess_since"]["flagged"], c["excess_since"]["other"]), (12.1, 2.9))
+        self.assertEqual(round(c["mortal_under_25_points"] / 67), 2579)
+        self.assertEqual(round(c["mortal_under_25_points"] / 67 * DATA["rank_points_per_1000_points"] / 1000, 1), 21.4)
         o = c["own_riichi_into_open"]
         self.assertEqual((o["count"], o["declared_at_99_percent"], o["winner_not_yet_open"], o["per_100_hands"], o["humans_per_100"], o["luckyj_per_100"]),
-                         (7, 5, 3, 1.0, 0.28, 0.38))
+                         (7, 6, 3, 1.0, 0.28, 0.38))
 
-    def test_the_six_cuts(self):
+    def test_the_sixteen_cuts(self):
         cuts = [c for c in DATA["cases"]["low_cases"] if c["kind"] == "cut"]
-        self.assertEqual(sum(c["paid"] for c in cuts), 68200)
+        self.assertEqual(len(cuts), 16)
+        self.assertEqual(sum(c["paid"] for c in cuts), 148200)
         self.assertEqual(sum(c["paid"] for c in DATA["cases"]["low_cases"] if c["kind"] == "riichi"), 24600)
-        want = [("261004-3d4685b3", "South 1-1", 8, "9m", 12300), ("261017-c062d7a5", "South 3-1", 15, "6m", 12300), ("261007-c265c423", "South 4-0", 12, "P", 12000),
-                ("261011-10d214ef", "East 3-0", 11, "8p", 12000), ("261008-6c28a9cb", "South 2-0", 15, "7s", 11600), ("261018-65bbd1fc", "South 2-1", 11, "6s", 8000)]
-        got = sorted([(c["game"][:15], c["round"], c["turn"], c["tile"], c["paid"]) for c in cuts], key=lambda x: -x[4])
-        self.assertEqual(sorted(got), sorted(want))
-        self.assertEqual([round(100 * c["mortal"]) for c in sorted(cuts, key=lambda c: (-c["paid"], c["game"]))], [5, 0, 12, 1, 0, 0])
+        # the six cuts the chapter first listed (Mortal's list) are all still under 25%, and ten more join them
+        old_six = {("261004-3d4685b3", "South 1-1", 8, "9m"), ("261017-c062d7a5", "South 3-1", 15, "6m"), ("261007-c265c423", "South 4-0", 12, "P"),
+                   ("261011-10d214ef", "East 3-0", 11, "8p"), ("261008-6c28a9cb", "South 2-0", 15, "7s"), ("261018-65bbd1fc", "South 2-1", 11, "6s")}
+        got = {(c["game"][:15], c["round"], c["turn"], c["tile"]) for c in cuts}
+        self.assertTrue(old_six <= got)
+        self.assertEqual(sum(c["paid"] for c in cuts if (c["game"][:15], c["round"], c["turn"], c["tile"]) not in old_six), 80000)
+        self.assertEqual(sum(c["paid"] for c in cuts if (c["game"][:15], c["round"], c["turn"], c["tile"]) in old_six), 68200)
+        ordered = sorted(cuts, key=lambda c: (-c["paid"], c["game"]))
+        self.assertEqual([(c["game"][:15], c["tile"], round(100 * c["mortal"])) for c in ordered[:6]],
+                         [("261004-3d4685b3", "9m", 0), ("261017-c062d7a5", "6m", 0), ("261007-c265c423", "P", 2), ("261011-10d214ef", "8p", 0),
+                          ("261008-6c28a9cb", "7s", 0), ("261011-285cf167", "F", 0)])
+        self.assertEqual(max(round(100 * c["mortal"]) for c in cuts), 6)
 
 
 class TheTiltTests(unittest.TestCase):
@@ -124,7 +134,7 @@ class TheTiltTests(unittest.TestCase):
         self.assertEqual((t["after_a_fourth"]["games"], t["after_a_fourth"]["fourths"], t["after_a_fourth"]["fourth_pct"]), (18, 5, 27.8))
         self.assertEqual((t["after_a_first_to_third"]["games"], t["after_a_first_to_third"]["fourths"], t["after_a_first_to_third"]["fourth_pct"]), (139, 26, 18.7))
         self.assertEqual([t["by_place_in_session"][str(k)]["fourth_pct"] for k in range(1, 6)], [22.0, 20.0, 17.1, 25.9, 18.0])
-        self.assertEqual([t["mortal_agreement"][k]["matched_pct"] for k in ("before", "climb", "since")], [73.2, 73.4, 73.0])
+        self.assertEqual([t["mortal_agreement"][k]["matched_pct"] for k in ("before", "climb", "since")], [64.4, 63.5, 64.7])
         self.assertEqual([t["mortal_agreement"][k]["discards"] for k in ("before", "climb", "since")], [10579, 7306, 8093])
 
     def test_the_last_hand(self):
@@ -156,15 +166,15 @@ class TheChapterTests(unittest.TestCase):
         text = prose("en")
         for phrase in ("216 games", "23.6 rank points a game", "lose 23.6 a game", "29.8", "lost 2.6", "147.6", "moves 18.0", "+44.8", "2.5 of those steps",
                        "1.6 below", "0.4 below", "20 of the 67 games", "21.4% over 4,458 games", "gives 14.4", "1.7 standard deviations over", "2.9 under",
-                       "25,864", "1,339 points above", "24,525", "8 below", "73.2%", "73.4%", "73.0%", "5 times in 18 (27.8%)", "26 in 139 after anything else (18.7%)",
+                       "25,864", "1,339 points above", "24,525", "8 below", "64.4%", "63.5%", "64.7%", "5 times in 18 (27.8%)", "26 in 139 after anything else (18.7%)",
                        "22.0, 20.0, 17.1, 25.9 and 18.0%", "8 times in 55 (14.5%)", "19 in 161 (11.8%)", "19 in 255 (7.5%)", "10 times in 12", "9 in 34", "18 in 40",
                        "4.7 times per 100 hands", "149 games", "last 67", "2.6 standard deviations", "34 hits", "19.0", "15 extra hits", "2,086 points a game",
-                       "17.3 rank points", "14.4 and not", "8 of the 34 hits", "92,800 points", "1,385 a game", "11.5 rank points", "7 of 42", "4.8 of the 15", "10.2",
-                       "1.0 per 100 hands", "0.28", "0.38", "5 of the 7", "99% or more", "in 3 the winner", "1,903 points a game", "error of 1,186", "15.8 rank points",
+                       "17.3 rank points", "14.4 and not", "18 of the 34 hits", "172,800 points", "2,579 a game", "21.4 rank points", "13 of 42", "12.1 of the 15", "2.9",
+                       "1.0 per 100 hands", "0.28", "0.38", "6 of the 7", "99% or more", "148,200", "56% or more", "80,000 points", "sixteen cuts", "in 3 the winner", "1,903 points a game", "error of 1,186", "15.8 rank points",
                        "21.0", "5,061", "error of 531", "3,158 above you", "+1,798", "+2,440", "3.3 times", "541", "+103", "+2,448", "902 and 419", "2,345 of the 3,158",
                        "19.5 of the 26.2", "922 less", "error of 207", "5,477 against 4,629, error 242", "7,676 against 5,934, error 567", "547 in riichi (error 323)",
                        "35.4% against 36.0%", "18% of your open wins", "LuckyJ s have 27%", "2.35 wins a game", "about 2 rank points", "the whole 922 would be 18.0",
-                       "68,200", "99.6%", "98.9%", "99.7%", "8,000", "tanyao, 3 dora and a red five", "14.9 rank points", "1,798 points a game"):
+                       "100.0%", "8,000", "tanyao, 3 dora and a red five", "14.9 rank points", "1,798 points a game"):
             self.assertIn(phrase, text, phrase)
 
     def test_the_japanese_keeps_every_number(self):
@@ -179,13 +189,31 @@ class TheChapterTests(unittest.TestCase):
                 "replay.html?g=261007-c265c423-64d7-4171-ae24-ea000701511e&amp;r=South+4-0&amp;t=12",
                 "replay.html?g=261011-10d214ef-4cc3-414b-ab98-38e19ba751e2&amp;r=East+3-0&amp;t=11",
                 "replay.html?g=261008-6c28a9cb-7fd0-48ff-a4f0-18b3bcf51dde&amp;r=South+2-0&amp;t=15",
+                "replay.html?g=261011-285cf167-7464-42ec-993d-ffac72ff2bb5&amp;r=East+4-2&amp;t=10",
+                "replay.html?g=261003-9f797d54-017c-48cf-adde-e17f61db61e0&amp;r=East+4-1&amp;t=15",
+                "replay.html?g=261016-76fdbc7c-8746-4b3b-97fd-c0b15a1e161f&amp;r=South+1-1&amp;t=16",
+                "replay.html?g=261016-76fdbc7c-8746-4b3b-97fd-c0b15a1e161f&amp;r=South+2-1&amp;t=9",
+                "replay.html?g=261008-d9f44c77-d076-4cd7-bc30-5c0495d3624d&amp;r=South+2-1&amp;t=14",
                 "replay.html?g=261018-65bbd1fc-5557-4dc2-a5ce-3baedec8a46b&amp;r=South+2-1&amp;t=11",
+                "replay.html?g=261006-6ecce496-8d0c-4666-9cd8-5ccbdb0ff30b&amp;r=South+1-0&amp;t=15",
+                "replay.html?g=261007-778211d0-ecbb-4ec3-a5cf-c7eaa531ea87&amp;r=South+4-0&amp;t=6",
+                "replay.html?g=261011-10d214ef-4cc3-414b-ab98-38e19ba751e2&amp;r=South+4-1&amp;t=11",
+                "replay.html?g=261016-7cc3ee5d-65fc-4333-a381-7cb5db6923eb&amp;r=South+4-0&amp;t=18",
+                "replay.html?g=261018-9d4a35bc-c592-4d36-a38b-9c6503e40d76&amp;r=East+4-0&amp;t=12",
                 "replay.html?g=261018-65bbd1fc-5557-4dc2-a5ce-3baedec8a46b&amp;r=East+3-0&amp;t=12"]
+
         for lang in PAGES:
             links = re.findall(r'href="(replay\.html\?[^"]+)"', section(lang))
             self.assertEqual(links, want)
             for link in links:
                 self.assertTrue((ROOT / "site" / "replays" / f"{link.split('g=')[1].split('&')[0]}.json").exists(), link)
+
+    def test_the_marks_and_the_rebuilt_line(self):
+        for lang in PAGES:
+            text = section(lang)
+            self.assertEqual(len(re.findall(r'<mark id="fix-45-mikiri-[1-5]" class="guide-changed">', text)), 5, lang)
+            self.assertEqual(text.count('<p class="guide-rebuilt" id="mikiri-rank-drain">'), 1, lang)
+            self.assertEqual(len(re.findall(r"<tr><td><a href=\"replay\.html", text)), 16, lang)
 
     def test_the_voice(self):
         for lang in PAGES:

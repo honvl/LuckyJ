@@ -12,9 +12,9 @@ chapters that told the user to fold a little more) inside the last.
   LuckyJ's from all 1,255 of its games, as in chapter 33;
 - riichi at the first closed tenpai against chapter 33's fit of LuckyJ's own rate, and what the tenpais LuckyJ
   declares at 70% or more earned when the user declared and when they kept dama;
-- from the site's replays, every hand where Mortal's first rating of riichi reached 90%: how often the user declared
+- from the site's replays, every hand where the reviewer's (Mikiri's) first rating of riichi reached 90%: how often the user declared
   there;
-- the games since chapter 38: every deal-in and every hand kept dama against Mortal's 90% riichi, with Mortal's ratings.
+- the games since chapter 38: every deal-in and every hand kept dama against the reviewer's 90% riichi, with its ratings.
 
 usage: mine_slide_check.py RF_YOU RF_LJ TP_YOU TP_LJ TENPAI_YOU TENPAI_LJ OUT.json
   The same inputs as ``mine_climb_check.py``, over the user's games since 1 January and LuckyJ's games.

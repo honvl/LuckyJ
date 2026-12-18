@@ -488,28 +488,22 @@
  "mortal_riichi": {
   "hands": {
    "before": {
-    "hands": 146,
-    "declared": 131,
-    "declared_pct": 89.7
+    "hands": 129,
+    "declared": 116,
+    "declared_pct": 89.9
    },
    "climb": {
-    "hands": 103,
-    "declared": 97,
-    "declared_pct": 94.2
+    "hands": 100,
+    "declared": 94,
+    "declared_pct": 94.0
    },
    "since": {
-    "hands": 91,
+    "hands": 81,
     "declared": 75,
-    "declared_pct": 82.4
+    "declared_pct": 92.6
    }
   },
   "dama": [
-   {
-    "game": "260125-c59bed98-fe96-49ee-8605-ec527d2e4054",
-    "round": "East 4-0",
-    "period": "before",
-    "riichi": 0.92
-   },
    {
     "game": "260617-b21e532e-aa28-4b58-8b94-d32df8b047fa",
     "round": "South 1-0",
@@ -517,16 +511,28 @@
     "riichi": 1.0
    },
    {
+    "game": "260619-17caf7ca-c372-4026-9d9c-d9aca6dd754d",
+    "round": "East 2-1",
+    "period": "before",
+    "riichi": 1.0
+   },
+   {
+    "game": "260622-6bfd312f-b996-452c-a9b1-0a5d3b8ab2cc",
+    "round": "East 3-1",
+    "period": "before",
+    "riichi": 0.9
+   },
+   {
     "game": "260622-f5e3fdd3-d43d-4fe7-8077-671e07f13454",
     "round": "South 3-0",
     "period": "before",
-    "riichi": 0.99
+    "riichi": 0.98
    },
    {
     "game": "260622-f5e3fdd3-d43d-4fe7-8077-671e07f13454",
     "round": "South 4-2",
     "period": "before",
-    "riichi": 0.98
+    "riichi": 1.0
    },
    {
     "game": "260708-f75da6a9-6048-4b4a-8a53-c48c311adf72",
@@ -538,31 +544,25 @@
     "game": "260914-862d3939-9c41-4d92-a24a-f03f2fa4c235",
     "round": "East 3-0",
     "period": "before",
-    "riichi": 0.99
+    "riichi": 0.96
    },
    {
     "game": "260919-1bba6359-d494-443c-bc47-cf4af06611cf",
     "round": "East 2-0",
     "period": "before",
-    "riichi": 0.91
+    "riichi": 1.0
    },
    {
-    "game": "260919-96c5dc02-fdbb-496e-9037-be1126cf1fc7",
-    "round": "South 2-0",
+    "game": "260919-80611ca6-72b8-44b1-b7a8-38b0a3d909cf",
+    "round": "East 4-1",
     "period": "before",
-    "riichi": 0.99
+    "riichi": 0.97
    },
    {
     "game": "260919-bd7daa16-430f-454d-86bb-3e7c88db8b4d",
     "round": "South 4-0",
     "period": "before",
     "riichi": 1.0
-   },
-   {
-    "game": "260920-3d2edaa5-5a07-4526-ab85-cf9cac0ca24a",
-    "round": "East 1-1",
-    "period": "before",
-    "riichi": 0.96
    },
    {
     "game": "260920-90933d91-3ea5-4b2d-b0e4-bd9e625ae52a",
@@ -574,53 +574,41 @@
     "game": "260921-6faea687-eb5d-4d91-b5db-2f4ab9c98a5b",
     "round": "South 1-1",
     "period": "before",
-    "riichi": 0.91
+    "riichi": 1.0
    },
    {
-    "game": "260921-7b8a8c7c-94f0-47c6-84ba-1638af253b8d",
-    "round": "South 1-2",
+    "game": "260922-3b348dc7-6f4b-4b7a-a9b6-2c6d8a7ba6d2",
+    "round": "East 2-0",
     "period": "before",
-    "riichi": 0.96
+    "riichi": 1.0
    },
    {
-    "game": "260921-7b8a8c7c-94f0-47c6-84ba-1638af253b8d",
-    "round": "South 2-0",
-    "period": "before",
-    "riichi": 0.99
-   },
-   {
-    "game": "260921-c1ce96b0-3815-49bb-935a-bcfd430fc942",
-    "round": "South 2-1",
-    "period": "before",
-    "riichi": 0.99
+    "game": "260924-0e508d5e-4b31-49ac-b77d-dab1c05ab4ae",
+    "round": "West 1-1",
+    "period": "climb",
+    "riichi": 1.0
    },
    {
     "game": "260924-f741b6f0-9139-47d4-a65a-dd552b52ff81",
     "round": "East 2-0",
     "period": "climb",
-    "riichi": 0.94
+    "riichi": 1.0
    },
    {
-    "game": "260925-0d8e7a00-4e7b-4249-85fc-87b371176691",
-    "round": "South 1-0",
-    "period": "climb",
-    "riichi": 0.93
-   },
-   {
-    "game": "260929-6cfccc52-c90e-403d-98a0-7a8629b0bcbb",
-    "round": "South 1-0",
+    "game": "260924-f741b6f0-9139-47d4-a65a-dd552b52ff81",
+    "round": "South 4-2",
     "period": "climb",
     "riichi": 1.0
    },
    {
-    "game": "260929-8e871836-9167-4ae8-863f-02e3f70620f5",
-    "round": "East 2-0",
+    "game": "260925-01f573ba-3f5a-487b-a698-6aad082db74b",
+    "round": "South 4-1",
     "period": "climb",
-    "riichi": 0.94
+    "riichi": 1.0
    },
    {
-    "game": "260929-dc197253-5488-4186-acaa-afeb4c4857a5",
-    "round": "East 1-0",
+    "game": "260928-e4fb5c17-6faa-4adc-ba60-01f253613771",
+    "round": "South 4-0",
     "period": "climb",
     "riichi": 1.0
    },
@@ -628,103 +616,43 @@
     "game": "260930-af991ffc-4efc-4062-918a-8f7457002c0f",
     "round": "South 3-0",
     "period": "climb",
-    "riichi": 0.97
-   },
-   {
-    "game": "261004-0919202e-3037-4472-a90c-73fadb4a4cf6",
-    "round": "South 4-0",
-    "period": "since",
-    "riichi": 0.93
-   },
-   {
-    "game": "261006-6ecce496-8d0c-4666-9cd8-5ccbdb0ff30b",
-    "round": "South 1-0",
-    "period": "since",
-    "riichi": 0.93
-   },
-   {
-    "game": "261007-778211d0-ecbb-4ec3-a5cf-c7eaa531ea87",
-    "round": "South 4-0",
-    "period": "since",
-    "riichi": 0.96
-   },
-   {
-    "game": "261008-ce956cd8-7f83-4165-97aa-e5be24fff49c",
-    "round": "South 1-0",
-    "period": "since",
-    "riichi": 0.95
+    "riichi": 0.9
    },
    {
     "game": "261008-d1001aa4-6c53-4133-a237-209e1619514c",
     "round": "East 2-0",
     "period": "since",
-    "riichi": 0.94
+    "riichi": 0.96
    },
    {
-    "game": "261010-c7d799d4-bf54-40f3-81e2-87c0943a5aaa",
-    "round": "East 1-0",
+    "game": "261010-23b5165e-9075-4dbf-89f7-f84739f0b9c8",
+    "round": "East 3-0",
     "period": "since",
-    "riichi": 0.96
+    "riichi": 1.0
    },
    {
     "game": "261011-10d214ef-4cc3-414b-ab98-38e19ba751e2",
-    "round": "East 2-0",
+    "round": "East 1-0",
     "period": "since",
-    "riichi": 0.96
+    "riichi": 1.0
    },
    {
     "game": "261011-29ecc416-94f8-4bb1-a1af-f4e0793d035f",
     "round": "South 2-0",
     "period": "since",
-    "riichi": 0.99
-   },
-   {
-    "game": "261011-e0215b87-e526-4488-84f0-a60713b7f307",
-    "round": "South 3-0",
-    "period": "since",
-    "riichi": 0.99
-   },
-   {
-    "game": "261012-4c37163a-b276-4c61-8ab8-a593614a1448",
-    "round": "East 1-1",
-    "period": "since",
-    "riichi": 0.99
-   },
-   {
-    "game": "261012-4c37163a-b276-4c61-8ab8-a593614a1448",
-    "round": "East 4-0",
-    "period": "since",
     "riichi": 1.0
    },
    {
     "game": "261012-4c37163a-b276-4c61-8ab8-a593614a1448",
-    "round": "South 4-0",
+    "round": "East 4-0",
     "period": "since",
     "riichi": 0.95
    },
    {
     "game": "261016-76fdbc7c-8746-4b3b-97fd-c0b15a1e161f",
-    "round": "East 2-0",
-    "period": "since",
-    "riichi": 0.94
-   },
-   {
-    "game": "261016-76fdbc7c-8746-4b3b-97fd-c0b15a1e161f",
-    "round": "East 3-1",
-    "period": "since",
-    "riichi": 0.93
-   },
-   {
-    "game": "261016-76fdbc7c-8746-4b3b-97fd-c0b15a1e161f",
     "round": "East 4-0",
     "period": "since",
-    "riichi": 0.99
-   },
-   {
-    "game": "261016-76fdbc7c-8746-4b3b-97fd-c0b15a1e161f",
-    "round": "South 1-0",
-    "period": "since",
-    "riichi": 0.94
+    "riichi": 0.93
    }
   ]
  },
@@ -757,10 +685,10 @@
       "value": "30 fu 4 han, 7,700",
       "into": "no riichi",
       "ippatsu": false,
-      "mortal_you": 0.57,
+      "mortal_you": 0.0,
       "mortal_top": [
-       "2p",
-       0.57
+       "3p",
+       0.99
       ],
       "you": "2p"
      }
@@ -779,10 +707,10 @@
       "value": "40 fu 3 han, 5,200",
       "into": "riichi",
       "ippatsu": false,
-      "mortal_you": 0.97,
+      "mortal_you": 0.98,
       "mortal_top": [
        "2m",
-       0.97
+       0.98
       ],
       "you": "2m"
      },
@@ -793,10 +721,10 @@
       "value": "mangan, 8,000",
       "into": "riichi",
       "ippatsu": true,
-      "mortal_you": 0.96,
+      "mortal_you": 0.0,
       "mortal_top": [
-       "7m",
-       0.96
+       "1s",
+       1.0
       ],
       "you": "7m"
      },
@@ -807,10 +735,10 @@
       "value": "mangan, 8,000",
       "into": "riichi",
       "ippatsu": true,
-      "mortal_you": 0.63,
+      "mortal_you": 0.01,
       "mortal_top": [
-       "1m",
-       0.63
+       "N",
+       0.97
       ],
       "you": "1m"
      },

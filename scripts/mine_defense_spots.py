@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""The figures behind guide chapter 46: why Mortal threw the 1p and the 2s in chapter 45's first two cuts.
+"""The figures behind guide chapter 46: what Mikiri threw instead of the 1p and the 2s in chapter 45's first two cuts (Mortal threw those two).
 
 - the 1p hand (South 3, 1 honba of the 16 October game): every tile the user could throw against the lone riichi, with the
   guide's own safety label, the copies the user could see, and the ways each tile could be the riichi player's winning
-  tile (two-sided, closed, edge, pair and single waits, counted from the copies nobody has shown); and Mortal's answer
-  with and without the riichi;
-- the 7p hand (South 2 of the 7 October game): the user's three 7p and the fourth in the dealer's river;
-- the 2s hand (South 1, 1 honba of the 3 October game, two riichis): the same table, and Mortal's answer with each riichi
+  tile (two-sided, closed, edge, pair and single waits, counted from the copies nobody has shown); and the reviewer's
+  answer (Mikiri, ``mortal_engines.default_engine``) with and without the riichi;
+- the 7p hand (South 2 of the 7 October game): the user's three 7p and the fourth in the dealer's river, and what the reviewer throws;
+- the 2s hand (South 1, 1 honba of the 3 October game, two riichis): the same table, and the reviewer's answer with each riichi
   alone, with neither, and with one early discard of the riichi players changed;
 - every discard into a lone riichi where the discarder was not tenpai afterwards, at the user's tables and LuckyJ's:
   how often a tile with all four copies visible was in the hand and how often it was thrown.
@@ -107,13 +107,13 @@ def spot_table(prefix: str, round_name: str) -> dict:
     raise ValueError((prefix, round_name))
 
 
-# --- Mortal -------------------------------------------------------------------------------------------------------
+# --- the reviewer (Mikiri; the JSON keys still say "mortal") -------------------------------------------------------------------------------------------------------
 
 _ENGINE = None
 
 
 def mortal_at(game: dict, hand_idx: int, target: int, drop=(), edits=()) -> list[list]:
-    """Mortal's probabilities for the hero at the decision after event ``target`` of a replay hand, with the given seats'
+    """The reviewer's probabilities for the hero at the decision after event ``target`` of a replay hand, with the given seats'
     riichi removed and the given discards (event index, tile) changed."""
     global _ENGINE
     import build_replays as br
@@ -180,7 +180,7 @@ def one_pin_probes() -> dict:
 
 
 def seven_pin_spot() -> dict:
-    """South 2 of the 7 October game: no riichi, the dealer has called. Copies visible of the tiles in the hand, and Mortal's answer."""
+    """South 2 of the 7 October game: no riichi, the dealer has called. Copies visible of the tiles in the hand, and the reviewer's answer."""
     import tenhou_replay as tr
     from build_personal_guide import meld_snapshots, visible_counter
     from tenhou_replay import base, name

@@ -76,9 +76,10 @@ class TheHandsTests(unittest.TestCase):
         self.assertEqual((o["luckyj declares 70% or more, riichi"]["tenpais"], o["luckyj declares 70% or more, riichi"]["net"]), (61, 3018))
         self.assertEqual((o["luckyj declares 70% or more, dama"]["tenpais"], o["luckyj declares 70% or more, dama"]["net"]), (15, 640))
         m = DATA["mortal_riichi"]
-        self.assertEqual((m["hands"]["climb"]["declared_pct"], m["hands"]["since"]["declared_pct"]), (94.2, 82.4))
+        self.assertEqual((m["hands"]["climb"]["declared_pct"], m["hands"]["since"]["declared_pct"]), (94.0, 92.6))
+        self.assertEqual((m["hands"]["since"]["hands"], m["hands"]["since"]["declared"]), (81, 75))
         last = [d["riichi"] for d in m["dama"] if d["game"].startswith("261016-76fdbc7c")]
-        self.assertEqual(sorted(last), [0.93, 0.94, 0.94, 0.99])
+        self.assertEqual(sorted(last), [0.93])
 
 
 class TheNewGamesTests(unittest.TestCase):
@@ -94,8 +95,12 @@ class TheNewGamesTests(unittest.TestCase):
                          [("South 4-0", 18, "2p", 7700, "no riichi")])
         self.assertEqual([d["points"] for d in second["deal_ins"]], [5200, 8300, 8300, 7700])
         self.assertEqual([d["ippatsu"] for d in second["deal_ins"]], [False, True, True, True])
-        self.assertTrue(all(d["you"] == d["mortal_top"][0] for g in (first, second) for d in g["deal_ins"]))
-        self.assertEqual([d["mortal_you"] for d in second["deal_ins"]], [0.97, 0.96, 0.63, 1.0])
+        # Mikiri throws your tile for the 5,200 and the 7,700 and another tile at the other three (Mortal threw yours every time)
+        self.assertEqual([(d["you"], d["mortal_top"]) for d in first["deal_ins"]], [("2p", ["3p", 0.99])])
+        self.assertEqual([(d["you"], d["mortal_top"]) for d in second["deal_ins"]],
+                         [("2m", ["2m", 0.98]), ("7m", ["1s", 1.0]), ("1m", ["N", 0.97]), ("8s", ["8s", 1.0])])
+        self.assertEqual([d["mortal_you"] for d in first["deal_ins"]], [0.0])
+        self.assertEqual([d["mortal_you"] for d in second["deal_ins"]], [0.98, 0.0, 0.01, 1.0])
         self.assertEqual([games[k]["placement"] for k in sorted(games)], [2, 2, 4, 4])
 
 
@@ -106,8 +111,8 @@ class TheChapterTests(unittest.TestCase):
                        "2.9 standard deviations", "11.6 in 54", "1.5 over", "203 games", "0.6 rank points", "+51 points each",
                        "6.3% of the time", "6.2% on the climb", "25 real folds", "22 of them", "75.9%", "82.4% on the climb",
                        "82.3%", "about 7 rank points", "about 5 hands in 54 games", "4,500 points", "18th turn", "7,700",
-                       "5,200, 8,300, 8,300 and 7,700", "at 99%", "93% to 99%", "62.3%", "74.4%", "3.6 standard deviations",
-                       "82.4% of the time, against 94.2%", "61 you declared earned +3,018", "15 you kept dama +640",
+                       "5,200, 8,300, 8,300 and 7,700", "declares at 93%", "62.3%", "74.4%", "3.6 standard deviations",
+                       "92.6% of the time, against 94.0%", "81 since the peak", "97.0%", "99.1%", "100.0%", "61 you declared earned +3,018", "15 you kept dama +640",
                        "4 in 62 games", "16 in 54 since", "1,079"):
             self.assertIn(phrase, text, phrase)
 
@@ -124,6 +129,12 @@ class TheChapterTests(unittest.TestCase):
                                      "replay.html?g=261016-76fdbc7c-8746-4b3b-97fd-c0b15a1e161f&amp;r=East+4-0&amp;t=5"])
             for link in links:
                 self.assertTrue((ROOT / "site" / "replays" / f"{link.split('g=')[1].split('&')[0]}.json").exists(), link)
+
+    def test_the_marks_and_the_rebuilt_line(self):
+        for lang in PAGES:
+            text = section(lang)
+            self.assertEqual(len(re.findall(r'<mark id="fix-42-mikiri-[1-5]" class="guide-changed">', text)), 5, lang)
+            self.assertEqual(text.count('<p class="guide-rebuilt" id="mikiri-slide-check">'), 1, lang)
 
     def test_the_voice(self):
         for lang in PAGES:
