@@ -1,5 +1,6 @@
 {
  "unit": "places a game against three average Jade-room Saint 3s (positive is better)",
+ "yardstick": "mikiri",
  "bands": {
   "mahjong_soul": [
    {
@@ -22,26 +23,26 @@
    {
     "rank": "七段",
     "from": null,
-    "to": 0.0223
+    "to": 0.0401
    },
    {
     "rank": "八段",
-    "from": 0.0223,
-    "to": 0.0709
+    "from": 0.0401,
+    "to": 0.0887
    },
    {
     "rank": "九段",
-    "from": 0.0709,
-    "to": 0.1142
+    "from": 0.0887,
+    "to": 0.132
    },
    {
     "rank": "十段",
-    "from": 0.1142,
-    "to": 0.1533
+    "from": 0.132,
+    "to": 0.1711
    },
    {
     "rank": "天鳳",
-    "from": 0.1533,
+    "from": 0.1711,
     "to": null
    }
   ],
@@ -52,6 +53,8 @@
   "mean_place": 2.324,
   "a_from_results": 0.0618,
   "a_from_results_se": 0.0572,
+  "a_from_mikiri": 0.0295,
+  "a_from_mikiri_se": 0.0098,
   "a_from_mortal": 0.0271,
   "a_from_mortal_se": 0.0094,
   "a_from_mortal_s42": -0.0163
@@ -59,12 +62,15 @@
  "luckyj": {
   "games": 1076,
   "mean_place": 2.259,
-  "mean_place_se": 0.032,
-  "opponents_a": -0.0762,
-  "a_from_mortal": 0.0373,
-  "a_from_mortal_predicts_place": 2.387,
-  "a": 0.1645,
-  "se": 0.0337,
+  "mean_place_se": 0.033,
+  "scored_tables": 493,
+  "mean_place_scored_tables": 2.294,
+  "mean_place_scored_tables_se": 0.05,
+  "opponents_a": -0.0708,
+  "a_from_agreement": 0.2177,
+  "a_from_agreement_predicts_place": 2.212,
+  "a": 0.1699,
+  "se": 0.0356,
   "tokujou_10dan_place_needed": 2.265
  },
  "mahjong_soul": {
@@ -579,33 +585,37 @@
     "gap": -0.0,
     "mean_place_needed": 2.5,
     "vs_field": 0.0001,
-    "a": 0.0223,
+    "a": 0.0401,
+    "a_policy_link": 0.0223,
     "a_s42_link": 0.0084,
-    "se_link": 0.0091
+    "se_link": 0.0104
    },
    "八段": {
     "gap": 0.0489,
     "mean_place_needed": 2.451,
     "vs_field": 0.0487,
-    "a": 0.0709,
+    "a": 0.0887,
+    "a_policy_link": 0.0709,
     "a_s42_link": 0.057,
-    "se_link": 0.0091
+    "se_link": 0.0104
    },
    "九段": {
     "gap": 0.0923,
     "mean_place_needed": 2.408,
     "vs_field": 0.092,
-    "a": 0.1142,
+    "a": 0.132,
+    "a_policy_link": 0.1142,
     "a_s42_link": 0.1003,
-    "se_link": 0.0091
+    "se_link": 0.0104
    },
    "十段": {
     "gap": 0.1311,
     "mean_place_needed": 2.369,
     "vs_field": 0.1311,
-    "a": 0.1533,
+    "a": 0.1711,
+    "a_policy_link": 0.1533,
     "a_s42_link": 0.1394,
-    "se_link": 0.0091
+    "se_link": 0.0104
    }
   }
  },
@@ -642,7 +652,15 @@
    "field_a": 0.0222,
    "field_a_se": 0.0091,
    "you_a": 0.0271,
-   "you_a_se": 0.0094
+   "you_a_se": 0.0094,
+   "houou_tables": 15923,
+   "houou_dan_skill": {
+    "七段": -0.6984,
+    "八段": -0.663,
+    "九段": -0.6528
+   },
+   "houou_places_per_skill": 0.9577,
+   "houou_places_per_skill_se": 0.0371
   },
   "s42": {
    "field_skill": -0.5022,
@@ -676,53 +694,108 @@
    "field_a": 0.0083,
    "field_a_se": 0.0073,
    "you_a": -0.0163,
-   "you_a_se": 0.0059
+   "you_a_se": 0.0059,
+   "houou_tables": 15923,
+   "houou_dan_skill": {
+    "七段": -0.5135,
+    "八段": -0.4873,
+    "九段": -0.4788
+   },
+   "houou_places_per_skill": 1.2896,
+   "houou_places_per_skill_se": 0.0562
+  },
+  "mikiri": {
+   "field_skill": -1.2121,
+   "your_skill": -1.2392,
+   "tier_skill": {
+    "Master 1": -1.7432,
+    "Master 2": -1.5817,
+    "Master 3": -1.4909,
+    "Saint 1": -1.4249,
+    "Saint 2": -1.4076,
+    "Saint 3": -1.2794
+   },
+   "tier_seats": {
+    "Master 1": 466,
+    "Master 2": 233,
+    "Master 3": 145,
+    "Saint 1": 87,
+    "Saint 2": 95,
+    "Saint 3": 56
+   },
+   "places_per_skill": 0.3885,
+   "places_per_skill_se": 0.0264,
+   "tier_on_line": {
+    "Master 1": -0.1663,
+    "Master 2": -0.1035,
+    "Master 3": -0.0683,
+    "Saint 1": -0.0426,
+    "Saint 2": -0.0359,
+    "Saint 3": 0.0139
+   },
+   "field_a": 0.04,
+   "field_a_se": 0.0104,
+   "you_a": 0.0295,
+   "you_a_se": 0.0098,
+   "houou_tables": 6535,
+   "houou_dan_skill": {
+    "七段": -1.251,
+    "八段": -1.1684,
+    "九段": -1.1159
+   },
+   "houou_places_per_skill": 0.3898,
+   "houou_places_per_skill_se": 0.0138
   }
  },
  "tenhou_on_the_scale": {
   "七段": {
-   "a": 0.0091,
+   "a": 0.0269,
    "se_own": 0.0036,
-   "a_fit": 0.0093,
+   "a_fit": 0.0271,
    "se_fit": 0.0017,
-   "se_link": 0.0091,
+   "se_link": 0.0104,
    "seats": 38474,
+   "a_policy_link": 0.0091,
    "a_s42_link": -0.0048
   },
   "八段": {
-   "a": 0.0322,
+   "a": 0.05,
    "se_own": 0.0069,
-   "a_fit": 0.034,
+   "a_fit": 0.0518,
    "se_fit": 0.0062,
-   "se_link": 0.0091,
+   "se_link": 0.0104,
    "seats": 18254,
+   "a_policy_link": 0.0322,
    "a_s42_link": 0.0183
   },
   "九段": {
-   "a": 0.0745,
+   "a": 0.0923,
    "se_own": 0.0138,
-   "a_fit": 0.0587,
+   "a_fit": 0.0765,
    "se_fit": 0.0122,
-   "se_link": 0.0091,
+   "se_link": 0.0104,
    "seats": 6046,
+   "a_policy_link": 0.0745,
    "a_s42_link": 0.0606
   },
   "十段": {
-   "a": 0.0153,
+   "a": 0.0331,
    "se_own": 0.0364,
-   "a_fit": 0.0833,
+   "a_fit": 0.1011,
    "se_fit": 0.0182,
-   "se_link": 0.0091,
+   "se_link": 0.0104,
    "seats": 868,
+   "a_policy_link": 0.0153,
    "a_s42_link": 0.0014
   },
   "天鳳": {
-   "a": 0.1697,
+   "a": 0.1875,
    "se_own": 0.1328,
-   "a_fit": 0.108,
+   "a_fit": 0.1258,
    "se_fit": 0.0242,
-   "se_link": 0.0091,
+   "se_link": 0.0104,
    "seats": 74,
+   "a_policy_link": 0.1697,
    "a_s42_link": 0.1558
   }
  }

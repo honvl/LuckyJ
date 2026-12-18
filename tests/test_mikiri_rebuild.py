@@ -114,8 +114,10 @@ class MikiriRebuildTests(unittest.TestCase):
             table = section(lang)
             table = table[table.index("<!-- mikiri-changes -->"):table.index("<!-- /mikiri-changes -->")]
             linked = set(re.findall(r'<a href="#(mikiri-[a-z0-9-]+)">', table))
-            # Chapter 44 has a line saying nothing changed, and chapter 53 one saying it is still to come.
-            self.assertEqual(notes - linked, {"mikiri-thin-riichis", "mikiri-tier-ladder"}, lang)
+            # Chapter 44 has a line saying nothing changed. Chapter 53 joined the table when its Houou scoring ended.
+            self.assertEqual(notes - linked, {"mikiri-thin-riichis"}, lang)
+            self.assertIn('<a href="#mikiri-tier-ladder">53</a>', table)
+            self.assertEqual(html.count('<mark id="fix-57-ladder" class="guide-changed">'), 1, lang)
             self.assertFalse(linked - notes, lang)
 
     def test_the_two_editions_match(self):
@@ -137,8 +139,8 @@ class MikiriRebuildTests(unittest.TestCase):
         for lang in PAGES:
             html = page(lang)
             self.assertIn('<li><a href="#mikiri-rebuild"><span class="contents-num">57</span>', html)
-            latest = re.search(r'<li class="is-latest">.*?</li>', html, re.S).group(0)
-            self.assertIn('href="#mikiri-rebuild"', latest)
+            news = html[html.index('id="whats-new"'):html.index("</aside>", html.index('id="whats-new"'))]
+            self.assertEqual(news.count('<a href="#mikiri-rebuild">'), 1)  # chapter 53's rebuild is the latest notice now
             edge = html[html.index('<section class="point" id="edge-split">'):]
             edge = edge[:edge.index("</section>")]
             self.assertIn('<a href="#mikiri-rebuild">', edge)

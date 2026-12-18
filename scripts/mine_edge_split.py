@@ -78,7 +78,7 @@ def mix(places, J, H, reps=2000):
 def main():
     out_path = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT
     ladder = json.loads(LADDER.read_text(encoding="utf-8"))
-    ms, th, link = ladder["mahjong_soul"], ladder["houou"], ladder["link"]["policy"]
+    ms, th, link = ladder["mahjong_soul"], ladder["houou"], ladder["link"][ladder["yardstick"]]
     J, H = np.array(ms["share_slopes"]["jade"]), np.array(th["share_slopes"])
     T, throne_tables = throne_slopes(ms)
     splits = {"jade": [round(float(c), 4) for c in J], "houou": [round(float(c), 4) for c in H], "throne": T,
@@ -123,7 +123,7 @@ def main():
     s3 = ms["rank_points"][tr.JADE]["Saint 3"]
     opp = ms["to_pass"]["Saint 3"]["jade"]["opponents"]
     pace = []
-    for scale in (2.50, 2.49, 2.48, 2.47, 2.46, 2.44, 2.42, 2.40):
+    for scale in (2.50, 2.49, 2.48, 2.47, 2.46, 2.45, 2.44, 2.42, 2.40):
         g = (2.5 - scale) - opp
         row = {"scale": scale}
         for key, c in (("jade_split", J), ("houou_split", H)):
@@ -171,7 +171,8 @@ def main():
            "saint3_jade_opponents": opp, "average_saint3": anchor,
            "you": you_mix, "luckyj": lj_mix, "s42": s42, "mikiri": mikiri,
            "eight_dan_holder_a": ladder["tenhou_on_the_scale"]["八段"]["a_fit"],
-           "you_scale": {"mortal": round(2.5 - ladder["you"]["a_from_mortal"], 3),
+           "you_scale": {"mikiri": round(2.5 - ladder["you"]["a_from_mikiri"], 3),
+                         "mortal": round(2.5 - ladder["you"]["a_from_mortal"], 3),
                          "results": round(2.5 - ladder["you"]["a_from_results"], 3)}}
     out_path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(out_path)

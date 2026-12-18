@@ -60,15 +60,19 @@ class TierRankingTests(unittest.TestCase):
         lines = [place(ms[k]["a"]) for k in ("Saint 1", "Saint 2", "Saint 3")] + [place(th[k]["a"]) for k in ("七段", "八段", "九段", "十段")]
         # corrected 23 November: Houou's fourth-place costs are 135 / 150 / 165 / 180 for 7- to 10-dan
         self.assertEqual(th["七段"]["gap"], 0.0)
-        self.assertEqual(lines, ["2.53", "2.51", "2.49", "2.48", "2.43", "2.39", "2.35"])
+        # rebuilt 18 December: Mikiri reads the Houou average at 2.46, so the Tenhou lines sit 0.02 above Mortal's
+        self.assertEqual(lines, ["2.53", "2.51", "2.49", "2.46", "2.41", "2.37", "2.33"])
         # the Jade room is the easier road for every Saint tier, so the bands do not lean on the bridge between rooms
         self.assertTrue(all(ms[k]["easier"] == "jade" for k in ms))
         self.assertEqual([f"{ms[k]['jade']['mean_place_needed']:.3f}" for k in ("Saint 1", "Saint 2", "Saint 3")], ["2.424", "2.396", "2.377"])
         self.assertEqual([f"{th[k]['mean_place_needed']:.3f}" for k in ("七段", "八段", "九段", "十段")], ["2.500", "2.451", "2.408", "2.369"])
-        # Celestial and 8-dan are level within the error; 9-dan asks clearly more
+        # Celestial is 0.03 short of 8-dan, about twice the error; with the earlier Mortal as the join they were level
         gap = th["七段"]["a"] - ms["Saint 3"]["a"]
         error = (th["七段"]["se_link"] ** 2 + ms["Saint 3"]["se"] ** 2) ** 0.5
-        self.assertLess(abs(gap), 1.96 * error)
+        self.assertEqual(f"{gap:.2f}", "0.03")
+        self.assertGreater(gap, 1.96 * error)
+        self.assertLess(gap, 2.5 * error)
+        self.assertLess(abs(th["七段"]["a_policy_link"] - ms["Saint 3"]["a"]), 1.96 * error)
         self.assertGreater(th["八段"]["a"] - ms["Saint 3"]["a"], 1.96 * error)
         for lang in PAGES:
             text = prose(lang)
@@ -77,8 +81,20 @@ class TierRankingTests(unittest.TestCase):
 
     def test_the_link_and_the_holders(self):
         link, tiers, you = DATA["link"], DATA["mahjong_soul"]["tiers"], DATA["you"]
+        self.assertEqual(DATA["yardstick"], "mikiri")
+        mikiri = link["mikiri"]
+        self.assertEqual((mikiri["places_per_skill"], mikiri["places_per_skill_se"]), (0.3885, 0.0264))
+        self.assertEqual((mikiri["houou_places_per_skill"], mikiri["houou_places_per_skill_se"], mikiri["houou_tables"]), (0.3898, 0.0138, 6535))
         self.assertEqual((link["policy"]["places_per_skill"], link["policy"]["places_per_skill_se"]), (0.5571, 0.0402))
-        self.assertEqual((place(link["policy"]["field_a"]), place(link["s42"]["field_a"])), ("2.48", "2.49"))
+        # the join's assumption holds for Mikiri and for neither Mortal: Houou's own line against the Jade line
+        self.assertLess(abs(mikiri["houou_places_per_skill"] - mikiri["places_per_skill"]), mikiri["places_per_skill_se"])
+        for other, houou_line in (("policy", "0.958"), ("s42", "1.290")):
+            row = link[other]
+            self.assertEqual(f'{row["houou_places_per_skill"]:.3f}', houou_line)
+            self.assertGreater(row["houou_places_per_skill"] - row["places_per_skill"],
+                               5 * (row["houou_places_per_skill_se"] ** 2 + row["places_per_skill_se"] ** 2) ** 0.5)
+        self.assertEqual((place(mikiri["field_a"]), place(link["policy"]["field_a"]), place(link["s42"]["field_a"])), ("2.46", "2.48", "2.49"))
+        self.assertEqual((place(mikiri["field_a"] + 1.96 * mikiri["field_a_se"]), place(mikiri["field_a"] - 1.96 * mikiri["field_a_se"])), ("2.44", "2.48"))
         self.assertEqual(place(tiers["Celestial"]["a"]), "2.52")
         self.assertEqual((place(tiers["Celestial"]["a"] + 1.96 * tiers["Celestial"]["se"]),
                           place(tiers["Celestial"]["a"] - 1.96 * tiers["Celestial"]["se"])), ("2.49", "2.54"))
@@ -86,33 +102,47 @@ class TierRankingTests(unittest.TestCase):
                          ["2.67", "2.61", "2.56", "2.55", "2.52"])
         self.assertEqual((DATA["mahjong_soul"]["bridging_players"], DATA["mahjong_soul"]["tables"]),
                          (420, {"jade": 100000, "jade_of_bridging_players": 29177, "throne": 79867}))
-        self.assertEqual((place(you["a_from_mortal"]), place(you["a_from_results"]), place(you["a_from_mortal_s42"])), ("2.47", "2.44", "2.52"))
+        self.assertEqual((place(you["a_from_mikiri"]), place(you["a_from_mortal"]), place(you["a_from_results"]), place(you["a_from_mortal_s42"])),
+                         ("2.47", "2.47", "2.44", "2.52"))
+        self.assertEqual((place(you["a_from_mikiri"] + 1.96 * you["a_from_mikiri_se"]), place(you["a_from_mikiri"] - 1.96 * you["a_from_mikiri_se"])),
+                         ("2.45", "2.49"))
         scale = DATA["tenhou_on_the_scale"]
-        self.assertEqual([place(scale[k]["a_fit"]) for k in ("七段", "八段", "九段", "十段", "天鳳")], ["2.49", "2.47", "2.44", "2.42", "2.39"])
+        self.assertEqual([place(scale[k]["a_fit"]) for k in ("七段", "八段", "九段", "十段", "天鳳")], ["2.47", "2.45", "2.42", "2.40", "2.37"])
         for lang in PAGES:
             text = prose(lang)
-            for number in ("0.557", "0.040", "2.46", "2.50", "420", "29,177", "16,741", "53,390", "79,867", "100,000", "15,929",
+            for number in ("0.389", "0.026", "0.390", "0.014", "0.958", "0.557", "1.290", "0.551", "1.212", "6,538", "1.279",
+                           "2.46", "2.44", "2.48", "2.45", "2.42", "2.40", "2.37", "420", "29,177", "16,741", "53,390", "79,867", "100,000", "15,929",
                            "2.324", "2.33", "2.55", "0.014", "0.005", "868", "74", "0.025", "0.006"):
                 self.assertIn(number, text, f"{lang}: {number}")
 
     def test_luckyj_from_its_results(self):
         lj = DATA["luckyj"]
-        self.assertEqual((lj["games"], lj["mean_place"], place(lj["a"]), place(lj["opponents_a"]), place(lj["a_from_mortal"])),
-                         (1076, 2.259, "2.34", "2.58", "2.46"))
-        self.assertEqual((place(lj["a"] + 1.96 * lj["se"]), place(lj["a"] - 1.96 * lj["se"])), ("2.27", "2.40"))
-        self.assertEqual((lj["a_from_mortal_predicts_place"], lj["tokujou_10dan_place_needed"]), (2.387, 2.265))
+        self.assertEqual((lj["games"], lj["mean_place"], lj["scored_tables"], place(lj["a"]), place(lj["opponents_a"]), place(lj["a_from_agreement"])),
+                         (1076, 2.259, 493, "2.33", "2.57", "2.28"))
+        self.assertEqual((place(lj["a"] + 1.96 * lj["se"]), place(lj["a"] - 1.96 * lj["se"])), ("2.26", "2.40"))
+        self.assertEqual((lj["a_from_agreement_predicts_place"], lj["mean_place_scored_tables"], lj["mean_place_scored_tables_se"],
+                          lj["tokujou_10dan_place_needed"]), (2.212, 2.294, 0.05, 2.265))
         line = DATA["houou"]["to_pass"]  # 九段's entry passes 9-dan and reaches 10-dan; 十段's reaches Tenhou-i
-        # past the 10-dan line, level with Tenhou-i within its range; agreement alone underrates it by four errors
+        # past the 10-dan line, on the Tenhou-i line within its range; Mikiri's agreement overrates it by under two errors
         self.assertGreater(lj["a"], line["九段"]["a"])
         self.assertLess(abs(lj["a"] - line["十段"]["a"]), 1.96 * lj["se"])
-        self.assertGreater(lj["a_from_mortal_predicts_place"] - lj["mean_place"], 3 * lj["mean_place_se"])
+        miss = lj["mean_place_scored_tables"] - lj["a_from_agreement_predicts_place"]
+        self.assertEqual(f"{miss:.2f}", "0.08")
+        self.assertLess(miss, 1.96 * lj["mean_place_scored_tables_se"])
         for lang in PAGES:
             page = PAGES[lang].read_text(encoding="utf-8")
             self.assertEqual(page.count('<mark id="add-53-luckyj" class="guide-changed">'), 1)
             self.assertIn('href="#add-53-luckyj"', page)
             self.assertEqual(section(lang).count('class="tier-lj"'), 1)
             text = prose(lang)
-            for number in ("1,076", "2.58", "2.259", "2.34", "2.27", "2.40", "2.46", "2.39", "0.13", "2.265", "75", "180"):
+            for number in ("1,076", "493", "2.57", "2.259", "2.33", "2.26", "2.40", "2.28", "2.21", "2.29", "0.08", "0.05", "2.46", "0.13",
+                           "2.265", "75", "180"):
+                self.assertIn(number, text, f"{lang}: {number}")
+            for mark in ("fix-53-mikiri-1", "fix-53-mikiri-2"):
+                self.assertEqual(page.count(f'<mark id="{mark}" class="guide-changed">'), 1, (lang, mark))
+            self.assertIn('<p class="guide-rebuilt" id="mikiri-tier-ladder">', section(lang))
+            self.assertIn('href="https://riichi.miai.moe/"', section(lang))
+            for number in ("2.46",):
                 self.assertIn(number, text, f"{lang}: {number}")
 
     def test_the_split_slider(self):
@@ -122,7 +152,7 @@ class TierRankingTests(unittest.TestCase):
             ref = DATA["mahjong_soul"]["to_pass"][k]["jade"]["a"] if v["side"] == "ms" else DATA["houou"]["to_pass"][k]["a"]
             self.assertAlmostEqual(v["a"], ref, places=4)
         even = build.split_lines(DATA, {"ms": 1.0, "th": 1.0})
-        self.assertEqual([f"{2.5 - v['a']:.3f}" for v in even.values()], ["2.527", "2.495", "2.473", "2.478", "2.429", "2.386", "2.347"])
+        self.assertEqual([f"{2.5 - v['a']:.3f}" for v in even.values()], ["2.527", "2.495", "2.473", "2.460", "2.411", "2.368", "2.329"])
         js = (ROOT / "site" / "honver.js").read_text(encoding="utf-8")
         self.assertIn(".tier-split-data", js)
         for lang in PAGES:
@@ -148,7 +178,13 @@ class TierRankingTests(unittest.TestCase):
         for lang, latest in (("en", '<a href="#tier-ladder">Chapter 53 ranks Saint 2 to Celestial'), ("ja", '<a href="#tier-ladder">第53章は、雀聖2から魂天までを')):
             page = PAGES[lang].read_text(encoding="utf-8")
             self.assertEqual(page.count('<li class="is-latest">'), 1)
-            self.assertEqual(page.count(latest), 1)  # chapter 54 is the latest notice now (tests/test_throne_shift.py)
+            self.assertEqual(page.count(latest), 1)  # the first notice stays in the list
+            newest = re.search(r'<li class="is-latest">.*?</li>', page, re.S).group(0)  # the rebuild with Mikiri, 18 December
+            self.assertIn('<a href="#tier-ladder">', newest)
+            for link in ('href="#fix-53-short"', 'href="#fix-56-mikiri-2"'):
+                self.assertIn(link, newest)
+            for number in ("2.46", "2.49", "0.03", "2.47", "2.33", "2.45", "3.1"):
+                self.assertIn(number, newest, (lang, number))
             self.assertEqual(page.count('<span class="contents-num">53</span>'), 1)
             self.assertIn('href="#tier-ladder"><span class="chapter-next-label">', page)
             self.assertIn("mine_tier_ranking.py", page)

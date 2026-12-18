@@ -87,11 +87,11 @@
    "points_sum": 0,
    "houou_split": {
     "mean_place_needed": 2.5,
-    "a": 0.0223
+    "a": 0.0401
    },
    "jade_split": {
     "mean_place_needed": 2.5,
-    "a": 0.0223
+    "a": 0.0401
    }
   },
   "八段": {
@@ -104,11 +104,11 @@
    "points_sum": -15,
    "houou_split": {
     "mean_place_needed": 2.451,
-    "a": 0.0709
+    "a": 0.0887
    },
    "jade_split": {
     "mean_place_needed": 2.456,
-    "a": 0.0659
+    "a": 0.0837
    }
   },
   "九段": {
@@ -121,11 +121,11 @@
    "points_sum": -30,
    "houou_split": {
     "mean_place_needed": 2.408,
-    "a": 0.1142
+    "a": 0.132
    },
    "jade_split": {
     "mean_place_needed": 2.418,
-    "a": 0.1039
+    "a": 0.1217
    }
   },
   "十段": {
@@ -138,11 +138,11 @@
    "points_sum": -45,
    "houou_split": {
     "mean_place_needed": 2.369,
-    "a": 0.1533
+    "a": 0.1711
    },
    "jade_split": {
     "mean_place_needed": 2.385,
-    "a": 0.1375
+    "a": 0.1553
    }
   },
   "Celestial": {
@@ -311,6 +311,13 @@
    "jade_split_games_per_1000": 243,
    "houou_split": 1.78,
    "houou_split_games_per_1000": 563
+  },
+  {
+   "scale": 2.45,
+   "jade_split": 5.59,
+   "jade_split_games_per_1000": 179,
+   "houou_split": 3.11,
+   "houou_split_games_per_1000": 322
   },
   {
    "scale": 2.44,
@@ -618,8 +625,9 @@
    }
   }
  },
- "eight_dan_holder_a": 0.034,
+ "eight_dan_holder_a": 0.0518,
  "you_scale": {
+  "mikiri": 2.47,
   "mortal": 2.473,
   "results": 2.438
  }

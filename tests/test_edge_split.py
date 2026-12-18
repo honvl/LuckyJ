@@ -82,20 +82,25 @@ class EdgeSplitTests(unittest.TestCase):
         for lang in PAGES:
             text = prose(lang)
             for number in ("+144", "+66", "−10", "−273", "−73", "18", "148.5", "133.0", "2.377", "2.363", "2.49", "2.47",
-                           "2.396", "2.386", "2.362", "2.347", "3.75", "32.2", "34.0", "0.014"):
+                           "2.378", "2.368", "2.345", "2.329", "3.75", "32.2", "34.0", "0.014"):
                 self.assertIn(number, text, f"{lang}: {number}")
 
     def test_the_pace(self):
         pace = {r["scale"]: r for r in DATA["saint3_pace"]}
+        # rebuilt 18 December: with Mikiri as chapter 53's join the average 8-dan sits at 2.45, where it sat at 2.47
+        self.assertEqual(f'{2.5 - DATA["eight_dan_holder_a"]:.2f}', "2.45")
+        self.assertEqual((pace[2.45]["jade_split"], pace[2.45]["houou_split"]), (5.59, 3.11))
+        self.assertEqual((pace[2.45]["jade_split_games_per_1000"], pace[2.45]["houou_split_games_per_1000"]), (179, 322))
         self.assertEqual((pace[2.47]["jade_split"], pace[2.47]["houou_split"]), (2.63, 0.45))
-        self.assertEqual((pace[2.47]["jade_split_games_per_1000"], pace[2.47]["houou_split_games_per_1000"]), (381, 2244))
         self.assertEqual((pace[2.44]["jade_split"], pace[2.44]["houou_split"]), (7.08, 4.43))
-        self.assertEqual(f'{2.5 - DATA["eight_dan_holder_a"]:.2f}', "2.47")
-        self.assertEqual(DATA["you_scale"]["results"], 2.438)
+        self.assertEqual((DATA["you_scale"]["results"], DATA["you_scale"]["mikiri"]), (2.438, 2.47))
         for lang in PAGES:
             text = prose(lang)
-            for number in ("2.6", "380", "0.45", "2,200", "160", "2.44", "7.1", "4.4"):
+            for number in ("2.45", "5.6", "180", "3.1", "320", "0.45", "160", "2.44", "7.1", "4.4"):
                 self.assertIn(number, text, f"{lang}: {number}")
+            page = PAGES[lang].read_text(encoding="utf-8")
+            for mark in ("fix-56-mikiri-2", "fix-56-mikiri-3", "fix-56-mikiri-4"):
+                self.assertEqual(page.count(f'<mark id="{mark}" class="guide-changed">'), 1, (lang, mark))
 
     def test_your_split_and_luckyjs(self):
         you, lj = DATA["you"], DATA["luckyj"]

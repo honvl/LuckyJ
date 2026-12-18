@@ -21,15 +21,19 @@ Inside each site the strengths come from results alone, one least-squares fit ov
 - Tenhou: every Houou hanchan of 6 Oct to 5 Nov 2026 (``data/ladder_skill/houou.jsonl``), tiers 七段 to 天鳳位, plus a
   straight line through the dans because 十段 and 天鳳位 have few games.
 
-LuckyJ is placed from its own results: its 1,076 Tokujou hanchan (``data/local_sources/luckyj_tenhou``), every seat scored
-with the same earlier policy model (``data/ladder_skill/luckyj_tokujou.jsonl``). Mortal places its opponents and the
-gap to them comes from LuckyJ's placements; Mortal agreement alone underrates LuckyJ and is reported only as a check.
+LuckyJ is placed from its own results: its placements in its 1,076 Tokujou hanchan (``data/local_sources/luckyj_tenhou``)
+against opponents whom the yardstick model places (every seat of the tables scored so far,
+``data/ladder_skill/luckyj_tokujou_mikiri.jsonl``). The model's agreement with LuckyJ's own moves is reported only as
+a check.
 
-Across the sites the only link is Mortal: the six Jade tiers give six points, results strength against mean ln p
-under the earlier policy model (the user's 361 Jade games, ``data/ladder_skill/jade.jsonl``), and the line through
-them is read at the Houou field's mean ln p. The same
-link with Mortal-S42 is reported as a check: S42 was trained on Houou and Celestial games, so it is not a neutral
-yardstick for this comparison.
+Across the sites the only link is a model: the six Jade tiers give six points, results strength against the mean
+ln p the model gives the move played (the user's 361 Jade games, all four seats), and the line through them is read
+at the Houou field's mean ln p. Since 18 December 2026 the yardstick is Mikiri, bot C (``jade_mikiri.jsonl``,
+``houou_mikiri.jsonl``: 6,538 Houou tables of the month, the same dan mix as all 15,929). The join assumes a unit of
+agreement is worth the same number of places on both sites, and the Houou dans test it: their results strengths
+against their agreement give a second slope from Houou alone (``houou_places_per_skill``). Mikiri's two slopes match
+(0.37 and 0.39); the earlier policy Mortal's and Mortal-S42's do not (0.95 against 0.56, 1.24 against 0.55), so both
+are kept only as checks.
 
     .venv/bin/python scripts/mine_tier_ranking.py [OUT.json]
 """
@@ -397,35 +401,75 @@ def mortal_link(jade_file, houou_file, key, strengths, reps=2000):
             "you_a": round(float(at(coef, you)), 4), "you_a_se": round(float(at(boots, you).std(ddof=1)), 4)}
 
 
-def luckyj(base, slopes, reps=2000):
-    """LuckyJ on the scale: its Tokujou opponents placed by Mortal on the policy link, plus what its placements say
-    about the gap to them. The error is a bootstrap over games plus the link's own uncertainty."""
-    path = DATA / "luckyj_tokujou.jsonl"
-    if not path.exists():
-        return None
-    rows, _ = cl.load(path)
+def houou_slope(houou_file, key, th, reps=400):
+    """The join's assumption, tested inside Houou: places per unit of agreement through the dans with enough seats
+    (results strength against the field on mean ln p, weighted by seats). A yardstick that is worth the same on both
+    sites gives the Jade line's slope again. The error is a bootstrap over the scored tables."""
+    rows, _ = cl.load(DATA / houou_file)
     games = defaultdict(list)
     for r in rows:
-        games[r["file"]].append(r)
-    G = [g for g in games.values() if len(g) == 4 and sum("LuckyJ" in r["name"] for r in g) == 1]
+        if r["dan"] in DANS:
+            games[r["file"]].append((r["dan"], r[key], r["n"]))
+    dans = DANS[:3]
+    y = np.array([th["dans"][d]["vs_field"] for d in dans])
+
+    def slope(gs):
+        num, den, cnt = Counter(), Counter(), Counter()
+        for g in gs:
+            for d, lp, n in g:
+                num[d] += lp
+                den[d] += n
+                cnt[d] += 1
+        x = np.array([num[d] / den[d] for d in dans])
+        X = np.column_stack([np.ones(len(dans)), x])
+        W = np.diag([float(cnt[d]) for d in dans])
+        return float(np.linalg.solve(X.T @ W @ X, X.T @ W @ y)[1]), {d: round(num[d] / den[d], 4) for d in dans}
+
+    G = list(games.values())
+    b, skill = slope(G)
+    boots = [slope([G[i] for i in RNG.integers(0, len(G), len(G))])[0] for _ in range(reps)]
+    return {"houou_tables": len(G), "houou_dan_skill": skill, "houou_places_per_skill": round(b, 4),
+            "houou_places_per_skill_se": round(float(np.std(boots, ddof=1)), 4)}
+
+
+def luckyj(base, slopes, reps=2000):
+    """LuckyJ on the scale: its Tokujou opponents placed by the yardstick model, plus what its placements say about
+    the gap to them. Placements come from all its games (the earlier scoring file lists every one); the opponents'
+    agreement from the tables scored with the yardstick so far. The error is a bootstrap over games in each, plus the
+    link's own uncertainty."""
+    every, scored = DATA / "luckyj_tokujou.jsonl", DATA / "luckyj_tokujou_mikiri.jsonl"
+    if not every.exists() or not scored.exists():
+        return None
+
+    def tables(path):
+        games = defaultdict(list)
+        for r in cl.load(path)[0]:
+            games[r["file"]].append(r)
+        return [g for g in games.values() if len(g) == 4 and sum("LuckyJ" in r["name"] for r in g) == 1]
+
+    A, G = tables(every), tables(scored)
     at = lambda s: base["field_a"] + base["places_per_skill"] * (s - base["field_skill"])  # noqa: E731
+    places = np.array([r["place"] for g in A for r in g if "LuckyJ" in r["name"]], float)
+    place, place_se = float(places.mean()), float(places.std(ddof=1) / np.sqrt(len(places)))
 
     def read(gs):
         lj = [r for g in gs for r in g if "LuckyJ" in r["name"]]
         op = [r for g in gs for r in g if "LuckyJ" not in r["name"]]
         s_lj = sum(r["logp"] for r in lj) / sum(r["n"] for r in lj)
         s_op = sum(r["logp"] for r in op) / sum(r["n"] for r in op)
-        place = float(np.mean([r["place"] for r in lj]))
-        return s_lj, s_op, place, at(s_op) + 2.5 - place
+        return s_lj, s_op, float(np.mean([r["place"] for r in lj]))
 
-    s_lj, s_op, place, a = read(G)
+    s_lj, s_op, place_scored = read(G)
     boots = np.array([read([G[i] for i in RNG.integers(0, len(G), len(G))]) for _ in range(reps)])
     link_se = float(np.hypot(base["field_a_se"], (s_op - base["field_skill"]) * base["places_per_skill_se"]))
+    opp_se = float(at(boots[:, 1]).std(ddof=1))
     tokujou = [75, 30, 0, -180]  # a Tokujou 10-dan's points (tenhou.net/man), with the share slopes measured in Houou
-    return {"games": len(G), "mean_place": round(place, 3), "mean_place_se": round(float(boots[:, 2].std(ddof=1)), 3),
-            "opponents_a": round(at(s_op), 4), "a_from_mortal": round(at(s_lj), 4),
-            "a_from_mortal_predicts_place": round(2.5 - (at(s_lj) - at(s_op)), 3),
-            "a": round(a, 4), "se": round(float(np.hypot(boots[:, 3].std(ddof=1), link_se)), 4),
+    return {"games": len(A), "mean_place": round(place, 3), "mean_place_se": round(place_se, 3),
+            "scored_tables": len(G), "mean_place_scored_tables": round(place_scored, 3),
+            "mean_place_scored_tables_se": round(float(boots[:, 2].std(ddof=1)), 3),
+            "opponents_a": round(at(s_op), 4), "a_from_agreement": round(at(s_lj), 4),
+            "a_from_agreement_predicts_place": round(2.5 - (at(s_lj) - at(s_op)), 3),
+            "a": round(at(s_op) + 2.5 - place, 4), "se": round(float(np.sqrt(place_se ** 2 + opp_se ** 2 + link_se ** 2)), 4),
             "tokujou_10dan_place_needed": round(2.5 - break_even_gap(tokujou, slopes), 3)}
 
 
@@ -434,8 +478,12 @@ def main():
     ms = mahjong_soul()
     th = houou()
     strengths = {n: ms["tiers"][n]["a"] for n in STEP}
-    link = {"policy": mortal_link("jade.jsonl", "houou.jsonl", "logp", strengths),
-            "s42": mortal_link("jade_s42.jsonl", "houou_s42_merged.jsonl", "lp06", strengths)}
+    files = {"policy": ("jade.jsonl", "houou.jsonl", "logp"), "s42": ("jade_s42.jsonl", "houou_s42_merged.jsonl", "lp06"),
+             "mikiri": ("jade_mikiri.jsonl", "houou_mikiri.jsonl", "logp")}
+    link = {k: mortal_link(j, h, key, strengths) for k, (j, h, key) in files.items()}
+    for k, (_, h, key) in files.items():
+        link[k].update(houou_slope(h, key, th))
+    yardstick = "mikiri"
     # the user's own Jade results, as a second reading of where they sit
     jade_rows, _ = cl.load(DATA / "jade.jsonl")
     mine = [r["place"] for r in jade_rows if r["name"] == cl.USER]
@@ -443,9 +491,10 @@ def main():
     you = {"games": len(mine), "mean_place": round(float(np.mean(mine)), 3),
            "a_from_results": round(s3 - float(np.mean(mine)), 4),
            "a_from_results_se": round(float(np.std(mine, ddof=1) / np.sqrt(len(mine))), 4),
+           "a_from_mikiri": link["mikiri"]["you_a"], "a_from_mikiri_se": link["mikiri"]["you_a_se"],
            "a_from_mortal": link["policy"]["you_a"], "a_from_mortal_se": link["policy"]["you_a_se"],
            "a_from_mortal_s42": link["s42"]["you_a"]}
-    base = link["policy"]
+    base = link[yardstick]
     ladder = {}
     for d in DANS:
         own = th["dans"][d]
@@ -453,6 +502,7 @@ def main():
         ladder[d] = {"a": round(base["field_a"] + own["vs_field"], 4), "se_own": own["se"],
                      "a_fit": round(base["field_a"] + fitted["vs_field"], 4), "se_fit": fitted["se"],
                      "se_link": base["field_a_se"], "seats": own["seats"],
+                     "a_policy_link": round(link["policy"]["field_a"] + own["vs_field"], 4),
                      "a_s42_link": round(link["s42"]["field_a"] + own["vs_field"], 4)}
     # what it takes to pass each dan in the Houou room, with the finishing-share slopes measured in that room
     slopes = th["share_slopes"]
@@ -462,6 +512,7 @@ def main():
         th["to_pass"][d] = {"gap": round(gap, 4), "mean_place_needed": round(2.5 - gap, 3),
                             "vs_field": round(th["opponents_vs_field"][d] + gap, 4),
                             "a": round(base["field_a"] + th["opponents_vs_field"][d] + gap, 4),
+                            "a_policy_link": round(link["policy"]["field_a"] + th["opponents_vs_field"][d] + gap, 4),
                             "a_s42_link": round(link["s42"]["field_a"] + th["opponents_vs_field"][d] + gap, 4),
                             "se_link": base["field_a_se"]}
     p_ms, p_th = ms["to_pass"], th["to_pass"]
@@ -477,7 +528,8 @@ def main():
         "note": "a band is the strength that gains points at the rank below and not at this rank",
     }
     lj = luckyj(base, slopes)
-    out = {"unit": "places a game against three average Jade-room Saint 3s (positive is better)", "bands": bands, "you": you,
+    out = {"unit": "places a game against three average Jade-room Saint 3s (positive is better)",
+           "yardstick": yardstick, "bands": bands, "you": you,
            "luckyj": lj,
            "mahjong_soul": ms, "houou": th, "link": link, "tenhou_on_the_scale": ladder}
     out_path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
