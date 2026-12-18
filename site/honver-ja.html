@@ -919,7 +919,8 @@
             <p class="chapter-kicker">第17章 &#183; 最近の対局 &#183; 9月29日追加</p>
             <p class="guide-new-tag">New</p>
             <h3>安全牌の残し方は正しい。早いリーチに気をつける</h3>
-            <p>9月24日以降の29半荘で、アガリが増えて失点が減った。局の序盤の安全牌の残し方はAIと同じで、序盤の放銃は、まだ誰の手にも安全牌がほとんどないうちにかかったリーチによるものだった。</p>
+            <p class="guide-rebuilt" id="mikiri-early-safe-tiles"><b>Mikiriで作り直した（12月18日）。</b>Mikiriは役牌をあなたより早く切り、LuckyJと同じなので、字牌の順番は単なるスタイルとは言えなくなった。9月28日の10回の放銃のうち、Mikiriが別の牌を切るのは4回である。浮き牌と現物の集計は評価AIを使っておらず、そのまま成り立つ。</p>
+            <p>9月24日以降の29半荘で、アガリが増えて失点が減った。<mark id="fix-17-mikiri-1" class="guide-changed">局の序盤の安全牌の残し方は、字牌の順番を除いてLuckyJと同じで、序盤の放銃は、まだ誰の手にも安全牌がほとんどないうちにかかったリーチによるものだった。</mark></p>
             <div class="guide-data-scroll">
               <table class="guide-data">
                 <thead>
@@ -937,11 +938,11 @@
               </table>
             </div>
             <p>
-              9月28日の夜に打った直近の8半荘は、3位、1位、2位、2位、2位、1位、2位、1位で、段位ポイントは+683。80局で10回放銃し、普段より多いが、そのうち7回はMortalでも同じ牌を切る場面で、2回は自分のリーチ後だった。ミスは1回で、下の最初の例である。その夜のアガリは平均7,967点。29半荘を通すと、アガリの平均はまだLuckyJより約1,200点低い。第6章と第7章で扱った差である。</p>
+              9月28日の夜に打った直近の8半荘は、3位、1位、2位、2位、2位、1位、2位、1位で、段位ポイントは+683。80局で10回放銃し、普段より多い。<mark id="fix-17-mikiri-2" class="guide-changed">Mikiriが同じ牌を切るのはそのうち4回で、2回は自分のリーチ後だった。残りの4回は別の牌を切る。下の最初の例の東、4s、8m、2つ目の例の南である。</mark>その夜のアガリは平均7,967点。29半荘を通すと、アガリの平均はまだLuckyJより約1,200点低い。第6章と第7章で扱った差である。</p>
             <p>
               <b>浮き牌。</b>本編の戦術書の<a href="ja.html#safe-tile-timing">安全牌の時期の節</a>は、一つの選択を数えている。同じ種類の浮き牌が2枚あり、1枚はすでに相手の河にあるとき、どちらを先に切るか。123半荘を同じ方法で測ると、誰も攻めていない場面で、無筋の端牌を切って河に出ている方を残すのが71%で、同じ打牌数のLuckyJも71%。中張牌では無筋の方を切るのが39%で、LuckyJの48%とは誤差の範囲内である。リーチが来たときに持っている安全牌もLuckyJと変わらない。局の同じ時点で現物は平均1.84枚（LuckyJは1.90枚）、1枚もないのは17.8%（LuckyJは18.1%）。</p>
             <p>
-              <b>字牌。</b>ここではあなたとLuckyJの打ち方が分かれ、Mortalはあなたの側につく。客風が2枚のとき、LuckyJは1打目と2打目では河に出ている方を切り、3打目からはそちらを残す。あなたはどの時点でも、生きた方を切るのが半分弱である。生きた役牌（三元牌、自風、場風）と河に出ている客風が並んでいるとき、LuckyJは役牌を3打ほど残し、その後は役牌を先に切る。あなたはそれより1打ほど長く残す。同じ手番のMortalは、あなたと同じ打ち方をする。</p>
+              <b>字牌。</b><mark id="fix-17-mikiri-3" class="guide-changed">ここではあなたとLuckyJの打ち方が分かれる。</mark>客風が2枚のとき、LuckyJは1打目と2打目では河に出ている方を切り、3打目からはそちらを残す。あなたはどの時点でも、生きた方を切るのが半分弱である。生きた役牌（三元牌、自風、場風）と河に出ている客風が並んでいるとき、LuckyJは役牌を3打ほど残し、その後は役牌を先に切る。あなたはそれより1打ほど長く残す。<mark id="fix-17-mikiri-4" class="guide-changed">同じ手番のMikiriは、役牌をあなたより早く切る。</mark></p>
             <div class="guide-data-scroll">
               <table class="guide-data">
                 <thead>
@@ -950,23 +951,23 @@
                 <tbody>
                   <tr><td>LuckyJ</td><td>2%</td><td>11%</td><td>35%</td><td>60%</td><td>71%</td><td>72%</td></tr>
                   <tr><td>あなた</td><td>0%</td><td>3%</td><td class="gap">14%</td><td class="gap">35%</td><td>54%</td><td>66%</td></tr>
-                  <tr><td>Mortal（あなたの手番で）</td><td>5%</td><td>10%</td><td>15%</td><td>20%</td><td>32%</td><td>36%</td></tr>
+                  <tr><td>Mikiri（あなたの手番で）</td><td>13%</td><td>30%</td><td>42%</td><td>45%</td><td>71%</td><td>52%</td></tr>
                 </tbody>
               </table>
             </div>
-            <p>この203回の手番全体で、役牌を切ったのはあなたが14%、Mortalが13%、同じ場面のLuckyJが25%。客風2枚では、Mortalが生きた方を切った頻度はあなたとほぼ同じだった。強いAI同士で意見が分かれるのだから、字牌の順番は失点につながる癖ではなく、選べるスタイルである。</p>
+            <p>この203回の手番全体で、役牌を切ったのはあなたが14%、Mikiriが31%、同じ場面のLuckyJが25%。<mark id="fix-17-mikiri-5" class="guide-changed">客風2枚では、Mikiriが生きた方を切ったのは1打目と2打目で41%、3打目から52%で、あなたの44%と46%に近く、LuckyJとは離れている。役牌では強いAI2つが一致してあなたが外れているので、その順番は詰めるべき差であり、客風は選べるスタイルのままである。</mark></p>
             <p>
-              <b>早いリーチ。</b>リーチ者の4打目までにかかったリーチでは、現物が1枚もない場面が43%あり、LuckyJも同じである。そこで問題になるのは、どの生牌を切るかである。LuckyJが自分の6打目までに受けたリーチに対して、他に1枚も見えていない生きた字牌を切ると100回あたり3.8回放銃し、1枚見えている字牌なら1.1回だった。<a href="replay.html?g=260929-8e871836-9167-4ae8-863f-02e3f70620f5&amp;r=East+1-0&amp;t=4" target="_blank" rel="noopener" data-you="E">9月28日21:54の半荘、東1局</a>では、上家が3打目でリーチし、あなたは3シャンテンから、1枚も出ていない場風の東を切った。上家は東を対子で持ち、それが待ちになっていた。Mortalは上家の1打目の筋になる7sを67%で切り、東は1%だった。<a href="replay.html?g=260929-68b62fbc-a679-4763-986c-cc4fbcccd6bc&amp;r=East+2-0&amp;t=4" target="_blank"
-              rel="noopener" data-you="S">18:16の半荘、東2局</a>では、対面の対子に当たった南は、Mortal自身の第一候補だった。</p>
+              <b>早いリーチ。</b>リーチ者の4打目までにかかったリーチでは、現物が1枚もない場面が43%あり、LuckyJも同じである。そこで問題になるのは、どの生牌を切るかである。LuckyJが自分の6打目までに受けたリーチに対して、他に1枚も見えていない生きた字牌を切ると100回あたり3.8回放銃し、1枚見えている字牌なら1.1回だった。<a href="replay.html?g=260929-8e871836-9167-4ae8-863f-02e3f70620f5&amp;r=East+1-0&amp;t=4" target="_blank" rel="noopener" data-you="E">9月28日21:54の半荘、東1局</a>では、上家が3打目でリーチし、あなたは3シャンテンから、1枚も出ていない場風の東を切った。上家は東を対子で持ち、それが待ちになっていた。Mikiriは上家の1打目の筋になる7sを70%で切り、東は1%未満だった。<a href="replay.html?g=260929-68b62fbc-a679-4763-986c-cc4fbcccd6bc&amp;r=East+2-0&amp;t=4" target="_blank"
+              rel="noopener" data-you="S">18:16の半荘、東2局</a>では、<mark id="fix-17-mikiri-6" class="guide-changed">対面の対子に当たった南は、Mikiriが切らない牌だった。Mikiriは9pを98%で切り、南は2%だった。9pは自分の手に3枚、チーした面子に1枚で4枚すべてが見えており、誰も持てない牌である。</mark></p>
             <div class="rule">
               <strong>ルール</strong> 浮き牌の残し方は今のままでよい。無筋の端牌や中張牌を先に切り、河に出ている方を残す。現物ができる前にリーチが来て、切れる牌にほかの差がほとんどないときは、1枚も見えていない字牌より先に、リーチ者の捨て牌の筋か、1枚見えている字牌を切る。</div>
             <div class="exception">
-              <strong>例外</strong> 字牌の順番はスタイルの問題である。<mark id="fix-17-honors"
-              class="guide-changed">LuckyJの順番に合わせるなら、1打目と2打目では河に出ている客風を切る。3打目では、生きた客風があればそれを切り、なければ河に出ている客風をまだ切って、役牌はもう1巡残す。4打目からは、生きた字牌を2枚とも河に出ている客風より先に切り、河に出ている客風の方を残す。</mark>Mortalは、あなたと同じく役牌を長く残す。</div>
+              <strong>例外</strong> <mark id="fix-17-mikiri-7" class="guide-changed">字牌の順番は選んでよいが、役牌についてはMikiriとLuckyJが一致していて、今のあなたより早く切る。</mark><mark id="fix-17-honors"
+              class="guide-changed">LuckyJの順番に合わせるなら、1打目と2打目では河に出ている客風を切る。3打目では、生きた客風があればそれを切り、なければ河に出ている客風をまだ切って、役牌はもう1巡残す。4打目からは、生きた字牌を2枚とも河に出ている客風より先に切り、河に出ている客風の方を残す。</mark><mark id="fix-17-mikiri-8" class="guide-changed">Mikiriは役牌を1打目からあなたより早く切り、客風2枚のときはあなたの順番に近い。</mark></div>
             <p class="evidence-note">
               <b>根拠</b> 1月以降のあなたの123半荘と、LuckyJの1,255半荘。浮き牌の選択は、本編の節と同じく、子の局で、自分のリーチ前、リーチ者も2副露の相手もいない場面で測った。同じコードをLuckyJの対局に走らせると、その節の数字がそのまま再現される。各打牌数でのLuckyJの割合は、その節と同じ方法で当てはめたロジスティック曲線で、あなたの割合はそれと1打ずつ比べている。端牌：80回の選択のうち57回で無筋の方を切った（同じ打牌数のLuckyJは71.3%）。中張牌：71回中28回（48.2%）。客風2枚：1打目と2打目で32回中14回（23.2%）、3打目以降で13回中6回（67.9%）。生きた役牌と河に出ている客風：203回中29回（25.3%、標準誤差の約4.5倍の差）。<mark id="fix-17-honor-evidence"
               class="guide-changed">誰も攻めていない場面で、持っていた浮きの字牌の組み合わせ別に見たLuckyJの順番：3打目で生きた客風が先に出たのは、河に出ている客風との組で59%（22回）、生きた役牌との組で79%（327回）、3枚すべてがあるとき55%（33回）。生きた役牌との組で河に出ている客風が先に出たのは、3打目で63%（285回）、4打目で40%（225回）。</mark>
-              Mortalの割合は、このサイトのリプレイで、2枚のうち生きた方に置いた重みである。客風は46%と39%、役牌は13%。自分がテンパイしていない間にかかったリーチ：あなたは490回、LuckyJは同じリーチ者の打牌数で6,668回。リーチ者の4打目までのリーチで現物なしは42.9%（LuckyJは42.6%）。LuckyJ自身の6打目までに受けた1人のリーチに対する打牌：1枚も見えていない生きた字牌が105回、1枚見えている字牌が180回。冒頭の表は、あなたの995局と300局、特上卓1,079半荘でのLuckyJの11,272局を数えている。</p>
+              Mikiriの割合は、このサイトのリプレイで、2枚のうち生きた方に置いた重みである。客風は41%と52%、役牌は31%（203回のうち、Mikiriの候補にどちらの牌も入っていなかった1回は除く）。自分がテンパイしていない間にかかったリーチ：あなたは490回、LuckyJは同じリーチ者の打牌数で6,668回。リーチ者の4打目までのリーチで現物なしは42.9%（LuckyJは42.6%）。LuckyJ自身の6打目までに受けた1人のリーチに対する打牌：1枚も見えていない生きた字牌が105回、1枚見えている字牌が180回。冒頭の表は、あなたの995局と300局、特上卓1,079半荘でのLuckyJの11,272局を数えている。</p>
             <div data-guide-examples="early-safe-tiles"></div>
           </div>
           <nav class="chapter-next" aria-label="次の章"><a href="#caller-grid"><span class="chapter-next-label">次の章 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span class="chapter-next-title"><i>18</i>どの副露者も1枚の表で読む</span></a></nav>
@@ -1111,6 +1112,7 @@
             <p class="chapter-kicker">第20章 &#183; 副露者を読む &#183; 9月29日追加</p>
             <p class="guide-new-tag">New</p>
             <h3>リーチには手を崩してオリ、副露者にはまず崩さない</h3>
+            <p class="guide-rebuilt" id="mikiri-break-folds"><b>Mikiriで作り直した（12月18日）。</b>結論はそのまま成り立つ。静かなマスであなたが手を崩した巡目でも、Mikiriはほとんどの場合手を残し、安全牌に置く重みはMortalより少し大きいだけである。変わったのは3つの巡目の1つ目で、Mikiriはあなたと同じ牌を切る。</p>
             <p>この章では、LuckyJがいつシャンテン数を戻してオリるのかを測る。山から引いた安全牌をそのままツモ切るのはタダなので、ここでは数えない。<mark id="fix-20-answer" class="guide-changed">短い答えはこうである。LuckyJはリーチにはシャンテン数を捨ててオリるが、副露者にはほとんど捨てない。どの安全牌を切っても手が1シャンテン遠くなる場面で、リーチ1人に対しては、テンパイに届く手で18%、1シャンテンで53%、2シャンテン以上で80%、安全牌を切った。副露者1人に対しては、同じ場面でそれぞれ3%、5%、4%だった。</mark>副露者に対して崩す頻度は、<a href="#caller-grid">第18章</a>のマスの値と、手の打点で決まる。</p>
             <p><b>言葉。</b><mark id="fix-20-words" class="guide-changed">手を崩すとは、このツモで届く最良の手より1シャンテン遠くなる安全牌を切ることである。基準はその最良の手である。最良の手に届く安全牌を切るのはタダのオリで、手に何も足さない安全牌のツモをそのままツモ切るのもその一つなので、数えない。手が届かなくなる形は2つある。安全牌を切るとツモの前の手から戻ってしまう場合と、ツモで一歩進めるのに、その一歩を取れるのが生牌だけで、安全牌を切るとその一歩を見送る場合である。どちらも同じ選択で、生牌なら最良の手になり、安全牌なら1シャンテン遠くなる。</mark>安全牌とは、すべての副露者、またはリーチ者に対して、現物、筋、2枚見えの字牌であるもの。脅威に向き合う巡目は、このツモで届く最良の手ごとに、次の3種類に分かれる。</p>
             <ul class="guide-list">
@@ -1600,27 +1602,27 @@
             </div>
             <p><mark id="fix-20-value" class="guide-changed">マスの値をそろえると、鳴きにドラを3枚見せた副露者は、LuckyJが1シャンテンを崩すオッズを3.5倍にし、親の副露者は6割ほど上げた。LuckyJ自身の手のドラは、1枚ごとにオッズを4分の1ほど下げた。</mark>高い副露者にはオリ、自分の手に価値があれば残す。</p>
             <p><mark id="fix-20-forms" class="guide-changed"><b>2つの形。</b>この選択の中で、LuckyJは戻るより一歩を見送る方をよく選ぶ。テンパイに届く手で安全牌を切ったのは、副露者1人に対して一歩を見送る場面の10%、戻る場面の1%、リーチ1人に対しては31%と14%だった。戻る場面で押すのは引いたばかりの生牌で、一歩を見送る場面で押すのは手に持っていた生牌である。</mark></p>
-            <p><mark id="fix-20-yours" class="guide-changed"><b>あなたの対局。</b>副露者に対して、あなたはLuckyJより少し多く手を崩していて、多い分は静かなマスにある。同じ種類の巡目で、1シャンテンに届く手では33回崩し、LuckyJの曲線の予測は26回。2シャンテン以上では23回で、予測は17回。テンパイに届く手では4回で、予測は7回。マスの値40%未満で1シャンテン以上に届く手では24回崩し、曲線の予測は12回。MortalもLuckyJと同じ見方である。あなたのこうした巡目のうちマスの値40%未満では、Mortalは安全牌に2〜4%の重みしか置かず、40%以上では1シャンテンで10%、2シャンテン以上で15%だった。リーチに対しては、テンパイに届く手をあなたはLuckyJより多く崩していて、148巡中28%に対してLuckyJは18%で、標準誤差の3倍ほどの差がある。</mark></p>
+            <p><mark id="fix-20-yours" class="guide-changed"><b>あなたの対局。</b>副露者に対して、あなたはLuckyJより少し多く手を崩していて、多い分は静かなマスにある。同じ種類の巡目で、1シャンテンに届く手では33回崩し、LuckyJの曲線の予測は26回。2シャンテン以上では23回で、予測は17回。テンパイに届く手では4回で、予測は7回。マスの値40%未満で1シャンテン以上に届く手では24回崩し、曲線の予測は12回。MikiriもLuckyJと同じ見方である。あなたのこうした巡目のうちマスの値40%未満では、Mikiriは安全牌に4〜7%の重みしか置かず、40%以上では1シャンテンで15%、2シャンテン以上で23%だった。リーチに対しては、テンパイに届く手をあなたはLuckyJより多く崩していて、148巡中28%に対してLuckyJは18%で、標準誤差の3倍ほどの差がある。</mark></p>
             <p><b>あなたの3つの巡目。</b>どれも、どの安全牌を切っても1シャンテンが2シャンテンに戻る場面である。</p>
             <div class="guide-data-scroll">
               <table class="guide-data is-text is-turns">
                 <thead>
-                  <tr><th>あなたの巡目</th><th>副露者</th><th>マスの値</th><th>あなたの打牌</th><th>Mortal</th></tr>
+                  <tr><th>あなたの巡目</th><th>副露者</th><th>マスの値</th><th>あなたの打牌</th><th>Mikiri</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>9月26日、東2局、13巡目</td><td>上家、親、[[C]]のポン1つ、13打目、最後は手出し</td><td>35%</td><td>[[1s]]、筋</td><td>[[3m]]か、引いた[[8s]]。どちらも生牌で99.8%</td></tr>
-                  <tr><td>9月27日、東2局、8巡目</td><td>上家、[[E]]のポンを含む3副露、8打目、最後の1枚がツモ切り</td><td>78%</td><td>[[S]]、現物</td><td>[[6s]]、生牌、98.7%</td></tr>
-                  <tr><td>9月27日、東2局、11巡目</td><td>上家、親、[[C]]のポン。下家、チー1つ、ツモ切りが5回続く</td><td>60%</td><td>[[N]]、2人に現物</td><td>[[N]]、99.3%</td></tr>
+                  <tr><td>9月26日、東2局、13巡目</td><td>上家、親、[[C]]のポン1つ、13打目、最後は手出し</td><td>35%</td><td>[[1s]]、筋</td><td>[[1s]]、筋、65%。[[2s]]、32%</td></tr>
+                  <tr><td>9月27日、東2局、8巡目</td><td>上家、[[E]]のポンを含む3副露、8打目、最後の1枚がツモ切り</td><td>78%</td><td>[[S]]、現物</td><td>[[6s]]、生牌、100%</td></tr>
+                  <tr><td>9月27日、東2局、11巡目</td><td>上家、親、[[C]]のポン。下家、チー1つ、ツモ切りが5回続く</td><td>60%</td><td>[[N]]、2人に現物</td><td>[[N]]、99.9%</td></tr>
                 </tbody>
               </table>
             </div>
-            <p>1つ目の副露者は静かで、まだテンパイしていなかった。<mark id="fix-20-turns" class="guide-changed">LuckyJの曲線では、ここで1シャンテンを崩すのは5%ほど。</mark>2つ目は派手に見えたが、あなたは赤5を2枚持っていて、Mortalは手を残した。副露者は対面から2,000点をアガった。3つ目は崩す場面である。副露者が2人で、1人は親、2人ともテンパイで、あなたが引いたばかりの[[S]]はドラで、下家の当たり牌の一つだった。牌譜は<a href="replay.html?g=260927-33c90769-b176-4d84-887e-a0570b689191&amp;r=East+2-0&amp;t=13" target="_blank" rel="noopener" data-you="1s">9月26日の13巡目</a>、<a href="replay.html?g=260928-90620418-4aff-43d9-8a70-412f6bbf34ad&amp;r=East+2-0&amp;t=8" target="_blank" rel="noopener" data-you="S">9月27日の8巡目</a>、<a href="replay.html?g=260928-697dfc0f-74a7-44d8-bb1e-5d697db36b62&amp;r=East+2-0&amp;t=11" target="_blank" rel="noopener" data-you="N">同じ日の11巡目</a>から開ける。</p>
+            <p>1つ目の副露者は静かで、まだテンパイしていなかった。<mark id="fix-20-turns" class="guide-changed">LuckyJの曲線では、ここで1シャンテンを崩すのは5%ほど。</mark><mark id="fix-20-mikiri-1" class="guide-changed">Mikiriも[[1s]]を65%で切るので、この巡目ではあなたと同じく手を崩し、LuckyJの曲線ならそうしない。</mark>2つ目は派手に見えたが、あなたは赤5を2枚持っていて、Mikiriは手を残した。副露者は対面から2,000点をアガった。3つ目は崩す場面である。副露者が2人で、1人は親、2人ともテンパイで、あなたが引いたばかりの[[S]]はドラで、下家の当たり牌の一つだった。牌譜は<a href="replay.html?g=260927-33c90769-b176-4d84-887e-a0570b689191&amp;r=East+2-0&amp;t=13" target="_blank" rel="noopener" data-you="1s">9月26日の13巡目</a>、<a href="replay.html?g=260928-90620418-4aff-43d9-8a70-412f6bbf34ad&amp;r=East+2-0&amp;t=8" target="_blank" rel="noopener" data-you="S">9月27日の8巡目</a>、<a href="replay.html?g=260928-697dfc0f-74a7-44d8-bb1e-5d697db36b62&amp;r=East+2-0&amp;t=11" target="_blank" rel="noopener" data-you="N">同じ日の11巡目</a>から開ける。</p>
             <div class="rule">
               <strong>ルール</strong> <mark id="fix-20-rule" class="guide-changed">どの安全牌を切っても、このツモで届く最良の手より1シャンテン遠くなるなら、副露者に対しては手を残し、最良の手に届く生牌を切る。</mark>テンパイに届く手は副露者のために崩さない。1シャンテン以上では、マスの値が半分を超え、副露者が高そうで（親、または鳴きにドラ）、自分の手が安いときだけ崩す。リーチに対しては逆で、1シャンテンに届く手は半分ほど崩し、2シャンテン以上なら崩す。</div>
             <div class="exception">
               <strong>例外</strong> 局の終わり。残りのツモが少ないほど1シャンテンの価値は下がり、<mark id="fix-20-exception" class="guide-changed">同じマスの値でも、LuckyJが1シャンテンを崩すオッズは自分の10巡の間に5倍ほどになった。</mark></div>
             <p class="evidence-note">
-              <b>根拠</b> LuckyJの特上卓1,079半荘と、1月以降のあなたの123半荘のツモ番を、同じコードで読んだ。鳴きで始まる巡目は含めない。副露者に対しては誰もリーチしていない場面。<mark id="fix-20-evidence" class="guide-changed">どの安全牌も最良の手に1シャンテン届かなかった巡目は、副露者1人と2人以上に対して、テンパイに届く手で1,300と544、1シャンテンで2,545と956、2シャンテン以上で1,643と444。リーチ1人に対しては1,310、1,583、672。図の曲線はマスの値に対するロジスティック曲線で、値1%ごとに1点とし、マスの値の2パーセンタイルから98パーセンタイルの範囲で、副露者がすべて表に載る1,797、3,457、2,057の巡目に当てはめた。打点の効果は手ごとの1本のロジスティック回帰で、マスの値、LuckyJ自身の巡目、鳴きにドラが3枚以上ある副露者、親の副露者、LuckyJのドラ、LuckyJが親かどうかを入れた。1シャンテンに届く手では対数オッズが、副露者のドラで+1.28 &#177; 0.26、親の副露者で+0.49 &#177; 0.17、LuckyJの手のドラ1枚ごとに&#8722;0.26 &#177; 0.09、10巡ごとに+1.61 &#177; 0.29動いた。Mortalの重みは、このサイトのあなたの牌譜から864巡で取った。この基準は、第18章の説明文が「安全牌を切るとシャンテン数が落ちる」場面を数えるときと同じである。</mark></p>
+              <b>根拠</b> LuckyJの特上卓1,079半荘と、1月以降のあなたの123半荘のツモ番を、同じコードで読んだ。鳴きで始まる巡目は含めない。副露者に対しては誰もリーチしていない場面。<mark id="fix-20-evidence" class="guide-changed">どの安全牌も最良の手に1シャンテン届かなかった巡目は、副露者1人と2人以上に対して、テンパイに届く手で1,300と544、1シャンテンで2,545と956、2シャンテン以上で1,643と444。リーチ1人に対しては1,310、1,583、672。図の曲線はマスの値に対するロジスティック曲線で、値1%ごとに1点とし、マスの値の2パーセンタイルから98パーセンタイルの範囲で、副露者がすべて表に載る1,797、3,457、2,057の巡目に当てはめた。打点の効果は手ごとの1本のロジスティック回帰で、マスの値、LuckyJ自身の巡目、鳴きにドラが3枚以上ある副露者、親の副露者、LuckyJのドラ、LuckyJが親かどうかを入れた。1シャンテンに届く手では対数オッズが、副露者のドラで+1.28 &#177; 0.26、親の副露者で+0.49 &#177; 0.17、LuckyJの手のドラ1枚ごとに&#8722;0.26 &#177; 0.09、10巡ごとに+1.61 &#177; 0.29動いた。Mikiriの重みは、このサイトのあなたの牌譜から862巡で取った。この基準は、第18章の説明文が「安全牌を切るとシャンテン数が落ちる」場面を数えるときと同じである。</mark></p>
           </div>
           <nav class="chapter-next" aria-label="次の章"><a href="#quiet-breaks"><span class="chapter-next-label">次の章 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span class="chapter-next-title"><i>21</i>副露者の一段目には手を崩さない</span></a></nav>
         </section>
@@ -1630,6 +1632,7 @@
             <p class="chapter-kicker">第21章 &#183; 副露者を読む &#183; 9月29日追加</p>
             <p class="guide-new-tag">New</p>
             <h3>副露者の一段目には手を崩さない</h3>
+            <p class="guide-rebuilt" id="mikiri-quiet-breaks"><b>Mikiriで作り直した（12月18日）。</b>結論は新しい数字のまま成り立つ。Mikiriはあなたの一段目の巡目をMortalと同じくLuckyJのように打ち、12巡目以降の6回の崩しのうち、Mortalが3回支持したところを4回支持する。3つの巡目ではMikiriは前と同じく手を残し、1つ目だけ切る牌が違う。</p>
             <p>静かなマス、つまり副露者がアガれる確率が40%に満たない場面で、なぜLuckyJより多く手を崩すのかを見る。<a href="#break-folds">第20章</a>では、そこであなたは24回崩し、LuckyJの曲線の予測は12回だった。多い分のほとんどは9月20日以降、あなたの対局の検討を始めた週からの対局で、しかも多くは副露者がまだ一段目にいる間に起きている。9月20日より前は、静かなマスではLuckyJと同じように崩していた。</p>
             <div class="guide-data-scroll">
               <table class="guide-data">
@@ -1646,28 +1649,28 @@
             </div>
             <p><b>一段目。</b>最初の6打の間の副露者は、テンパイしていることが少ない。1副露なら、何を切っていてもアガれる割合は12%以下である（<a href="#caller-grid">第18章</a>）。LuckyJがこの副露者のために手を崩すのは1.1%。9月20日以降のあなたは5.4%で崩している。一段目で崩した12回のうち7回は2副露に対してで、<a href="#fold-later">第16章</a>で守備を始めるのが早すぎると分かった場面である。同じ癖が、今は1副露に対しても出ている。</p>
             <p><b>字牌のせいではない。</b>持っている字牌とは関係がない。一段目で、生きた字牌を切れば手が保てたときは、あなたが3.8%で崩し、LuckyJは0.8%。そうでないときは4.1%と1.5%だった。字牌を切れば手が保てる場面で手を残したときに字牌を切った割合は、あなたが51%、LuckyJが55%である。</p>
-            <p><b>代わりに切る牌。</b>たいていは副露者の現物で、一段目で崩した12回のうち9回だった。Mortalはこうした巡目をLuckyJと同じように打つ。一段目の309巡全体で、Mortalが安全牌に置いた重みは2%で、あなたが崩した12巡のうち8巡では10%未満だった。現物はなくならない。副露者が近づいたときにも安全で、使って得をするのはそのときである。</p>
-            <p><b>一段目の後。</b>差は小さく、一部は問題ない。6回は自分の12巡目以降で、LuckyJの割合での予測は3回。そのうち3回はMortalも崩している。残りのツモが少なければ1シャンテンの価値は小さい。第20章の例外のとおりである。</p>
+            <p><b>代わりに切る牌。</b>たいていは副露者の現物で、一段目で崩した12回のうち9回だった。Mikiriはこうした巡目をLuckyJと同じように打つ。一段目の309巡全体で、Mikiriが安全牌に置いた重みは2%で、あなたが崩した12巡のうち8巡では10%未満だった。現物はなくならない。副露者が近づいたときにも安全で、使って得をするのはそのときである。</p>
+            <p><b>一段目の後。</b>差は小さく、一部は問題ない。6回は自分の12巡目以降で、LuckyJの割合での予測は3回。そのうち4回はMikiriも崩している。残りのツモが少なければ1シャンテンの価値は小さい。第20章の例外のとおりである。</p>
             <p><b>9月27日の3つの巡目。</b>どの副露者も2副露で、一段目にいて、まだテンパイしていなかった。</p>
             <div class="guide-data-scroll">
               <table class="guide-data is-text is-turns">
                 <thead>
-                  <tr><th>あなたの巡目</th><th>副露者</th><th>マスの値</th><th>あなたの打牌</th><th>Mortal</th></tr>
+                  <tr><th>あなたの巡目</th><th>副露者</th><th>マスの値</th><th>あなたの打牌</th><th>Mikiri</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>南4局1本場、3巡目</td><td>下家、[[8m]]と[[1s]]のポン、4打目</td><td>14%</td><td>[[1s]]</td><td>[[E]]、90%</td></tr>
-                  <tr><td>南2局1本場、5巡目</td><td>上家、[[8p]]と[[F]]のポン、5打目</td><td>21%</td><td>[[2s]]、現物</td><td>[[6m]]、65%</td></tr>
-                  <tr><td>東2局、6巡目</td><td>対面、[[S]]のポンとチー1つ、5打目</td><td>21%</td><td>[[F]]、対子から</td><td>[[3s]]か[[1p]]</td></tr>
+                  <tr><td>南4局1本場、3巡目</td><td>下家、[[8m]]と[[1s]]のポン、4打目</td><td>14%</td><td>[[1s]]</td><td>[[P]]、47%。[[C]]、38%</td></tr>
+                  <tr><td>南2局1本場、5巡目</td><td>上家、[[8p]]と[[F]]のポン、5打目</td><td>21%</td><td>[[2s]]、現物</td><td>[[6m]]、94%</td></tr>
+                  <tr><td>東2局、6巡目</td><td>対面、[[S]]のポンとチー1つ、5打目</td><td>21%</td><td>[[F]]、対子から</td><td>[[3s]]、75%</td></tr>
                 </tbody>
               </table>
             </div>
-            <p>1つ目では孤立した字牌を3枚持ったまま、[[2s]]の隣の[[1s]]を切り、[[4m]]のツモで進めるはずの一歩を見送った。Mortalは[[E]]を切る。2つ目ではあなたは9,700点リードしていて、まだテンパイしていない副露者を避けて現物の[[2s]]を切った。3つ目では、残り2枚が見えていて安全な[[F]]の対子を崩したが、Mortalはこの対子を残す。牌譜は<a href="replay.html?g=260927-d8570927-994f-4a15-aba1-054159a4045c&amp;r=South+4-1&amp;t=3" target="_blank" rel="noopener" data-you="1s">南4局の3巡目</a>、<a href="replay.html?g=260928-e154b24e-d5df-41e7-86d9-623a25e9b56a&amp;r=South+2-1&amp;t=5" target="_blank" rel="noopener" data-you="2s">南2局の5巡目</a>、<a href="replay.html?g=260928-00109693-c795-432b-b185-6924030f75ea&amp;r=East+2-0&amp;t=6" target="_blank" rel="noopener" data-you="F">東2局の6巡目</a>から開ける。</p>
+            <p>1つ目では孤立した字牌を3枚持ったまま、[[2s]]の隣の[[1s]]を切り、[[4m]]のツモで進めるはずの一歩を見送った。Mikiriは孤立した字牌の[[P]]か[[C]]を切る。2つ目ではあなたは9,700点リードしていて、まだテンパイしていない副露者を避けて現物の[[2s]]を切った。3つ目では、残り2枚が見えていて安全な[[F]]の対子を崩したが、Mikiriはこの対子を残す。牌譜は<a href="replay.html?g=260927-d8570927-994f-4a15-aba1-054159a4045c&amp;r=South+4-1&amp;t=3" target="_blank" rel="noopener" data-you="1s">南4局の3巡目</a>、<a href="replay.html?g=260928-e154b24e-d5df-41e7-86d9-623a25e9b56a&amp;r=South+2-1&amp;t=5" target="_blank" rel="noopener" data-you="2s">南2局の5巡目</a>、<a href="replay.html?g=260928-00109693-c795-432b-b185-6924030f75ea&amp;r=East+2-0&amp;t=6" target="_blank" rel="noopener" data-you="F">東2局の6巡目</a>から開ける。</p>
             <div class="rule">
               <strong>ルール</strong> 副露者が最初の6打の間は手を残す。生牌でもシャンテン数を保つ牌を切り、現物は後に取っておく。崩すのは第20章と同じく、マスの値が高く、副露者が高そうなときだけ。</div>
             <div class="exception">
               <strong>例外</strong> 最後のツモ。自分の12巡目以降は、アガりきれない1シャンテンの価値は小さく、安全牌のために崩すのが正しいことが多い。</div>
             <p class="evidence-note">
-              <b>根拠</b> 1月以降のあなたの123半荘のツモ番のうち、どの安全牌も最良の手に1シャンテン届かず、1シャンテン以上に届き、副露者のマスの値が40%未満だった巡目を、同じ場面のLuckyJの割合と比べた。LuckyJのこうした巡目は3,680回で、副露者が一段目のときが2,440回（崩したのは26回）、一段目の後が1,240回（63回）。副露者は6打目までが一段目で、副露者が2人ならどちらも一段目のとき。日付は各半荘の開始で分けた。Mortalの重みは、このサイトのあなたの牌譜から取った。スクリプトは第20章と同じ<code>mine_break_folds.py</code>である。</p>
+              <b>根拠</b> 1月以降のあなたの123半荘のツモ番のうち、どの安全牌も最良の手に1シャンテン届かず、1シャンテン以上に届き、副露者のマスの値が40%未満だった巡目を、同じ場面のLuckyJの割合と比べた。LuckyJのこうした巡目は3,680回で、副露者が一段目のときが2,440回（崩したのは26回）、一段目の後が1,240回（63回）。副露者は6打目までが一段目で、副露者が2人ならどちらも一段目のとき。日付は各半荘の開始で分けた。Mikiriの重みは、このサイトのあなたの牌譜から取った。スクリプトは第20章と同じ<code>mine_break_folds.py</code>である。</p>
           </div>
           <nav class="chapter-next" aria-label="次の章"><a href="#own-hand"><span class="chapter-next-label">次の章 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span class="chapter-next-title"><i>22</i>オリは場ではなく、自分の手で決める</span></a></nav>
         </section>
@@ -1678,22 +1681,23 @@
             <p class="chapter-kicker">第22章 &#183; オリの引き金 &#183; 9月29日追加</p>
             <p class="guide-new-tag">New</p>
             <h3>オリは場ではなく、自分の手で決める</h3>
-            <p>この章では、リーチに対する余分なオリが何に反応しているかを見る。牌譜から分かるのは、相手側の事情（相手の手の大きさと直前の放銃）に反応しているのか、自分側の事情（自分の手の価値と場）に反応しているのかである。2026年1月以降の123半荘では、相手の手の大きさも直前の放銃も、LuckyJほどにはあなたを動かしていない。動かしているのは場である。南1局からは、リーチに対するオリがMortalをさらに上回り、リーチの宣言はMortalを下回る。小さな影響もある。1シャンテンでは、ドラがLuckyJほどあなたを手に留めていない。</p>
-            <p><b>まず言葉。</b><i>損な巡目</i>は、<a href="#break-folds">第20章</a>で数えた巡目である。リーチ1人を相手にツモり、どの安全牌（現物、筋、2枚見えの字牌）を切っても、このツモで届く最良の手より1シャンテン遠くなる。そこで<i>オリる</i>とは、安全牌を切ることを指す。<i>Mortalの割合</i>は、同じ巡目でMortalが安全牌に置く重みで、サイトにあるあなたの牌譜から読む。<i>余分なオリ</i>は、Mortalの割合を超えたオリの数で、100巡目あたりで数える。LuckyJも同じ方法で、LuckyJ自身の巡目で測る。</p>
+            <p class="guide-rebuilt" id="mikiri-own-hand"><b>Mikiriで作り直した（12月18日）。</b>Mikiriを基準にすると、あなたのオリはMikiri自身のオリに近く、Mortalで出ていた大きな余分は消え、場もあなたのオリを動かさなくなった。残るのはドラに反応する部分で、場が出るのはリーチの宣言である。LuckyJの側は、特上卓1,079半荘のうち評価が終わった404半荘をMikiriで評価した結果である。</p>
+            <p>この章では、リーチに対する余分なオリが何に反応しているかを見る。牌譜から分かるのは、相手側の事情（相手の手の大きさと直前の放銃）に反応しているのか、自分側の事情（自分の手の価値と場）に反応しているのかである。2026年1月以降の123半荘では、<mark id="fix-22-mikiri-1" class="guide-changed">Mikiriはあなたとほぼ同じ頻度でオリるので、説明すべき余分はほとんどなく、どの分け方でもあなたのオリはLuckyJの型から標準誤差の2倍に届かない。場が出るのはリーチの宣言だけで、Mikiriに対するあなたの上乗せは東場の22ポイントから南場の10ポイントに下がり、LuckyJは下がらない。次に出るのはドラだが弱く、ドラ2枚以上の1シャンテンでは、あなたは63%オリ、LuckyJは46%オリる。</mark></p>
+            <p><b>まず言葉。</b><i>損な巡目</i>は、<a href="#break-folds">第20章</a>で数えた巡目である。リーチ1人を相手にツモり、どの安全牌（現物、筋、2枚見えの字牌）を切っても、このツモで届く最良の手より1シャンテン遠くなる。そこで<i>オリる</i>とは、安全牌を切ることを指す。<i>Mikiriの割合</i>は、同じ巡目でMikiriが安全牌に置く重みで、サイトにあるあなたの牌譜から読む。<i>余分なオリ</i>は、Mikiriの割合を超えたオリの数で、100巡目あたりで数える。LuckyJも同じ方法で、LuckyJ自身の巡目で測る。</p>
             <div class="guide-data-scroll">
               <table class="guide-data">
                 <thead>
                   <tr><th>リーチ1人に対する損な巡目</th><th>テンパイ</th><th>1シャンテン</th><th>2シャンテン以上</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>あなたがオリた</td><td>28.4%</td><td>64.7%</td><td>83.1%</td></tr>
-                  <tr><td>Mortal（あなたの巡目）</td><td>19.0%</td><td>58.1%</td><td>74.9%</td></tr>
-                  <tr><td>LuckyJがオリた</td><td>18.3%</td><td>53.4%</td><td>79.5%</td></tr>
-                  <tr><td>Mortal（LuckyJの巡目）</td><td>20.1%</td><td>57.7%</td><td>75.3%</td></tr>
+                  <tr><td>あなたがオリた</td><td>27.9%</td><td>64.5%</td><td>83.1%</td></tr>
+                  <tr><td>Mikiri（あなたの巡目）</td><td>30.0%</td><td>59.0%</td><td>80.9%</td></tr>
+                  <tr><td>LuckyJがオリた</td><td>17.7%</td><td>54.6%</td><td>82.1%</td></tr>
+                  <tr><td>Mikiri（LuckyJの巡目）</td><td>25.1%</td><td>60.3%</td><td>79.6%</td></tr>
                 </tbody>
               </table>
             </div>
-            <p>リーチに対して、あなたは損な巡目の54%でオリ、同じ巡目のMortalは46%である。100巡目あたり約8回の余分なオリで、テンパイからの距離によらず出ている。LuckyJは自分の巡目で、Mortalより2回少なくオリる。副露者に対しては差は小さく、7%対Mortalの5%で、<a href="#quiet-breaks">第21章</a>が扱っている。</p>
+            <p>リーチに対して、あなたは損な巡目の54%でオリ、同じ巡目のMikiriは52%である。100巡目あたり約2回の余分なオリである。<mark id="fix-22-mikiri-2" class="guide-changed">テンパイからの距離で余分は変わり、テンパイではMikiriより2回少なく、1シャンテンでは6回多く、2シャンテン以上では2回多くオリている。</mark>LuckyJは自分の巡目で、Mikiriより5回少なくオリる。副露者に対しては差は小さく、7%対Mikiriの7%で、<a href="#quiet-breaks">第21章</a>が扱っている。</p>
             <p><b>五つの分け方。</b>下の各パネルは、リーチに対する損な巡目を二通りに分け、それぞれでのあなたとLuckyJの余分なオリを示す。後の状況がLuckyJ以上にあなたをオリさせるなら、それがあなたのオリを動かす要因である。</p>
             <!-- fold-motives-figure -->
             <figure class="contrast-figure motive-figure" id="motive-figure" aria-labelledby="motive-figure-caption">
@@ -1702,40 +1706,40 @@
               <div class="contrast-panel">
                 <p class="contrast-panel-title">相手の手</p>
                 <p class="contrast-panel-sub">子のリーチ &#8594; 親のリーチ</p>
-                <div class="dumbbell is-you"><span class="dumbbell-who">あなた</span><span class="dumbbell-track"><span class="dumbbell-zero" style="left:36.4%"></span><span class="dumbbell-bar is-you" style="left:70.5%;width:9.5%"></span><span class="dumbbell-dot is-you" style="left:70.5%"></span><span class="dumbbell-dot is-you is-end" style="left:80.0%"></span></span><span class="dumbbell-change">+8 &#8594; +10</span></div>
-                <div class="dumbbell is-lj"><span class="dumbbell-who">LuckyJ</span><span class="dumbbell-track"><span class="dumbbell-zero" style="left:36.4%"></span><span class="dumbbell-bar is-lj" style="left:20.0%;width:26.8%"></span><span class="dumbbell-dot is-lj" style="left:20.0%"></span><span class="dumbbell-dot is-lj is-end" style="left:46.8%"></span></span><span class="dumbbell-change">&#8722;4 &#8594; +2</span></div>
+                <div class="dumbbell is-you"><span class="dumbbell-who">あなた</span><span class="dumbbell-track"><span class="dumbbell-zero" style="left:60.0%"></span><span class="dumbbell-bar is-you" style="left:59.5%;width:13.0%"></span><span class="dumbbell-dot is-you" style="left:72.5%"></span><span class="dumbbell-dot is-you is-end" style="left:59.5%"></span></span><span class="dumbbell-change">+3 &#8594; 0</span></div>
+                <div class="dumbbell is-lj"><span class="dumbbell-who">LuckyJ</span><span class="dumbbell-track"><span class="dumbbell-zero" style="left:60.0%"></span><span class="dumbbell-bar is-lj" style="left:34.5%;width:7.5%"></span><span class="dumbbell-dot is-lj" style="left:34.5%"></span><span class="dumbbell-dot is-lj is-end" style="left:42.0%"></span></span><span class="dumbbell-change">&#8722;5 &#8594; &#8722;4</span></div>
               </div>
               <div class="contrast-panel">
                 <p class="contrast-panel-title">直前の局</p>
                 <p class="contrast-panel-sub">放銃なし &#8594; 放銃あり</p>
-                <div class="dumbbell is-you"><span class="dumbbell-who">あなた</span><span class="dumbbell-track"><span class="dumbbell-zero" style="left:36.4%"></span><span class="dumbbell-bar is-you" style="left:69.1%;width:3.6%"></span><span class="dumbbell-dot is-you" style="left:72.7%"></span><span class="dumbbell-dot is-you is-end" style="left:69.1%"></span></span><span class="dumbbell-change">+8 &#8594; +7</span></div>
-                <div class="dumbbell is-lj"><span class="dumbbell-who">LuckyJ</span><span class="dumbbell-track"><span class="dumbbell-zero" style="left:36.4%"></span><span class="dumbbell-bar is-lj" style="left:26.4%;width:21.8%"></span><span class="dumbbell-dot is-lj" style="left:26.4%"></span><span class="dumbbell-dot is-lj is-end" style="left:48.2%"></span></span><span class="dumbbell-change">&#8722;2 &#8594; +3</span></div>
+                <div class="dumbbell is-you"><span class="dumbbell-who">あなた</span><span class="dumbbell-track"><span class="dumbbell-zero" style="left:60.0%"></span><span class="dumbbell-bar is-you" style="left:69.5%;width:2.0%"></span><span class="dumbbell-dot is-you" style="left:69.5%"></span><span class="dumbbell-dot is-you is-end" style="left:71.5%"></span></span><span class="dumbbell-change">+2 &#8594; +2</span></div>
+                <div class="dumbbell is-lj"><span class="dumbbell-who">LuckyJ</span><span class="dumbbell-track"><span class="dumbbell-zero" style="left:60.0%"></span><span class="dumbbell-bar is-lj" style="left:35.0%;width:16.5%"></span><span class="dumbbell-dot is-lj" style="left:35.0%"></span><span class="dumbbell-dot is-lj is-end" style="left:51.5%"></span></span><span class="dumbbell-change">&#8722;5 &#8594; &#8722;2</span></div>
               </div>
               <div class="contrast-panel">
                 <p class="contrast-panel-title">場</p>
                 <p class="contrast-panel-sub">東場 &#8594; 南場</p>
-                <div class="dumbbell is-you"><span class="dumbbell-who">あなた</span><span class="dumbbell-track"><span class="dumbbell-zero" style="left:36.4%"></span><span class="dumbbell-bar is-you" style="left:59.5%;width:28.2%"></span><span class="dumbbell-dot is-you" style="left:59.5%"></span><span class="dumbbell-dot is-you is-end" style="left:87.7%"></span></span><span class="dumbbell-change">+5 &#8594; +11</span></div>
-                <div class="dumbbell is-lj"><span class="dumbbell-who">LuckyJ</span><span class="dumbbell-track"><span class="dumbbell-zero" style="left:36.4%"></span><span class="dumbbell-bar is-lj" style="left:18.2%;width:17.7%"></span><span class="dumbbell-dot is-lj" style="left:35.9%"></span><span class="dumbbell-dot is-lj is-end" style="left:18.2%"></span></span><span class="dumbbell-change">0 &#8594; &#8722;4</span></div>
+                <div class="dumbbell is-you"><span class="dumbbell-who">あなた</span><span class="dumbbell-track"><span class="dumbbell-zero" style="left:60.0%"></span><span class="dumbbell-bar is-you" style="left:68.0%;width:3.5%"></span><span class="dumbbell-dot is-you" style="left:71.5%"></span><span class="dumbbell-dot is-you is-end" style="left:68.0%"></span></span><span class="dumbbell-change">+2 &#8594; +2</span></div>
+                <div class="dumbbell is-lj"><span class="dumbbell-who">LuckyJ</span><span class="dumbbell-track"><span class="dumbbell-zero" style="left:60.0%"></span><span class="dumbbell-bar is-lj" style="left:36.5%;width:0.5%"></span><span class="dumbbell-dot is-lj" style="left:36.5%"></span><span class="dumbbell-dot is-lj is-end" style="left:37.0%"></span></span><span class="dumbbell-change">&#8722;5 &#8594; &#8722;5</span></div>
               </div>
               <div class="contrast-panel">
                 <p class="contrast-panel-title">自分のドラ</p>
                 <p class="contrast-panel-sub">なし &#8594; 2枚以上</p>
-                <div class="dumbbell is-you"><span class="dumbbell-who">あなた</span><span class="dumbbell-track"><span class="dumbbell-zero" style="left:36.4%"></span><span class="dumbbell-bar is-you" style="left:58.2%;width:28.6%"></span><span class="dumbbell-dot is-you" style="left:58.2%"></span><span class="dumbbell-dot is-you is-end" style="left:86.8%"></span></span><span class="dumbbell-change">+5 &#8594; +11</span></div>
-                <div class="dumbbell is-lj"><span class="dumbbell-who">LuckyJ</span><span class="dumbbell-track"><span class="dumbbell-zero" style="left:36.4%"></span><span class="dumbbell-bar is-lj" style="left:25.9%;width:4.1%"></span><span class="dumbbell-dot is-lj" style="left:30.0%"></span><span class="dumbbell-dot is-lj is-end" style="left:25.9%"></span></span><span class="dumbbell-change">&#8722;1 &#8594; &#8722;2</span></div>
+                <div class="dumbbell is-you"><span class="dumbbell-who">あなた</span><span class="dumbbell-track"><span class="dumbbell-zero" style="left:60.0%"></span><span class="dumbbell-bar is-you" style="left:55.5%;width:20.5%"></span><span class="dumbbell-dot is-you" style="left:55.5%"></span><span class="dumbbell-dot is-you is-end" style="left:76.0%"></span></span><span class="dumbbell-change">&#8722;1 &#8594; +3</span></div>
+                <div class="dumbbell is-lj"><span class="dumbbell-who">LuckyJ</span><span class="dumbbell-track"><span class="dumbbell-zero" style="left:60.0%"></span><span class="dumbbell-bar is-lj" style="left:21.5%;width:25.0%"></span><span class="dumbbell-dot is-lj" style="left:46.5%"></span><span class="dumbbell-dot is-lj is-end" style="left:21.5%"></span></span><span class="dumbbell-change">&#8722;3 &#8594; &#8722;8</span></div>
               </div>
               <div class="contrast-panel">
                 <p class="contrast-panel-title">自分の席</p>
                 <p class="contrast-panel-sub">子 &#8594; 親</p>
-                <div class="dumbbell is-you"><span class="dumbbell-who">あなた</span><span class="dumbbell-track"><span class="dumbbell-zero" style="left:36.4%"></span><span class="dumbbell-bar is-you" style="left:72.3%;width:0.5%"></span><span class="dumbbell-dot is-you" style="left:72.3%"></span><span class="dumbbell-dot is-you is-end" style="left:72.7%"></span></span><span class="dumbbell-change">+8 &#8594; +8</span></div>
-                <div class="dumbbell is-lj"><span class="dumbbell-who">LuckyJ</span><span class="dumbbell-track"><span class="dumbbell-zero" style="left:36.4%"></span><span class="dumbbell-bar is-lj" style="left:10.5%;width:24.1%"></span><span class="dumbbell-dot is-lj" style="left:34.5%"></span><span class="dumbbell-dot is-lj is-end" style="left:10.5%"></span></span><span class="dumbbell-change">0 &#8594; &#8722;6</span></div>
+                <div class="dumbbell is-you"><span class="dumbbell-who">あなた</span><span class="dumbbell-track"><span class="dumbbell-zero" style="left:60.0%"></span><span class="dumbbell-bar is-you" style="left:65.0%;width:14.5%"></span><span class="dumbbell-dot is-you" style="left:65.0%"></span><span class="dumbbell-dot is-you is-end" style="left:79.5%"></span></span><span class="dumbbell-change">+1 &#8594; +4</span></div>
+                <div class="dumbbell is-lj"><span class="dumbbell-who">LuckyJ</span><span class="dumbbell-track"><span class="dumbbell-zero" style="left:60.0%"></span><span class="dumbbell-bar is-lj" style="left:27.0%;width:13.5%"></span><span class="dumbbell-dot is-lj" style="left:40.5%"></span><span class="dumbbell-dot is-lj is-end" style="left:27.0%"></span></span><span class="dumbbell-change">&#8722;4 &#8594; &#8722;7</span></div>
               </div>
               <div class="contrast-panel motive-read">
                 <p class="contrast-panel-title">読み方</p>
-                <p class="contrast-panel-sub">各行は、白抜きの点（前の状況）から塗りつぶした点（後の状況）へ動く。細い線は0で、同じ巡目のMortalと同じだけオリていることを表す。右ほど、Mortalより多くオリている。</p>
+                <p class="contrast-panel-sub">各行は、白抜きの点（前の状況）から塗りつぶした点（後の状況）へ動く。細い線は0で、同じ巡目のMikiriと同じだけオリていることを表す。右ほど、Mikiriより多くオリている。</p>
                 <p class="contrast-panel-key"><span class="key-open"></span>前の状況 <span class="key-filled"></span>後の状況</p>
               </div>
               </div>
-              <figcaption id="motive-figure-caption">余分なオリ：リーチ1人を相手にした損な巡目（どの安全牌を切っても、このツモで届く最良の手より1シャンテン遠くなる巡目）で、同じ巡目のMortalより何回多く安全牌を切ったか（100巡目あたり）。あなたは2026年1月以降の123半荘で383巡目、LuckyJは特上卓1,079半荘で3,565巡目。目盛りは&#8722;8から+14まで。</figcaption>
+              <figcaption id="motive-figure-caption">余分なオリ：リーチ1人を相手にした損な巡目（どの安全牌を切っても、このツモで届く最良の手より1シャンテン遠くなる巡目）で、同じ巡目のMikiriより何回多く安全牌を切ったか（100巡目あたり）。あなたは2026年1月以降の123半荘で381巡目、LuckyJは特上卓1,079半荘のうちMikiriで評価済みの404半荘で1,420巡目。目盛りは&#8722;12から+8まで。</figcaption>
               <details class="timing-table">
                 <summary>数値と、各変化の標準誤差</summary>
                 <div class="timing-table-scroll">
@@ -1745,42 +1749,42 @@
                       <tr><th scope="col">前</th><th scope="col">後</th><th scope="col">変化</th><th scope="col">前</th><th scope="col">後</th><th scope="col">変化</th></tr>
                     </thead>
                     <tbody>
-                      <tr><th scope="row">相手の手: 子のリーチ &#8594; 親のリーチ</th><td>7.5</td><td>9.6</td><td>+2.2 &#177; 4.0</td><td>&#8722;3.6</td><td>2.3</td><td>+5.9 &#177; 1.3</td></tr>
-                      <tr><th scope="row">直前の局: 放銃なし &#8594; 放銃あり</th><td>8.0</td><td>7.2</td><td>&#8722;0.8 &#177; 7.4</td><td>&#8722;2.2</td><td>2.6</td><td>+4.8 &#177; 1.9</td></tr>
-                      <tr><th scope="row">場: 東場 &#8594; 南場</th><td>5.1</td><td>11.3</td><td>+6.3 &#177; 4.0</td><td>&#8722;0.1</td><td>&#8722;4.0</td><td>&#8722;3.9 &#177; 1.3</td></tr>
-                      <tr><th scope="row">自分のドラ: なし &#8594; 2枚以上</th><td>4.8</td><td>11.1</td><td>+6.4 &#177; 4.5</td><td>&#8722;1.4</td><td>&#8722;2.3</td><td>&#8722;0.9 &#177; 1.4</td></tr>
-                      <tr><th scope="row">自分の席: 子 &#8594; 親</th><td>7.9</td><td>8.0</td><td>0.0 &#177; 4.2</td><td>&#8722;0.4</td><td>&#8722;5.7</td><td>&#8722;5.4 &#177; 1.4</td></tr>
+                      <tr><th scope="row">相手の手: 子のリーチ &#8594; 親のリーチ</th><td>2.5</td><td>&#8722;0.1</td><td>&#8722;2.6 &#177; 4.1</td><td>&#8722;5.1</td><td>&#8722;3.6</td><td>+1.5 &#177; 2.1</td></tr>
+                      <tr><th scope="row">直前の局: 放銃なし &#8594; 放銃あり</th><td>1.9</td><td>2.3</td><td>+0.3 &#177; 4.6</td><td>&#8722;5.0</td><td>&#8722;1.7</td><td>+3.3 &#177; 3.0</td></tr>
+                      <tr><th scope="row">場: 東場 &#8594; 南場</th><td>2.3</td><td>1.6</td><td>&#8722;0.6 &#177; 4.5</td><td>&#8722;4.7</td><td>&#8722;4.6</td><td>+0.2 &#177; 2.4</td></tr>
+                      <tr><th scope="row">自分のドラ: なし &#8594; 2枚以上</th><td>&#8722;0.9</td><td>3.2</td><td>+4.1 &#177; 5.1</td><td>&#8722;2.7</td><td>&#8722;7.7</td><td>&#8722;5.0 &#177; 2.6</td></tr>
+                      <tr><th scope="row">自分の席: 子 &#8594; 親</th><td>1.0</td><td>3.9</td><td>+2.9 &#177; 5.1</td><td>&#8722;3.9</td><td>&#8722;6.6</td><td>&#8722;2.7 &#177; 2.5</td></tr>
                     </tbody>
                   </table>
                 </div>
               </details>
             </figure>
             <!-- /fold-motives-figure -->
-            <p><b>リーチの大きさではない。</b>親のリーチは、子のリーチの1.5倍を払わせる。それでも親のリーチが増やす余分なオリは、100巡目あたりあなたが2回、LuckyJが6回で、あなたの方が動きは小さい。直前の局で放銃しても、あなたのオリは変わらず、LuckyJは5回多くオリる。この分け方はあなたの巡目が41しかないが、どちらも相手の手が引き金だとは示していない。</p>
-            <p><b>場。</b>東場では100巡目あたり5回、南場では11回の余分なオリがある。LuckyJは逆に動き、0回からMortalより4回少ないところまで下がる。リーチの宣言も、別の判断で同じことを示している。東場では最初の門前テンパイの81%でリーチし、同じテンパイでMortalは75%である。南場では62%で、Mortalは64%である。LuckyJはどちらでもMortalより少し多くリーチする。二つの差は、どちらも標準誤差の2倍を超える。</p>
-            <p><b>自分の手。</b>ドラが2枚以上あると、あなたの余分なオリは100巡目あたり5回から11回に増え、LuckyJはほぼ0のままである。いちばんはっきり出るのは1シャンテンである。ドラなし、1枚、2枚以上で、あなたは65%、67%、63%オリ、LuckyJは57%、57%、44%、あなたの巡目でのMortalは61%、63%、53%である。親のとき、LuckyJは100巡目あたり5回少なくオリるが、あなたは変わらない。これらの差は標準誤差の1倍から1.5倍で、場の差より弱い。ただ、<a href="#fold-later">第16章</a>が同じ手で見つけたことと一致する。</p>
-            <p><b>では、何が引き金か。</b>引き金は点数表で、リーチそのものが引き起こすわけではない。東場のあなたはMortalより積極的にリーチしている。この癖は検討を始める前からあった。9月20日より前は100巡目あたり11回、それ以降は6回である。引き金のある癖で、その引き金が南場である。</p>
-            <p><b>南場の3つの巡目。</b>どれもリーチが来た時点で手は残す価値があり、あなたは安全牌を切った。</p>
+            <p><b>リーチの大きさではない。</b>親のリーチは、子のリーチの1.5倍を払わせる。それでも親のリーチがあなたの余分なオリを動かすのは100巡目あたり&#8722;3回、LuckyJは+2回で、どちらも誤差の範囲内である。直前の局で放銃した場合は、あなたが0回、LuckyJが+3回動く。この分け方はあなたの巡目が41しかないが、どちらも相手の手が引き金だとは示していない。</p>
+            <p><b>場。</b><mark id="fix-22-mikiri-3" class="guide-changed">東場では100巡目あたり2回、南場では2回の余分なオリがあり、場はあなたのオリを動かさない。LuckyJのオリも動かさない（&#8722;5回と&#8722;5回）。</mark>リーチの宣言は違う。東場では最初の門前テンパイの81%でリーチし、同じテンパイでMikiriは59%である。南場では62%で、Mikiriは52%である。LuckyJは東場で77%（Mikiriは68%）、南場で65%（Mikiriは54%）である。Mikiriに対するあなたの上乗せは東場から南場で12ポイント下がり、LuckyJの上乗せは2ポイント上がる。この差は標準誤差の2倍を超える。</p>
+            <p><b>自分の手。</b><mark id="fix-22-mikiri-4" class="guide-changed">ドラが2枚以上あると、あなたの余分なオリは100巡目あたり&#8722;1回から+3回に動き、LuckyJは&#8722;3回から&#8722;8回に動く。ドラがあるとLuckyJはMikiriを超えて手を進め、あなたは進めない。</mark>いちばんはっきり出るのは1シャンテンである。ドラなし、1枚、2枚以上で、あなたは65%、66%、63%オリ、LuckyJは60%、56%、46%、あなたの巡目でのMikiriは68%、60%、53%である。親のとき、LuckyJの余分なオリは100巡目あたり&#8722;4回から&#8722;7回に、あなたは+1回から+4回に動く。これらの差は標準誤差の1.6倍と1.0倍で、リーチの宣言の2.7倍より弱い。ただ、<a href="#fold-later">第16章</a>が同じ手で見つけたことと一致する。</p>
+            <p><b>では、何が引き金か。</b><mark id="fix-22-mikiri-5" class="guide-changed">ほとんど何もない。あなたのオリは、検討を始める前も後もMikiriに近く、9月20日より前は100巡目あたり+1回、それ以降は+3回である。LuckyJと違う点は二つある。LuckyJがドラを持って進める場面であなたがオリること、そして南場でLuckyJほどリーチしないことである。</mark></p>
+            <p><b>南場の3つの巡目。</b><mark id="fix-22-mikiri-6" class="guide-changed">どれもリーチに対して手を残す価値があり、あなたは安全牌を切った。Mikiriは1つ目と2つ目で同じ安全牌を切る。</mark></p>
             <div class="guide-data-scroll">
               <table class="guide-data is-text is-turns">
                 <thead>
-                  <tr><th>あなたの巡目</th><th>場面</th><th>あなたが切った牌</th><th>Mortal</th></tr>
+                  <tr><th>あなたの巡目</th><th>場面</th><th>あなたが切った牌</th><th>Mikiri</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>南3局、4巡目</td><td>1位、2位と16,300点差。対面が3打目でリーチ。1シャンテン、ドラ3</td><td>[[8s]]、現物</td><td>[[3s]]、89%</td></tr>
-                  <tr><td>南3局2本場、7巡目</td><td>親、2位、3位と1,100点差。対面が6打目でリーチ。1シャンテン、ドラ2</td><td>[[3p]]、現物</td><td>[[9s]]、79%</td></tr>
-                  <tr><td>南2局、13巡目</td><td>親、2位、3位と7,600点差。対面が11打目でリーチ。テンパイが取れる、3翻</td><td>[[2p]]、現物</td><td>[[3m]]、98%</td></tr>
+                  <tr><td>南3局、4巡目</td><td>1位、2位と16,300点差。対面が3打目でリーチ。1シャンテン、ドラ3</td><td>[[8s]]、現物</td><td>[[8s]]、98%</td></tr>
+                  <tr><td>南3局2本場、7巡目</td><td>親、2位、3位と1,100点差。対面が6打目でリーチ。1シャンテン、ドラ2</td><td>[[3p]]、現物</td><td>[[3p]]、88%</td></tr>
+                  <tr><td>南2局、13巡目</td><td>親、2位、3位と7,600点差。対面が11打目でリーチ。テンパイが取れる、3翻</td><td>[[2p]]、現物</td><td>[[3m]]、99%</td></tr>
                 </tbody>
               </table>
             </div>
-            <p>一つ目は16,300点リードのトップで、ドラの[[S]]の対子を含むドラ3の1シャンテンを、対面の現物[[8s]]で崩した。Mortalは[[3s]]を切って手を残す。この局は流局で、あなたはノーテンだった。二つ目は親で、3位と1,100点差の2位だった。ドラの[[3m]][[3m]]と[[F]]の対子がある手で、[[1p]][[2p]][[3p]]を現物の[[3p]]で崩した。Mortalは浮いた[[9s]]を切る。三つ目も親で、3翻のテンパイが取れた。南の暗刻、ドラの[[2p]]、赤5で、[[3m]]を切れば[[3p]]待ちになる。あなたは対面の現物で自分のドラでもある[[2p]]を切り、Mortalはテンパイを取る。牌譜は<a href="replay.html?g=260923-275bb855-c2db-43a4-b555-b1c52a836ccd&amp;r=South+3-0&amp;t=4" target="_blank" rel="noopener" data-you="8s">南3局の4巡目</a>、<a href="replay.html?g=260920-9d667586-3125-40f9-9989-9b14743d5967&amp;r=South+3-2&amp;t=7" target="_blank" rel="noopener" data-you="3p">南3局2本場の7巡目</a>、<a href="replay.html?g=260921-7b8a8c7c-94f0-47c6-84ba-1638af253b8d&amp;r=South+2-0&amp;t=13" target="_blank" rel="noopener" data-you="2p">南2局の13巡目</a>で開ける。</p>
+            <p>一つ目は16,300点リードのトップで、ドラの[[S]]の対子を含むドラ3の1シャンテンを、対面の現物[[8s]]で崩した。<mark id="fix-22-mikiri-7" class="guide-changed">Mikiriも98%で同じように崩す。</mark>この局は流局で、あなたはノーテンだった。二つ目は親で、3位と1,100点差の2位だった。ドラの[[3m]][[3m]]と[[F]]の対子がある手で、[[1p]][[2p]][[3p]]を現物の[[3p]]で崩した。<mark id="fix-22-mikiri-8" class="guide-changed">Mikiriも[[3p]]を88%で切る。</mark>三つ目も親で、3翻のテンパイが取れた。南の暗刻、ドラの[[2p]]、赤5で、[[3m]]を切れば[[3p]]待ちになる。あなたは対面の現物で自分のドラでもある[[2p]]を切り、Mikiriはテンパイを取る。牌譜は<a href="replay.html?g=260923-275bb855-c2db-43a4-b555-b1c52a836ccd&amp;r=South+3-0&amp;t=4" target="_blank" rel="noopener" data-you="8s">南3局の4巡目</a>、<a href="replay.html?g=260920-9d667586-3125-40f9-9989-9b14743d5967&amp;r=South+3-2&amp;t=7" target="_blank" rel="noopener" data-you="3p">南3局2本場の7巡目</a>、<a href="replay.html?g=260921-7b8a8c7c-94f0-47c6-84ba-1638af253b8d&amp;r=South+2-0&amp;t=13" target="_blank" rel="noopener" data-you="2p">南2局の13巡目</a>で開ける。</p>
             <div class="rule">
               <strong>ルール</strong> リーチに対するオリは、自分の手で決める。見るのはテンパイまでの距離、ドラ、自分の席で、場は理由にならない。ドラ2枚以上の1シャンテンは、12巡目まで生牌を切って押す。LuckyJがこの手でオリるのは、9巡目までが33%、10〜12巡目が40%である。
             </div>
             <div class="exception">
-              <strong>例外</strong> 4位のときと、最後のツモ。4位のあなたの余分なオリはLuckyJと同じで、LuckyJもそこではMortalより多くオリるため、その慎重さは漏れではない。13巡目からは、ドラがあっても1シャンテンは半分以上オリる。LuckyJは60%である。
+              <strong>例外</strong> 4位のときと、最後のツモ。<mark id="fix-22-mikiri-9" class="guide-changed">南場で4位のとき、LuckyJは100巡目あたりMikiriより12回多くオリ（87巡目）、あなたは5回少なくオリている（32巡目）。東場で4位のときは、LuckyJが4回少なく、あなたが多くも少なくもなくオリる。南場で4位のときは、ドラのルールを使わず、LuckyJと同じようにオリる。</mark>13巡目からは、ドラがあっても1シャンテンは半分以上オリる。LuckyJは60%である。
             </div>
-            <p class="evidence-note"><b>根拠</b> 2026年1月以降の123半荘で、リーチ1人を相手にしたツモ番のうち、どの安全牌を切ってもそのツモで届く最良の手より1シャンテン遠くなる巡目：383巡目。誰もリーチしていない副露者に対しては890巡目。LuckyJは特上卓1,079半荘で3,565と7,432。あなたの巡目のMortalの重みはサイトの牌譜から、LuckyJの巡目はLuckyJの対局をローカルのMortalで再生した記録から取った。Mortalの記録と実際に切った牌は、あなたの巡目の99.9%、LuckyJの巡目のすべてで一致する。リーチできた最初の門前テンパイは、あなたが321、LuckyJが2,661。標準誤差はどれも、半荘単位のリサンプリングによる。スクリプトは<code>mine_fold_motives.py</code>、図は<code>build_fold_motives_figure.py</code>が描く。</p>
+            <p class="evidence-note"><b>根拠</b> 2026年1月以降の123半荘で、リーチ1人を相手にしたツモ番のうち、どの安全牌を切ってもそのツモで届く最良の手より1シャンテン遠くなる巡目：381巡目。誰もリーチしていない副露者に対しては888巡目。LuckyJは1,420と2,787、特上卓1,079半荘のうち、この章を作り直した時点でMikiriが評価していた404半荘で。あなたの巡目のMikiriの重みはサイトの牌譜から、LuckyJの巡目はLuckyJの席だけをMikiriで再生した記録から取った。Mikiriの記録と実際に切った牌は、あなたの巡目の99.8%、LuckyJの巡目のすべてで一致する。ルールと例外に使うLuckyJのオリの割合は、評価AIを必要としないため、リーチ1人に対する損な巡目3,565のすべてを数えた。リーチできた最初の門前テンパイは、あなたが321、LuckyJが1,009。標準誤差はどれも、半荘単位のリサンプリングによる。スクリプトは<code>mine_fold_motives.py</code>、図は<code>build_fold_motives_figure.py</code>が描く。</p>
           </div>
           <nav class="chapter-next" aria-label="次の章"><a href="#pushes-pay"><span class="chapter-next-label">次の章 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span class="chapter-next-title"><i>23</i>安い副露テンパイは押し、出来上がった手はダマに</span></a></nav>
         </section>

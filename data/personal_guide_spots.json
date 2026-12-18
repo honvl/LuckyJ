@@ -1294,13 +1294,13 @@
    "situation": "East 1, turn 4, 55 tiles left, everyone near 25,000. Kamicha declared riichi on their third discard, with [[4s]] [[4m]] [[5m]] in the river and a [[2p]] thrown since. You are 3-shanten and draw [[7s]], with no genbutsu in hand. Your honors are a lone [[E]], the round wind, and a lone [[C]], and no other copy of either is showing.",
    "did": "You cut [[E]]. Kamicha held [[E]] [[E]] and waited on it with [[7m]] [[7m]]: 5,200 with the round wind, riichi and a dora.",
    "luckyj": "A riichi by the declarer's fourth discard leaves LuckyJ without a genbutsu 43% of the time, as it did you. Against a riichi met within its own first six discards, LuckyJ's cuts of a live honor with no other copy showing dealt in 3.8 times per 100, and with one copy showing 1.1.",
-   "fix": "Cut [[7s]], suji of their first discard. It costs 11 tiles of acceptance in a 3-shanten hand that is unlikely to win against this riichi anyway. Mortal cut [[7s]] 67% of the time, [[C]] 30% and [[E]] 1%.",
+   "fix": "Cut [[7s]], suji of their first discard. It costs 11 tiles of acceptance in a 3-shanten hand that is unlikely to win against this riichi anyway. Mikiri cut [[7s]] 70% of the time, [[5p]] 25% and [[3p]] 5%, and the [[E]] under 1%.",
    "ja": {
     "title": "3打目リーチに、1枚も出ていない東",
     "situation": "東1局、4巡目、山の残り55枚、全員25,000点前後。上家が3打目でリーチ。河には[[4s]] [[4m]] [[5m]]があり、その後に[[2p]]を切っている。あなたは3シャンテンで[[7s]]を引き、手に現物はない。字牌は場風の[[E]]と[[C]]が1枚ずつ浮いていて、どちらも他に1枚も見えていない。",
     "did": "[[E]]を切った。上家は[[E]] [[E]]と[[7m]] [[7m]]のシャンポン待ちで、場風、リーチ、ドラ1の5,200点。",
     "luckyj": "リーチ者の4打目までのリーチでは、LuckyJも43%の場面で現物がなく、このときのあなたと同じ状態になる。LuckyJが自分の6打目までに受けたリーチに対して、他に1枚も見えていない生きた字牌を切ると100回あたり3.8回放銃し、1枚見えている字牌なら1.1回だった。",
-    "fix": "上家の1打目の筋になる[[7s]]を切る。受け入れは11枚減るが、どのみちこのリーチを相手にアガれる見込みの薄い3シャンテンである。Mortalは[[7s]]を67%、[[C]]を30%、[[E]]を1%で切った。"
+    "fix": "上家の1打目の筋になる[[7s]]を切る。受け入れは11枚減るが、どのみちこのリーチを相手にアガれる見込みの薄い3シャンテンである。Mikiriは[[7s]]を70%、[[5p]]を25%、[[3p]]を5%で切り、[[E]]は1%未満だった。"
    }
   },
   {
@@ -1311,21 +1311,28 @@
    "frames": [
     {
      "turn": 4,
-     "expect_cut": "S"
+     "expect_cut": "S",
+     "better": "9p"
     }
    ],
-   "title": "A South into an early riichi that Mortal would cut too",
-   "verdict": "fine",
+   "title": "A South into an early riichi, with a safe 9p in hand",
    "situation": "East 2, turn 4, 58 tiles left. You lead on 33,400. Toimen declared riichi on their third discard, with [[N]] [[8p]] [[5m]] in the river, and kamicha, the dealer, has chied [[5m]]-[[6m]]-[[7m]]. You are 2-shanten after a [[7p]]-[[8p]]-[[9p]] chi and draw [[9s]]. Nothing in your hand is genbutsu against the riichi.",
    "did": "You cut [[S]], a lone honor with no copy showing. Toimen held [[S]] [[S]] and won 1,300 on riichi alone.",
-   "luckyj": "Mortal cut [[S]] 70% of the time and [[9p]] 28%. The [[S]] kept the 2-shanten on 55 tiles; the honor was the tile the hand needed least.",
-   "fix": "No mistake. With nothing safe against an early riichi and the choices close, a lone honor is a normal cut, and this one met the pair.",
+   "luckyj": "Mikiri cut [[9p]] 98% of the time and [[S]] 2%. All four [[9p]] were in view, three in your hand and one in your chi, so no opponent could hold it.",
+   "fix": "Cut [[9p]]. It breaks the three [[9p]] in your hand, but it cannot be won on, while the lone [[S]] with no copy showing was a live tile into a riichi from the third discard. Toimen held [[S]] [[S]].",
+   "corrected": {
+    "date": "18 Dec",
+    "fields": [
+     "luckyj",
+     "fix"
+    ]
+   },
    "ja": {
-    "title": "早いリーチに南、Mortalも切る牌",
+    "title": "早いリーチに南、手の中に安全な9pがあった",
     "situation": "東2局、4巡目、山の残り58枚。33,400点でトップ。対面が3打目でリーチし、河には[[N]] [[8p]] [[5m]]。親の上家は[[5m]]-[[6m]]-[[7m]]をチーしている。あなたは[[7p]]-[[8p]]-[[9p]]をチーした2シャンテンで、[[9s]]を引いた。手にリーチへの現物はない。",
     "did": "1枚も見えていない浮きの字牌、[[S]]を切った。対面は[[S]] [[S]]を持っていて、リーチのみの1,300点でアガった。",
-    "luckyj": "Mortalは[[S]]を70%、[[9p]]を28%で切った。[[S]]を切れば2シャンテンのまま受け入れは55枚。この字牌が、手に最も要らない牌だった。",
-    "fix": "ミスではない。早いリーチに安全な牌がなく、選択肢に大差がないなら、浮きの字牌を切るのは普通の選択で、今回はそれが対子に当たった。"
+    "luckyj": "Mikiriは[[9p]]を98%、[[S]]を2%で切った。[[9p]]は4枚とも見えていて、3枚があなたの手に、1枚がチーした面子にあり、誰も持てない。",
+    "fix": "[[9p]]を切る。手の中の[[9p]]3枚は崩れるが、アガられることはない。1枚も見えていない浮きの[[S]]は、3打目のリーチに対して生きた牌だった。対面は[[S]] [[S]]を持っていた。"
    }
   },
   {

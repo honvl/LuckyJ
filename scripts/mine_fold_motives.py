@@ -4,10 +4,10 @@
 The turns are chapter 20's costly turns: draw turns facing exactly one riichi (or callers with nobody in
 riichi) where every safe tile (genbutsu, a full suji, an honor with two showing) leaves the hand a shanten
 short of the best hand the draw allows. On each one the hand either folds (throws a safe tile) or keeps
-going. The benchmark is Mortal's policy on the same turn: its weight on the safe tiles is how often it
-would fold there. Your turns read Mortal from the site's replays (``site/replays``); LuckyJ's from the
-local Mortal run over its Tokujou games (``scripts/contrast/mortal_run.py``). "Extra folds" are the folds
-beyond Mortal's weight, per 100 turns.
+going. The benchmark is Mikiri's policy on the same turn: its weight on the safe tiles is how often it
+would fold there. Your turns read Mikiri from the site's replays (``site/replays``); LuckyJ's from the
+local Mikiri run over its Tokujou games (``--hero-only``, bot C) (``scripts/contrast/mortal_run.py``). "Extra folds" are the folds
+beyond Mikiri's weight, per 100 turns.
 
 Each test splits the turns two ways and asks whether the split moves your extra folds more than it moves
 LuckyJ's: the size of the other hand (a dealer's riichi or a dealer caller against a child's), a deal-in
@@ -375,11 +375,12 @@ def main(your_choices: str, your_cuts: str, your_tenpai: str, lj_choices: str, l
     for turn in lj:
         turn.update(luckyj_context(turn, mortal, logs, seats) or {"mortal_safe": None})
     lj_all = len(lj)
+    lj_every = [t for t in lj if t["threat"] == "riichi"]  # every costly riichi turn, rated or not: LuckyJ's own folding
     lj = [t for t in lj if t["mortal_safe"] is not None]
 
     result = {
         "definition": __doc__.split("\n\n")[1].strip(),
-        "games": {"You": len({t["g"] for t in you}), "LuckyJ": len(seats)},
+        "games": {"You": len({t["g"] for t in you}), "LuckyJ": len({t["g"] for t in lj})},
         "joined": {"You": [len(you), you_all], "LuckyJ": [len(lj), lj_all]},
         "mortal_cut_match": {who: round(100 * sum(t["mortal_cut_match"] for t in turns) / len(turns), 1)
                              for who, turns in (("You", you), ("LuckyJ", lj))},
@@ -397,6 +398,14 @@ def main(your_choices: str, your_cuts: str, your_tenpai: str, lj_choices: str, l
             "before": cell([t for t in yt if t["date"] < REVIEWS_BEGAN]), "since": cell([t for t in yt if t["date"] >= REVIEWS_BEGAN]),
             "contrast": round(float(contrast(sums)[0]), 1), "se": round(bootstrap_se(sums, rng), 1)}
     result["one_shanten"] = {"You": one_shanten(you), "LuckyJ": one_shanten(lj)}
+    # LuckyJ's own folding on every costly riichi turn of its games (no reviewer needed, so no game is left out)
+    ones = [t for t in lj_every if t["hand"] == "one" and t["dora"] >= 2]
+    result["luckyj_every_turn"] = {
+        "turns": len(lj_every), "folded": round(100 * sum(t["folded"] for t in lj_every) / len(lj_every), 1),
+        "two_dora_one_shanten_by_turn": {b: {"turns": len([t for t in ones if turn_band(t["t"]) == b]),
+                                             "folded": round(100 * sum(t["folded"] for t in ones if turn_band(t["t"]) == b)
+                                                             / max(1, len([t for t in ones if turn_band(t["t"]) == b])), 1)}
+                                         for b in ("1-9", "10-12", "13+")}}
     result["tenpai_two_dora"] = {who: cell([t for t in turns if t["threat"] == "riichi" and t["hand"] == "tenpai" and t["dora"] >= 2])
                                  for who, turns in (("You", you), ("LuckyJ", lj))}
     result["south_by_rank"] = {who: {str(r): {rd: cell([t for t in turns if t["threat"] == "riichi" and t["rank"] == r and t["south"] == (rd == "South")])
@@ -419,7 +428,7 @@ def main(your_choices: str, your_cuts: str, your_tenpai: str, lj_choices: str, l
               "South": riichi_cell([r for r in rows if r["south"]])}
         for who, rows in (("You", your_tenpai), ("LuckyJ", lj_tenpai))}
     result["riichi_or_dama"]["aligned"] = round(100 * sum(r["aligned"] for r in your_tenpai) / len(your_tenpai), 1)
-    # the same South test on declarations: riichi beyond Mortal's weight, South against East
+    # the same South test on declarations: riichi beyond Mikiri's weight, South against East
     south = {}
     for who, rows in (("You", your_tenpai), ("LuckyJ", lj_tenpai)):
         _, sums = game_sums([{"g": r["g"], "folded": r["declared"], "mortal_safe": r["mortal_riichi"], "south": r["south"]} for r in rows],

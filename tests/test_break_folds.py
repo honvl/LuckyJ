@@ -135,9 +135,9 @@ class ProseFigureTests(unittest.TestCase):
     def test_mortal_and_the_price(self):
         mortal = DATA["mortal"]
         under = [mortal[f"{h} under 40"]["safe_weight"] for h in ("tenpai", "one", "far")]
-        self.assertTrue(2 <= min(under) and max(under) <= 4)
-        self.assertEqual((round(mortal["one 40+"]["safe_weight"]), round(mortal["far 40+"]["safe_weight"])), (10, 15))
-        self.assertEqual(sum(v["spots"] for v in mortal.values()), 864)
+        self.assertTrue(3 <= min(under) and max(under) <= 7)
+        self.assertEqual((round(mortal["one 40+"]["safe_weight"]), round(mortal["far 40+"]["safe_weight"])), (15, 23))
+        self.assertEqual(sum(v["spots"] for v in mortal.values()), 862)
         self.assertEqual((DATA["ron_paid"]["open"]["average"], DATA["ron_paid"]["riichi"]["average"]), (4525, 6683))
 
     def test_the_example_squares(self):
@@ -187,7 +187,7 @@ class QuietSquareTests(unittest.TestCase):
         self.assertEqual((breaks["breaks"], breaks["genbutsu"], breaks["mortal_under_10"]), (12, 9, 8))
         self.assertEqual((self.Q["mortal first row"]["spots"], round(self.Q["mortal first row"]["safe_weight"])), (309, 2))
         late = self.Q["your late breaks"]
-        self.assertEqual((late["breaks"], late["mortal_agrees"], round(self.Q["turns 12+"]["expected"])), (6, 3, 3))
+        self.assertEqual((late["breaks"], late["mortal_agrees"], round(self.Q["turns 12+"]["expected"])), (6, 4, 3))
 
     def test_the_example_squares(self):
         data = json.loads(miner.grid.DATA.read_text())
