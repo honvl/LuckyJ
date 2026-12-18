@@ -67,7 +67,7 @@ class TheSpeedTests(unittest.TestCase):
     def test_the_early_game(self):
         e = DATA["early"]
         self.assertEqual([(e[k]["flagged_turns_1_to_6_a_game"], e[k]["lone_terminals_and_honors_after_discard"]["6"], e[k]["matched_pct"]) for k in ("old", "new")],
-                         [(4.72, 1.43, 72.8), (3.1, 1.27, 74.6)])
+                         [(7.91, 1.43, 63.6), (7.1, 1.27, 65.9)])
 
 
 class TheFoldTests(unittest.TestCase):
@@ -84,14 +84,14 @@ class TheFoldTests(unittest.TestCase):
         self.assertEqual([(f[k]["had_genbutsu"], f[k]["decisions"]["n"]) for k in ("old", "new")], [(2871, 3311), (124, 135)])
         self.assertEqual([round(100 * f[k]["had_genbutsu"] / f[k]["decisions"]["n"], 1) for k in ("old", "new")], [86.7, 91.9])
         e = DATA["early"]
-        self.assertEqual([(e[k]["safe_tile_against_a_riichi"]["you_pct"], e[k]["safe_tile_against_a_riichi"]["mortal_pct"]) for k in ("old", "new")], [(82.7, 82.8), (83.1, 84.9)])
+        self.assertEqual([(e[k]["safe_tile_against_a_riichi"]["you_pct"], e[k]["safe_tile_against_a_riichi"]["mortal_pct"]) for k in ("old", "new")], [(88.5, 86.4), (89.7, 89.1)])
 
     def test_the_deal_ins(self):
         d = DATA["deal_ins"]
-        self.assertEqual([(d[k]["deal_ins"], d[k]["points_paid_a_game"], d[k]["mortal_under_25"]) for k in ("old", "new")], [(258, 6051, 60), (10, 3980, 4)])
+        self.assertEqual([(d[k]["deal_ins"], d[k]["points_paid_a_game"], d[k]["mortal_under_25"]) for k in ("old", "new")], [(258, 6051, 108), (10, 3980, 6)])
         big = [x for x in d["list"] if x["paid"] >= 7000]
-        self.assertEqual([(x["kind"], x["paid"], x["mortal"]) for x in big], [("riichi", 12300, 0.995)])
-        self.assertEqual(sorted(x["paid"] for x in d["list"] if x["mortal"] < 0.25), [1000, 2300, 4200, 6100])
+        self.assertEqual([(x["kind"], x["paid"], x["mortal"]) for x in big], [("riichi", 12300, 1.0)])
+        self.assertEqual(sorted(x["paid"] for x in d["list"] if x["mortal"] < 0.25), [1000, 1900, 2000, 2900, 4200, 6100])
 
 
 class TheMinerTests(unittest.TestCase):
@@ -111,10 +111,10 @@ class TheChapterTests(unittest.TestCase):
         for phrase in ("10 games from 19 October to 22 October, 103 hands", "217 games before", "+866 rank points, 86.6 a game", "1.9 standard errors", "3.8",
                        "0.5% of the time", "213 hands, 38.5% won", "7 hands, 42.9% won", "845 hands, 26.9% won", "35 hands, 28.6% won", "1,201 hands, 16.5% won", "61 hands, 29.5% won",
                        "59%, were dealt 4-shanten or worse, against 53%", "18 of those 61", "2.6 standard errors", "The 15 tsumo wins in 103 hands", "8.0 would be usual", "1.4% of the time",
-                       "3.59", "3.74", "2.35", "2.64", "2.32", "2.41", "31.2%", "38.8%", "40.8%", "36.0%", "942", "54.2%", "68.2% of 44", "24.7%", "34.1%", "4.72", "3.1", "1.43", "1.27",
-                       "947", "74, 7.8%", "609", "82.7%, Mortal 82.8%", "83.1%, Mortal 84.9%", "261 of 368, 70.9%", "15 of 18, 83.3%", "86.7%", "91.9%", "6,051", "3,980",
+                       "3.59", "3.74", "2.35", "2.64", "2.32", "2.41", "31.2%", "38.8%", "40.8%", "36.0%", "942", "54.2%", "68.2% of 44", "24.7%", "34.1%", "7.91", "7.1", "1.43", "1.27",
+                       "947", "74, 7.8%", "609", "88.5%, Mikiri 86.4%", "89.7%, Mikiri 89.1%", "261 of 368, 70.9%", "15 of 18, 83.3%", "86.7%", "91.9%", "6,051", "3,980",
                        "dealt in 0 times", "3.2", "3.6% of the time", "24 of them", "15 times in 18", "124 of 135", "9 of 103 hands, 8.7%", "7,006", "6,395", "31 wins",
-                       "Four of the 10 deal-ins", "1,000 to 6,100", "12,300", "99.5%", "about twenty numbers", "30 more games", "7.8%", "1,000/2,000", "3,900 all", "11,600"):
+                       "Six of the 10 deal-ins", "1,000 to 6,100", "12,300", "declares at 100%", "about twenty numbers", "30 more games", "7.8%", "1,000/2,000", "3,900 all", "11,600"):
             self.assertIn(phrase, text, phrase)
 
     def test_the_japanese_keeps_every_number(self):
@@ -143,6 +143,11 @@ class TheChapterTests(unittest.TestCase):
             self.assertTrue(win)
         hand = next(h for h in json.loads(next((ROOT / "site/replays").glob("261022-fd2b87ad-*.json")).read_text())["hands"] if h["round"] == "East 1-1")
         self.assertEqual(hand["end"]["wins"][0]["value"], "30 fu 3 han, 1,000/2,000")
+
+    def test_the_chapter_says_mikiri_is_the_reviewer(self):
+        for lang in PAGES:
+            self.assertEqual(section(lang).count('id="mikiri-ten-games"'), 1)
+            self.assertFalse("Mortal" in re.sub(r"<code>.*?</code>", "", section(lang)), lang)
 
     def test_the_voice(self):
         for lang in PAGES:

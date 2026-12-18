@@ -68,9 +68,9 @@ class TheCallTests(unittest.TestCase):
 
     def test_mortal_on_the_calls_and_the_riichi(self):
         m = DATA["mortal"]
-        self.assertEqual((m["new"]["call_chances_a_game"], m["new"]["you_call_pct"], m["new"]["mortal_calls_pct"]), (33.45, 20.3, 21.0))
-        self.assertEqual((m["recent"]["you_call_pct"], m["recent"]["mortal_calls_pct"]), (21.2, 20.7))
-        self.assertEqual((m["new"]["riichi_chances"], m["new"]["you_declare_pct"], m["new"]["mortal_declares_pct"]), (133, 52.6, 56.2))
+        self.assertEqual((m["new"]["call_chances_a_game"], m["new"]["you_call_pct"], m["new"]["mortal_calls_pct"]), (33.45, 20.3, 20.7))
+        self.assertEqual((m["recent"]["you_call_pct"], m["recent"]["mortal_calls_pct"]), (21.2, 20.0))
+        self.assertEqual((m["new"]["riichi_chances"], m["new"]["you_declare_pct"], m["new"]["mortal_declares_pct"]), (133, 52.6, 47.2))
 
 
 class TheSafeTileTests(unittest.TestCase):
@@ -99,7 +99,7 @@ class TheDrawTests(unittest.TestCase):
     def test_the_late_pushes(self):
         p = DATA["late_pushes"]
         self.assertEqual([(p[k]["pushed"]["a_game"], p[k]["pushed"]["median_outs"]) for k in ("you", "luckyj")], [(0.53, 11.0), (0.49, 11.0)])
-        self.assertEqual(p["you"]["mortal"], {"rated": 150, "under_25": 48, "at_least_25": 102})
+        self.assertEqual(p["you"]["mortal"], {"rated": 150, "under_25": 68, "at_least_25": 82})
         rows = [(p["you"][a][b]["hands"], p["you"][a][b]["draw_tenpai_pct"], p["you"][a][b]["net"], p["luckyj"][a][b]["draw_tenpai_pct"], p["luckyj"][a][b]["net"])
                 for a, b in (("pushed", "more_outs"), ("pushed", "few_outs"), ("safe_only", "more_outs"), ("safe_only", "few_outs"))]
         self.assertEqual(rows, [(120, 10.8, -1139, 15.1, -753), (30, 0.0, -2057, 8.7, -1350), (110, 12.7, -660, 13.6, -770), (57, 8.8, -1049, 4.6, -1236)])
@@ -115,9 +115,9 @@ class TheExampleTests(unittest.TestCase):
         ais = {a["i"]: a for a in hand["ai"]}
         call = next(i for i, x in enumerate(ev) if x[0] == "c" and x[1] == hero)
         self.assertEqual((ev[call][3], ev[call][4], ev[call + 1][2]), ("6m", ["7m", "8m"], "W"))
-        self.assertEqual(round(100 * dict(ais[call]["p"])["7s"], 1), 86.6)
-        self.assertEqual(round(100 * dict(ais[call]["p"])["W"], 1), 12.9)
-        self.assertGreater(dict(ais[call - 1]["p"])["chi-mid"], 0.5)
+        self.assertEqual(round(100 * dict(ais[call]["p"])["7s"], 1), 74.4)
+        self.assertEqual(round(100 * dict(ais[call]["p"])["W"], 1), 25.6)
+        self.assertEqual(round(100 * dict(ais[call - 1]["p"])["chi-low"], 1), 88.8)
         self.assertEqual((hand["scores"][hero], hand["end"]["kind"], hand["end"]["deltas"][hero]), (16900, "draw", -1500))
         self.assertEqual(sorted(hand["scores"]).index(hand["scores"][hero]), 0)
 
@@ -127,7 +127,8 @@ class TheExampleTests(unittest.TestCase):
         ais = {a["i"]: a for a in hand["ai"]}
         cut = next(i for i, x in enumerate(ev) if x[0] == "d" and x[1] == hero and x[2] == "9p" and i > 100)
         p = dict(ais[cut - 1]["p"])
-        self.assertEqual((round(100 * p["5p"], 1), round(100 * p["9p"], 1)), (82.5, 0.4))
+        self.assertEqual((round(100 * p["5p"], 1), round(100 * p["9p"], 1)), (16.9, 7.6))
+        self.assertEqual(round(100 * p["3p"], 1), 71.2)
         self.assertEqual((hand["scores"][hero], max(hand["scores"]), hand["end"]["deltas"][hero]), (30200, 30200, -1500))
 
     def test_the_games_ended_as_the_chapter_says(self):
@@ -142,11 +143,11 @@ class TheChapterTests(unittest.TestCase):
         for phrase in ("58 games from 11 to 18 November", "20 firsts, 16 seconds, 17 thirds and 5 fourths", "+2,438 rank points, 42.0 a game, from 5,620 to 8,058", "best of 8,265 on 17 November",
                        "13, 9, 10, 0 for +2,441, 76.3 a game", "7, 7, 7, 5 for 3", "0, 4, 5, 1 for 87", "17 thirds in 58 games is 29.3%", "24.2%", "14.0", "22.2% of the time", "10 thirds in 32",
                        "6,596 a game in deal-ins, near your usual 6,072", "2,916", "14,704 a game, against your usual 16,579", "+1,287 points", "+611", "20.3% of your 33.45 call chances",
-                       "21.0%", "21.2% against 20.7%", "11.6% of your hands", "18.2%", "19.3%", "51.8% of 83 times", "67.2%", "63.5%", "56.2% of the time and you 52.6%, over 133 chances",
+                       "20.7%", "21.2% against 20.0%", "11.6% of your hands", "18.2%", "19.3%", "51.8% of 83 times", "67.2%", "63.5%", "47.2% of the time and you 52.6%, over 133 chances",
                        "5,792", "17 of 28", "24 of 30", "none of the 17 open hands", "302 points a game", "loses 42", "48.8%", "gain 87", "260 points, 2.2 rank points", "66.7% against 65.8%",
                        "62.5% of your draws against 51.1%", "0.60 times a game", "34.3%", "+1,129 each", "0.41 times a game", "+714", "0.53 times a game, LuckyJ 0.49", "median of 11",
-                       "102 of your 150", "10.8% of the time, LuckyJ", "15.1%", "120 hands", "none of your 30", "20.0% dealt in", "2,057 points", "cost 1,049", "1,350 against", "1,236",
-                       "0.11 hands a game, about 110 points, 0.9 rank points", "16,900", "86.6%", "12.9%", "1,500", "30,200", "82.5%", "0.4%", "8 or more unseen tiles", "chapter 36",
+                       "82 of your 150", "10.8% of the time, LuckyJ", "15.1%", "120 hands", "none of your 30", "20.0% dealt in", "2,057 points", "cost 1,049", "1,350 against", "1,236",
+                       "0.11 hands a game, about 110 points, 0.9 rank points", "16,900", "88.8%", "74.4%", "25.6%", "1,500", "30,200", "71.2%", "16.9%", "7.6%", "8 or more unseen tiles", "chapter 36",
                        "281 games", "only 36 of them", "1,079 Tokujou games"):
             self.assertIn(phrase, text, phrase)
 
@@ -162,6 +163,12 @@ class TheChapterTests(unittest.TestCase):
             self.assertEqual(links, LINKS)
             for link in links:
                 self.assertTrue((ROOT / "site" / "replays" / f"{link.split('g=')[1].split('&')[0]}.json").exists(), link)
+
+    def test_the_chapter_says_mikiri_is_the_reviewer(self):
+        for lang in PAGES:
+            self.assertEqual(section(lang).count('id="mikiri-draw-tenpai"'), 1)
+            self.assertFalse("Mortal" in re.sub(r"<code>.*?</code>", "", section(lang)), lang)
+            self.assertEqual(len(re.findall(r'<mark id="fix-52-mikiri-\d" class="guide-changed">', section(lang))), 5)
 
     def test_the_voice(self):
         for lang in PAGES:

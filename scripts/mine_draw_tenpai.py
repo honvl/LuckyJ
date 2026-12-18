@@ -7,11 +7,11 @@ guide's first commit and chapter 51, LuckyJ's 1,079 Tokujou games and every othe
 
 - places, rank points and where a game's points came from (wins, deal-ins, tsumo paid, draws);
 - the hand mix: hands opened, riichi, closed tenpai and how often a closed tenpai with a yaku was declared, with the
-  net points of open and closed hands, and Mortal's share of the same call and riichi chances;
+  net points of open and closed hands, and Mikiri's share of the same call and riichi chances;
 - the genbutsu held at the first discard after a riichi, with the hand not tenpai, closed and open;
 - tenpai at the exhaustive draw: how often, what the draw paid, with and without a riichi on the table;
 - the calls made from the 12th turn to reach tenpai, and the live tiles pushed from the 13th turn at 1-shanten against a
-  riichi, by how many unseen tiles would make tenpai, with Mortal's rating of the pushed tile.
+  riichi, by how many unseen tiles would make tenpai, with Mikiri's rating of the pushed tile.
 
 usage: mine_draw_tenpai.py OUT.json
 """
@@ -116,7 +116,7 @@ def log_rows(g: dict) -> dict:
 
 
 def replay_rows(g: dict) -> dict:
-    """From the site's replay: Mortal on each call chance and on the first riichi chance of each hand."""
+    """From the site's replay: Mikiri on each call chance and on the first riichi chance of each hand."""
     d = json.loads((REPLAYS / f"{g['uuid']}.json").read_text())
     calls, riichi = [], []
     for h in d["hands"]:
@@ -131,7 +131,7 @@ def replay_rows(g: dict) -> dict:
 
 
 def push_rating(job) -> list[dict]:
-    """Mortal's rating of the first live tile the hero pushed in each late 1-shanten hand."""
+    """Mikiri's rating of the first live tile the hero pushed in each late 1-shanten hand."""
     import tenhou_replay as tr
 
     g, keys = job
@@ -312,7 +312,7 @@ def main() -> None:
         rated = [x for chunk in pool.map(push_rating, jobs) for x in chunk]
     pushes["you"]["mortal"] = {"rated": len(rated), "under_25": sum(1 for x in rated if x["mortal"] < 0.25), "at_least_25": sum(1 for x in rated if x["mortal"] >= 0.25)}
 
-    # --- Mortal on calls and riichi -------------------------------------------------------------------------------
+    # --- Mikiri on calls and riichi -------------------------------------------------------------------------------
     mortal = {}
     for w in ("before", "climb", "recent", "new"):
         lo, hi = windows[w]

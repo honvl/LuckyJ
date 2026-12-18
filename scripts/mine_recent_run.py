@@ -7,7 +7,7 @@ games (103 hands) with the 217 before them, and with the 68 from the peak to the
 - places, rank points and how far the run is from the user's own average;
 - the hands: tenpai, wins by kind, tsumo wins, opens, riichis, deal-ins and their size, by what the other players were doing;
 - speed: shanten removed by turns 6, 9 and 12 against the other three players at the same tables, tenpai by turn 10;
-- the early game: Mortal's flags by turn, and the lone terminals and honors still in hand after the 3rd, 6th and 9th discards;
+- the early game: Mikiri's flags by turn, and the lone terminals and honors still in hand after the 3rd, 6th and 9th discards;
 - folds: every discard into a lone riichi by a player who was not tenpai afterwards, by distance and by how many of their
   own discards had passed since the declaration, and the discards where the hand held a winning tile of the riichi;
 - what luck can do: the chance of the run's firsts, fourths and tsumo wins at the user's usual rates.
@@ -268,7 +268,7 @@ def main() -> None:
             speed[who][period] = {"hands": len(s), "haipai_shanten": round(float(np.mean([r["haipai_shanten"] for r in s])), 2), "removed_by_turn_6": removed(s, 6), "removed_by_turn_9": removed(s, 9),
                                   "removed_by_turn_12": removed(s, 12), "tenpai_by_turn_10_pct": pct(sum(1 for r in s if r["tenpai_turn"] is not None and r["tenpai_turn"] <= 10), len(s))}
 
-    # --- the replays: Mortal's flags by turn, folds against Mortal's rate, lone terminals and honors -------------------
+    # --- the replays: Mikiri's flags by turn, folds against Mikiri's rate, lone terminals and honors -------------------
     with Pool(10) as pool:
         stats = pool.map(replay_stats, [(g["uuid"],) for g in manifest], chunksize=6)
     agg = {p: {"turn": defaultdict(lambda: [0, 0, 0]), "situation": defaultdict(lambda: [0, 0, 0]), "riichi_safe": [0, 0.0, 0], "caller_safe": [0, 0.0, 0], "junk": {3: [0, 0], 6: [0, 0], 9: [0, 0]}, "games": 0} for p in ("new", "peak", "before")}

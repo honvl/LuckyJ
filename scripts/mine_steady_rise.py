@@ -10,10 +10,12 @@ rise consistently":
 - where a game's points come from (wins, deal-ins, tsumo paid, the rest) as an edge over the table, yours and LuckyJ's;
 - the tiles thrown at a riichi from a hand that is not tenpai, for every seat of both corpora: how many are not
   genbutsu, how often they deal in and what they cost a game;
-- every discard since the guide with Mortal's rating of it: how often a tile Mortal rates under 25% deals in beside one
+- every discard since the guide with Mikiri's rating of it: how often a tile Mikiri rates under 25% deals in beside one
   it accepts, and what each deal-in class is worth if its points are handed back on the recorded final scores;
-- the deal-ins on a tile Mortal rated under 25%, one by one: the hand's distance from tenpai after the cut and after
-  Mortal's tile, whether Mortal's tile was a genbutsu, whether it would have dealt in too, and the replay turn.
+- the deal-ins on a tile Mikiri rated under 25%, one by one: the hand's distance from tenpai after the cut and after
+  Mikiri's tile, whether Mikiri's tile was a genbutsu, whether it would have dealt in too, and the replay turn.
+- the same classes under the replay page's flag (5%), and LuckyJ's own seat under the same reviewer (lj_hero.jsonl, first 45,000 rows):
+  how often it throws a tile rated under 25% or 5% from a hand not tenpai, and its deal-ins on such tiles a game.
 
 usage: mine_steady_rise.py OUT.json
 """
@@ -46,8 +48,11 @@ NEW_FROM = "2026-10-23 20:00"  # after the 23 October 18:31 game, before the 22:
 PEAK = datetime.datetime(2026, 10, 1, 22, 21).timestamp()
 REPLAYS = ROOT / "site" / "replays"
 LOW = 0.25
+FLAG = 0.05  # the replay page's flag: under 5%
+LJ_ROWS = ROOT / "tmp" / "mikiri" / "lj_hero.jsonl"
+LJ_LINES = 45000  # LuckyJ's rated seat-games are still being added: the first 45,000 rows, without the game cut off at the end
 LATE = 15
-PACES = (5, 11, 17, 20)
+PACES = (5, 14, 20, 27)  # you now, the floor of the discard lever added, LuckyJ in your seat, the ceiling
 HONOR = {"E": 41, "S": 42, "W": 43, "N": 44, "P": 45, "F": 46, "C": 47}
 NOT_A_TILE = ("riichi", "kan", "tsumo", "pass", "ryukyoku")
 
@@ -129,7 +134,7 @@ def live_tile_table(games: list[list[tuple]], hero: bool) -> dict:
 
 
 def discard_rows(g: dict) -> list[dict]:
-    """Each of the user's discards before their own riichi, with Mortal's rating of it and whether it dealt in."""
+    """Each of the user's discards before their own riichi, with Mikiri's rating of it and whether it dealt in."""
     import review_win_speed as ws
     import tenhou_replay as tr
     from tenhou_replay import base
@@ -158,24 +163,24 @@ def discard_rows(g: dict) -> list[dict]:
     return out
 
 
-def marker(rows: list[dict], games: int, per_1000: float) -> dict:
-    """How often a tile Mortal rates under 25% deals in, beside a tile it accepts, from hands not tenpai after the cut."""
+def marker(rows: list[dict], games: int, per_1000: float, bar: float = LOW) -> dict:
+    """How often a tile Mikiri rates under 25% deals in, beside a tile it accepts, from hands not tenpai after the cut."""
     def line(sel: list[dict]) -> dict:
         n, hits, pts = len(sel), sum(1 for r in sel if r["paid"]), sum(r["paid"] for r in sel)
         return {"throws": n, "a_game": round(n / games, 2), "deal_ins": hits, "deal_in_pct": rr.pct(hits, n, 2), "points": pts, "points_a_throw": round(pts / n, 1) if n else 0}
 
     far = [r for r in rows if r["after"] > 0]
-    low, ok = [r for r in far if r["mortal"] < LOW], [r for r in far if r["mortal"] >= LOW]
+    low, ok = [r for r in far if r["mortal"] < bar], [r for r in far if r["mortal"] >= bar]
     out = {"not_tenpai": {"disliked": line(low), "accepted": line(ok)}}
     live = [r for r in far if r["riichi"] and not r["safe"]]
-    out["live_at_a_riichi"] = {"disliked": line([r for r in live if r["mortal"] < LOW]), "accepted": line([r for r in live if r["mortal"] >= LOW])}
+    out["live_at_a_riichi"] = {"disliked": line([r for r in live if r["mortal"] < bar]), "accepted": line([r for r in live if r["mortal"] >= bar])}
     # if the disliked throws had cost what the accepted ones cost, per throw
     spare = sum(r["paid"] for r in low) - len(low) * sum(r["paid"] for r in ok) / len(ok)
     out["at_the_accepted_cost"] = {"points_a_game": round(spare / games), "rank_points_a_game": round(spare / games * per_1000 / 1000, 1)}
     return out
 
 
-def levers(games: list[dict], replay_index: dict) -> tuple[dict, list[dict]]:
+def levers(games: list[dict], replay_index: dict, bar: float = LOW) -> tuple[dict, list[dict]]:
     """Each deal-in class, and the fourths and rank points if its points went back on the recorded final scores."""
     n = len(games)
     deals, _ = mc.deal_ins_and_riichis([replay_index[g["uuid"]] for g in games])
@@ -186,7 +191,7 @@ def levers(games: list[dict], replay_index: dict) -> tuple[dict, list[dict]]:
                               for w in h["end"]["wins"] if w["from"] == d["hero"] and w["seat"] != d["hero"]]
     for d in deals:
         d["winner"] = next(x[2] for x in winners[d["game"]] if x[0] == d["round"] and x[1] == d["paid"])
-        low = d["mortal"] is not None and d["mortal"] < LOW
+        low = d["mortal"] is not None and d["mortal"] < bar
         d["class"] = ("cut_disliked" if low else "cut_accepted") if d["kind"] == "cut" else ("riichi_disliked" if low else "riichi_accepted")
 
     def handed_back(pick) -> tuple[int, float]:
@@ -213,7 +218,7 @@ def levers(games: list[dict], replay_index: dict) -> tuple[dict, list[dict]]:
 
 
 def cut_cases(games: list[dict], deals: list[dict]) -> list[dict]:
-    """The deal-ins on a tile Mortal rated under 25%: what the hand was, and what Mortal's tile would have done."""
+    """The deal-ins on a tile Mikiri rated under 25%: what the hand was, and what Mikiri's tile would have done."""
     import review_win_speed as ws
     import tenhou_replay as tr
     from tenhou_replay import base
@@ -269,6 +274,75 @@ def cut_summary(cases: list[dict]) -> dict:
             "into": {k: {"count": into[k], "points": sum(c["paid"] for c in cases if c["into"] == k)} for k in ("riichi", "caller", "dama")},
             "late_not_tenpai": {"from_turn": LATE, "count": len(late), "points": sum(c["paid"] for c in late)},
             "average_turn": round(float(np.mean([c["turn"] for c in cases])), 1)}
+
+
+def luckyj_baseline() -> dict:
+    """LuckyJ's own seat under the same reviewer: how often it throws a tile rated under 25% (and under 5%) from a hand not
+    tenpai after the cut, and how often those throws deal in. Rows: ``scripts/contrast/mortal_run.py --hero-only`` run with the
+    reviewer, matched to the hero's discards of each hand in order (a hand whose counts differ is dropped)."""
+    import review_win_speed as ws
+    import tenhou_replay as tr
+
+    tiles = [f"{n}{s}" for s in "mps" for n in range(1, 10)] + list("ESWNPFC") + ["5mr", "5pr", "5sr"]
+    lj = {g["uuid"]: g for g in json.loads(cc.LJ_MANIFEST.read_text(encoding="utf-8")) if g["mode"] == "tenhou-tokujou"}
+    rows: dict[tuple, list] = {}
+    order: list[str] = []
+    for line in LJ_ROWS.read_text().splitlines()[:LJ_LINES]:
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if r["g"] not in order:
+            order.append(r["g"])
+        if r["kind"] == "discard" and r["next"] == "dahai" and len(r["p"]) >= 2:
+            rows.setdefault((r["g"], r["li"]), []).append(r)
+    order = order[:-1]  # the last game may be cut off
+    tot: Counter = Counter()
+    dropped = 0
+    for gid in order:
+        g = lj[gid]
+        hero = g["hero_seat"]
+        for li, log in enumerate(tr.load_logs(str(ROOT / g["file"]))):
+            rs = rows.get((gid, li), [])
+            if not rs:
+                continue
+            game = tr.replay(log)
+            evs, res = game["events"], game["result"]
+            paid = 0
+            if res and res[0] == "和了":
+                for j in range(1, len(res) - 1, 2):
+                    deltas, detail = res[j], res[j + 1]
+                    if detail[0] != detail[1] and detail[1] == hero:
+                        paid -= deltas[hero]
+            last = max(e["index"] for e in evs if e["seat"] == hero and e.get("tile") is not None)
+            mine = [e for e in evs if e["seat"] == hero and e.get("tile") is not None and not e["riichi"]
+                    and not (e["riichi_seats"][hero] is not None and e["riichi_seats"][hero] < e["index"])]
+            if len(mine) != len(rs):
+                dropped += 1
+                continue
+            for e, r in zip(mine, rs):
+                a = tiles.index(r["next_pai"]) if r["next_pai"] in tiles else None
+                if a is None or str(a) not in r["p"]:
+                    continue
+                dealt = bool(paid) and e["index"] == last
+                for name, bar in (("any_25", LOW), ("any_5", FLAG)):  # whatever the hand's distance: chapter 51's cut_disliked class
+                    if r["p"][str(a)] < bar:
+                        tot[name + "_deal_ins"] += dealt
+                if ws.hand_shanten(e["hand_after"], e["meld_tiles"], e["closed"]) > 0:
+                    tot["throws"] += 1
+                    tot["deal_ins"] += dealt
+                    for name, bar in (("under_25", LOW), ("under_5", FLAG)):
+                        if r["p"][str(a)] < bar:
+                            tot[name + "_throws"] += 1
+                            tot[name + "_deal_ins"] += dealt
+    n = len(order)
+    out = {"games": n, "hands_dropped": dropped, "throws_a_game": round(tot["throws"] / n, 1), "deal_ins_a_game": round(tot["deal_ins"] / n, 3)}
+    for name in ("under_25", "under_5"):
+        k, d = tot[name + "_throws"], tot[name + "_deal_ins"]
+        rest_k, rest_d = tot["throws"] - k, tot["deal_ins"] - d
+        out[name] = {"any_hand_deal_ins": tot["any_" + name[6:] + "_deal_ins"], "any_hand_deal_ins_a_game": round(tot["any_" + name[6:] + "_deal_ins"] / n, 3), "throws": k, "share_pct": rr.pct(k, tot["throws"]), "throws_a_game": round(k / n, 1), "deal_ins": d, "deal_ins_a_game": round(d / n, 3),
+                     "deal_in_pct": rr.pct(d, k, 2), "the_rest_deal_in_pct": rr.pct(rest_d, rest_k, 2)}
+    return out
 
 
 def main() -> None:
@@ -345,16 +419,27 @@ def main() -> None:
     live["gap_to_luckyj"] = {"points_a_game": a["points_a_game"] - b["points_a_game"], "rank_points_a_game": round((a["points_a_game"] - b["points_a_game"]) * per_1000 / 1000, 1),
                              "z_deal_in_rate": rr.two_prop_z((a["deal_ins"], a["throws"]), (b["deal_ins"], b["throws"]))}
 
-    # --- Mortal as the marker, the levers and the cases -----------------------------------------------------------
+    # --- Mikiri as the marker, the levers and the cases -----------------------------------------------------------
     replay_index = {g["id"]: g for g in json.loads((REPLAYS / "index.json").read_text())["games"]}
     mark = marker([r for g in discards for r in g], len(since), per_1000)
     lev, deals = levers(since, replay_index)
+    flag_mark = marker([r for g in discards for r in g], len(since), per_1000, FLAG)
+    flag_lev, _ = levers(since, replay_index, FLAG)  # the same classes at the replay page's flag, under 5%
+    far = [r for g in discards for r in g if r["after"] > 0]
+    yours = {"throws": len(far), "under_25_share_pct": rr.pct(sum(1 for r in far if r["mortal"] < LOW), len(far)), "under_5_share_pct": rr.pct(sum(1 for r in far if r["mortal"] < FLAG), len(far))}
+    baseline = {"you": yours, "luckyj": luckyj_baseline()}
+    # what bringing your count of deal-ins on a flagged tile down to LuckyJ's would keep, at your average payment
+    for name, classes in (("under_25", lev["classes"]), ("under_5", flag_lev["classes"])):
+        mine, theirs = classes["cut_disliked"], baseline["luckyj"][name]["any_hand_deal_ins_a_game"]
+        spare = (mine["a_game"] - theirs) * mine["average"]
+        baseline[name + "_to_luckyjs_count"] = {"deal_ins_a_game": mine["a_game"], "luckyj_deal_ins_a_game": theirs, "fewer_a_game": round(mine["a_game"] - theirs, 2),
+                                                "points_a_game": round(spare), "rank_points_a_game": round(spare * per_1000 / 1000, 1)}
     cases = cut_cases(since, deals)
     new_ids = {g["uuid"] for g in new}
     cuts = {"since_the_guide": cut_summary(cases), "new_games": cut_summary([c for c in cases if c["game"] in new_ids]), "list": cases}
 
     out = {"guide": GUIDE, "new_from": NEW_FROM, "games": {"all": n, "before": n_before, "since": len(since), "run": n_run, "new": n_new}, "rank_points_per_1000_points": per_1000,
-           "results": results, "chapter_50_check": check, "pace": pace, "climb": climb, "edges": edges, "live_tiles": live, "mortal_marker": mark, "levers": lev, "cuts": cuts}
+           "results": results, "chapter_50_check": check, "pace": pace, "climb": climb, "edges": edges, "live_tiles": live, "mortal_marker": mark, "levers": lev, "at_5_percent": {"marker": flag_mark, "levers": flag_lev}, "luckyj_baseline": baseline, "cuts": cuts}
     Path(out_path).write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     print(f"wrote {out_path}")
 

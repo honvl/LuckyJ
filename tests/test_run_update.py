@@ -51,7 +51,7 @@ class TheResultsTests(unittest.TestCase):
         self.assertEqual((p["second"]["z_vs_before"], p["run"]["z_vs_before"]), (3.0, 3.8))
         s = DATA["speed"]
         self.assertEqual([(s[k]["you_removed_by_turn_9"], s[k]["others_removed_by_turn_9"]) for k in ("before", "second")], [(2.35, 2.32), (2.48, 2.31)])
-        self.assertEqual([DATA["mortal"][k]["flagged_a_game"] for k in ("before", "first", "second")], [11.44, 10.4, 9.33])
+        self.assertEqual([DATA["mortal"][k]["flagged_a_game"] for k in ("before", "first", "second")], [20.65, 19.0, 16.93])
 
 
 class TheLoneRiichiTests(unittest.TestCase):
@@ -65,11 +65,11 @@ class TheLoneRiichiTests(unittest.TestCase):
 class TheDealInTests(unittest.TestCase):
     def test_the_disliked_deal_ins(self):
         d = DATA["deal_ins"]
-        self.assertEqual((d["count"], d["mortal_under_25"], sum(x["paid"] for x in d["low"])), (17, 7, 35100))
-        self.assertEqual(round(35100 / 15), 2340)
+        self.assertEqual((d["count"], d["mortal_under_25"], sum(x["paid"] for x in d["low"])), (17, 7, 29700))
+        self.assertEqual(round(29700 / 15), 1980)
         by = {(x["game"][:15], x["round"]): x for x in d["list"]}
-        want = [(("261023-0dd4b0d4", "South 2-1"), "5s", 13, 8000, 0.002), (("261023-40608f64", "East 4-1"), "1s", 11, 8300, 0.064),
-                (("261024-a1892da4", "South 4-0"), "7s", 8, 8000, 0.007), (("261024-a2a0e15e", "East 1-0"), "1p", 13, 3900, 0.005)]
+        want = [(("261023-0dd4b0d4", "South 2-1"), "5s", 13, 8000, 0.0), (("261023-40608f64", "East 4-1"), "1s", 11, 8300, 0.998),
+                (("261024-a1892da4", "South 4-0"), "7s", 8, 8000, 0.0), (("261024-a2a0e15e", "East 1-0"), "1p", 13, 3900, 0.0)]
         for key, tile, turn, paid, mortal in want:
             x = by[key]
             self.assertEqual((x["tile"], x["turn"], x["paid"], x["mortal"]), (tile, turn, paid, mortal))
@@ -87,9 +87,9 @@ class TheChapterTests(unittest.TestCase):
         for phrase in ("15 more games: 5 firsts, 4 seconds, 4 thirds and 2 fourths, +473 rank points", "31.5 a game", "25 games at +1,339, 53.6 a game", "1,057 over 93 games", "11.4 a game", "2,396 over 68",
                        "57, 57, 58, 45", "7, 2, 0, 1", "5, 4, 4, 2", "12, 6, 4, 3", "22.4%", "30.1%", "33.1%", "31.9%", "16.5%, 198 of 1,201", "29.5%, 18 of 61", "29.3%, 24 of 82", "29.4%, 42 of 143",
                        "31.2%", "38.8%", "37.0%", "37.7%", "36.0%", "40.8%", "40.3%", "40.5%", "74 of 947, 7.8%", "0 of 41", "4 of 65", "4 of 106", "3.4", "3.9",
-                       "24 of 82 hands dealt 4-shanten or worse, 29.3%", "3.8 standard errors", "2.48 shanten", "2.31", "2.35", "2.32", "3.1 standard errors", "9.33", "11.44",
-                       "0 times in 41 such hands", "4 in 65, where 5.1 would be usual", "8.3 expected is a 7.6% chance", "17 times", "7 of them under 25%", "35,100 points, 2,340 a game", "1,524",
-                       "98.4%", "6.4%", "8,300", "98.8%", "8,000", "3,900", "11,200", "11,900", "12,900", "6,000", "55 games", "29%"):
+                       "24 of 82 hands dealt 4-shanten or worse, 29.3%", "3.8 standard errors", "2.48 shanten", "2.31", "2.35", "2.32", "3.1 standard errors", "16.93", "20.65",
+                       "0 times in 41 such hands", "4 in 65, where 5.1 would be usual", "8.3 expected is a 7.6% chance", "17 times", "7 of them under 25%", "29,700 points, 1,980 a game", "2,575",
+                       "100%", "99.8%", "8,300", "91.0%", "99.3%", "8,000", "3,900", "11,200", "11,900", "12,900", "6,000", "55 games", "29%"):
             self.assertIn(phrase, text, phrase)
 
     def test_the_japanese_keeps_every_number(self):
@@ -108,6 +108,12 @@ class TheChapterTests(unittest.TestCase):
             self.assertEqual(links, want)
             for link in links:
                 self.assertTrue((ROOT / "site" / "replays" / f"{link.split('g=')[1].split('&')[0]}.json").exists(), link)
+
+    def test_the_chapter_says_mikiri_is_the_reviewer(self):
+        for lang in PAGES:
+            self.assertEqual(section(lang).count('id="mikiri-run-update"'), 1)
+            self.assertFalse("Mortal" in re.sub(r"<code>.*?</code>", "", section(lang)), lang)
+            self.assertEqual(len(re.findall(r'<mark id="fix-50-mikiri-\d" class="guide-changed">', section(lang))), 2)
 
     def test_the_voice(self):
         for lang in PAGES:
