@@ -9,7 +9,7 @@ of the personal guide (`site/honver.html#early-safe-tiles`).
 
 8 new games (28 September 17:00 to 23:30, 80 hands, places 3, 1, 2, 2, 2, 1, 2, 1, +683 rank points), 123 since
 January. Scripts: `scripts/contrast/hands_all.py` (hand ledger), `scripts/review_recent_games.py ranks`,
-`scripts/mine_early_safe_tiles.py` (leftovers, riichi, report), Mortal's ratings from `site/replays/`.
+`scripts/mine_early_safe_tiles.py` (leftovers, riichi, report), Mikiri's ratings from `site/replays/` (rebuilt 18 December 2026; the 29 September text used Mortal's).
 
 | | 94 before 24 Sep | 21 games 24-28 Sep | 8 new games | 29 since 24 Sep | LuckyJ (1,079 Tokujou) |
 |---|---|---|---|---|---|
@@ -22,12 +22,16 @@ January. Scripts: `scripts/contrast/hands_all.py` (hand ledger), `scripts/review
 Rank points: 94 before, places 24/28/26/22%, -10.3 a game, average place 2.46; 29 since 24 September, 28/34/31/7%,
 +39.4 a game, 2.17. LuckyJ Tokujou: 31.7/27.5/23.9/16.9%, 2.26.
 
-## The ten deal-ins of the 8 new games, with Mortal
+## The ten deal-ins of the 8 new games, with Mikiri
 
-Mortal's probability for the tile cut: 7p 100%, 5s 100%, S 70%, 4s 100%, 8m 98%, 3m 98%, 4s 99% (seven of its own
-choices); two forced after the player's riichi (declarations: Mortal riichi 100%, and 35% against 64% for 9m); one
-mistake: 260929-8e871836 East 1-0 turn 4, East cut into kamicha's riichi from their third discard (Mortal 7s 67%,
-chun 30%, East 1%).
+Mikiri's probability for the tile cut (Mortal's in brackets): 3m 100% (98), 4s 100% (100), 5s 100% (100), 7p 100% (100),
+which are its own first choices, four of the ten. Two were forced after the player's riichi (declarations: Mikiri riichi
+78% and 100%; Mortal 35% against 64% for 9m, and 100%). The other four Mikiri cuts differently: 260929-8e871836 East
+1-0 turn 4, East cut into kamicha's riichi from their third discard (Mikiri 7s 70%, 5p 25%, 3p 5%, East under 1%;
+Mortal 7s 67%, chun 30%, East 1%); 260929-68b62fbc East 2-0 turn 4, South into toimen's riichi (Mikiri 9p 98%, South
+2%; Mortal South 70%, 9p 28%; all four 9p were in view, three in the hand and one in the chi); 260929-f97fbc75 East 4-1
+turn 18, 4s (Mikiri chun 59%, 9s 41%, 4s 0.0%; Mortal 4s 99%); 260929-6cfccc52 South 4-0 turn 9, 8m (Mikiri 4s 61%, 2s
+38%; Mortal 8m 98%). Mortal had matched seven of the ten; Mikiri matches four.
 
 ## Safe tiles early (`analysis/early-safe-tiles-honver-2026-09-29.txt`)
 
@@ -35,9 +39,13 @@ chun 30%, East 1%).
   (71.3%), middle tiles 28/71 (48.2%), two guest winds on discards 1-2 14/32 (23.2%), from discard 3 6/13 (67.9%).
 - A live value honor against a guest wind already out: 29/203 value honor first (LuckyJ 25.3%, -4.5 SD). LuckyJ by
   discard 2/11/35/60/71/72%, fitted crossing 3.54; the player 0/3/14/35/54/66%, crossing 4.77.
-- Mortal on the player's same turns (weight on the live tile of the two): value honor 13.2% overall
-  (5/10/15/20/32/36% by discard 1-6); two guest winds 46.0% on discards 1-2 and 38.8% from 3; terminals 53.6/69.0%;
-  middles 35.1/31.6%. So on honors the player plays Mortal's way and LuckyJ is the outlier: style, not a leak.
+- Mikiri on the player's same turns (weight on the live tile of the two, p(live) / (p(live) + p(safe)), the same
+  way Mortal's was taken; the 29 September run is reproduced exactly from the old replays: 13.2%, 5/10/15/20/32/36%,
+  46.0/38.8%): value honor 30.9% overall (13/30/42/45/71/52% by discard 1-6; one of the 203 turns is left out because
+  Mikiri's list held neither tile); two guest winds 40.9% on discards 1-2 and 51.5% from 3; terminals 58.5% on
+  discards 1-2 and 66.7% from 3; middles 50.8% (5 turns) and 37.1%. Mortal's were 13.2%, 46.0/38.8%. So on the value honor
+  Mikiri sides with LuckyJ against the player (14.3% vs 30.9% and 25.3%); on guest winds Mikiri is nearer the player. The
+  honor order is a gap to close for the value honor; the guest-wind order stays a style.
 - Riichi faced while not tenpai (490 of the player's, LuckyJ's 6,668 at the same declarer discard): genbutsu held
   1.84 vs 1.90, none 17.8% vs 18.1%, first reply live 20.2% vs 20.2%, dealt in to it 7.6% vs 6.0%. By the declarer's
   fourth discard: none 42.9% vs 42.6%.
