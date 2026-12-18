@@ -49,3 +49,16 @@ Live cuts while a safe tile was in hand, by best shanten (tenpai / 1 / 2 / 3+): 
 40.0 / 13.5 / 10.5 / 11.8%; LuckyJ 38.3 / 16.6 / 6.2 / 2.9%. Of the ten far-hand live cuts in the last 11, seven
 were Mortal's first choice (mostly early live honors, 93 to 100%); the three against it were the two turns of
 261003-3b706dd7 East 4-0 above and 261003-5792c141 East 3-0 turn 12 (8m, Mortal 6s 98%). None dealt in.
+
+## Rebuilt with Mikiri, 18 December 2026
+
+Decision sets as above (decisions with more than one option in the Mortal replays, the same ones kept for Mikiri;
+rebuilt at 2baf899, 160 games, the Mortal figures reproduce exactly). Mikiri's first choice: 69.3% of 14,189
+decisions before 24 September, 68.2% of 6,098 on 24-30 September, 70.0% of 1,850 in the first 14 of the last 25,
+67.8% of 1,501 in the last 11. Calls: the user called 24.1% of 315 chances in the last 11 where Mikiri's call
+probability averaged 24.4%. The three deal-ins of 261002-b0ec9f2d: East 2-0 turn 19 C 100%; East 3-0 turn 8 riichi
+100% but the declaring tile 7s 100% against the user's 6s 0%; East 4-1 turn 9 riichi 100%. 261003-9f797d54 East 4-1
+turn 15: 1p 99.8%, the user's 3s 0%. 261003-3b706dd7 East 4-0 turns 10 to 13: 8m 99.9 to 100%. Far-hand live cuts
+(10 of 93 turns): Mikiri's first choice on 3 (261002-b0ec9f2d East 3-1 turn 7; 261003-8d7d08a9 East 3-0 turns 4 and 5), 38 and 39%
+second choices on 2 (261002-b0ec9f2d East 3-1 turn 8; 261003-9f797d54 East 3-1 turn 9). The Mortal note above said
+seven of ten; the same count on the committed replays gives six.

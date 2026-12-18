@@ -81,3 +81,12 @@ No yaku 56% (54), 1-2 han 26% (34), 3 han 2 of 23, 4+ han 4 of 36.
 
 Chapter 23 counted a hand by its best winning tile. Against callers from turn 10 with nobody in riichi, LuckyJ
 declared 13 of 39 such 5+ han hands; counted on every winning tile, 2 of 23.
+
+## Rebuilt with Mikiri, 18 December 2026
+
+`dama-value-2026-10-01.json` was rerun at 3ab7771 (140 games) with the replays' ratings swapped for Mikiri's; the old
+run reproduced the committed file exactly. Only the Mikiri fields moved (the keys keep the name `mortal`): its
+expected declared riichis in the 7 recent big hands 1.89 to 2.03, its mean weight on the riichi at the first
+tenpai 72.0 to 62.7% (17 games) and 87.0 to 84.5% (5 newest games), the three deal-in riichis 0.023/0.997/0.999 to
+0/1/1, and the card turns (made mangan 7p 100% riichi 0%, haneman 8p 97%, shanpon 3s 100% dama, chase 7m 100%).
+Mikiri rates under 25% 18.9% of LuckyJ's own 594 riichis and 23.9% of the user's 678 (bot C, `tmp/mikiri/kinds.json`).

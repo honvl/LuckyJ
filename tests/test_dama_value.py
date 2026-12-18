@@ -68,11 +68,11 @@ class ProseTests(unittest.TestCase):
         big = DATA["you"]["big"]
         self.assertEqual((big["recent"]["hands"], big["recent"]["declared"]), (7, 5))
         self.assertEqual(half_up(big["recent"]["luckyj_expects"]), 3)
-        self.assertEqual(half_up(big["recent"]["mortal_expects"]), 2)
+        self.assertEqual(half_up(big["recent"]["mortal_expects"]), 2)  # Mikiri's weights; the key keeps the old name
         self.assertEqual((big["before"]["hands"], big["before"]["declared"]), (53, 25))
         self.assertEqual(half_up(big["before"]["luckyj_expects"]), 27)
         text = chapter()
-        for phrase in ("5 of your 7 first tenpais", "about 3 and Mortal", "25 declared out of 53, against 27 expected"):
+        for phrase in ("5 of your 7 first tenpais", "about 3 and Mikiri", "25 declared out of 53, against 27 expected"):
             self.assertIn(phrase, text)
 
     def test_how_often_you_declare(self):
@@ -82,7 +82,7 @@ class ProseTests(unittest.TestCase):
         newest = per["newest"]
         self.assertEqual(newest["first_tenpais"], 13)
         self.assertEqual(round(newest["first_tenpais"] * newest["first_declared_pct"] / 100), 12)
-        self.assertEqual(half_up(newest["first_mortal_pct"]), 87)
+        self.assertEqual(half_up(newest["first_mortal_pct"]), 85)
         riichis = DATA["you"]["newest_riichis"]
         self.assertEqual((riichis["riichis"], riichis["won"], riichis["dealt"], riichis["neither"]), (14, 4, 3, 7))
         self.assertEqual(sum(w >= 0.99 for w in riichis["dealt_mortal"]), 2)
@@ -184,22 +184,22 @@ class ProseTests(unittest.TestCase):
 
 
 class CardTests(unittest.TestCase):
-    def test_the_cards_quote_mortal_and_luckyj(self):
+    def test_the_cards_quote_mikiri_and_luckyj(self):
         made = example("East 2-3")
         self.assertEqual(made["mortal_first"][0], "7p")
-        self.assertEqual(half_up(100 * made["mortal_first"][1]), 94)
-        self.assertEqual(made["mortal_riichi"], 0.055)
+        self.assertEqual(half_up(100 * made["mortal_first"][1]), 100)
+        self.assertEqual(made["mortal_riichi"], 0.0)
         self.assertIn("75% at its 6th turn and 18% at its 11th", spot("made-mangan-turn-eleven")["luckyj"])
         haneman = example("South 2-0")
-        self.assertEqual((haneman["mortal_first"][0], half_up(100 * haneman["mortal_first"][1])), ("8p", 98))
+        self.assertEqual((haneman["mortal_first"][0], half_up(100 * haneman["mortal_first"][1])), ("8p", 97))
         self.assertEqual(half_up(fitted("4", 11)), 48)
         self.assertIn("48%", spot("riichi-made-haneman")["luckyj"])
         shanpon = dict(example("South 4-0")["mortal_top"])
-        self.assertEqual([half_up(100 * shanpon[k]) for k in ("5s", "3s")], [58, 34])
-        self.assertEqual(half_up(100 * (1 - example("South 4-0")["mortal_riichi"])), 95)
+        self.assertEqual([half_up(100 * shanpon[k]) for k in ("3s",)], [100])
+        self.assertEqual(half_up(100 * (1 - example("South 4-0")["mortal_riichi"])), 100)
         chase = example("East 1-0")
-        self.assertEqual((chase["mortal_first"][0], half_up(100 * chase["mortal_first"][1])), ("7m", 97))
-        self.assertEqual(half_up(100 * (1 - example("East 4-0")["mortal_riichi"])), 96)
+        self.assertEqual((chase["mortal_first"][0], half_up(100 * chase["mortal_first"][1])), ("7m", 100))
+        self.assertEqual(half_up(100 * (1 - example("East 4-0")["mortal_riichi"])), 100)
         self.assertGreater(example("South 1-0")["mortal_riichi"], 0.95)
 
     def test_both_editions_name_the_same_turns(self):

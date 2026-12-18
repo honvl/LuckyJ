@@ -55,3 +55,9 @@ single caller with one call, nobody in riichi; curves fitted per discard over th
   kamicha's manzu half flush, 5,200 (Mortal 6m 100% by then).
 - South 1-0, turn 13: riichi with [[7s]] from 2,000 in last (pinfu dora 1, 5s-8s) over the genbutsu [[6s]] shanpon;
   Mortal 100%. Shimocha's toitoi (7s/F) took it, 5,200, and the user went below zero.
+
+## Rebuilt with Mikiri, 18 December 2026
+
+Only the quoted turns change (the figures are LuckyJ's). East 4-1, turns 4, 5, 7: the live tile at 100%; turn 6:
+genbutsu 1m 51%, user's 2s 49%. East 3-0 turn 13: genbutsu 3s 91%, 8m 8%, 8p 0.2%, so by Mikiri not a slip (LuckyJ's
+98.8% habit still says keep the tenpai on a safe tile). South 1-0 turn 13: riichi 100%, 7s 100%.

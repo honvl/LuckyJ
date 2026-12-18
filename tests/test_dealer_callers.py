@@ -109,7 +109,7 @@ class TheDealerTests(unittest.TestCase):
 class TheChapterTests(unittest.TestCase):
     def test_the_prose_carries_the_figures(self):
         text = prose("en")
-        for phrase in ("from 21% to 24%", "62% at the dealer", "53% at their 8th", "96 to 99%", "24% after three in a row",
+        for phrase in ("from 21% to 24%", "62% at the dealer", "53% at their 8th", "4th, 5th and 7th turns, at 100%", "24% after three in a row",
                        "41% against 30%", "55% against 34%", "5,949", "3,759", "65% of the time at another caller",
                        "64% of the time at the 14th", "the 9th discard for a far hand and the 10th", "1.0 times per 100",
                        "honor 0.7", "1.4 times", "2.2 of a live", "45% of the time", "55% after", "98.8%", "3.5%",
