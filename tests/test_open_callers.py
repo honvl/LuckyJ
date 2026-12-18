@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FIGURES = json.loads((ROOT / "analysis/open-callers-2026-09-27.json").read_text(encoding="utf-8"))
+MIKIRI = json.loads((ROOT / "analysis/open-callers-mikiri-2026-12-17.json").read_text(encoding="utf-8"))
 PAGES = ("points.html", "ja.html")
 GROUPS = FIGURES["groups"]
 
@@ -63,28 +64,41 @@ class FigureTests(unittest.TestCase):
         kinds = REAL["kinds"]["far"]["LuckyJ"]
         out += [f"{kinds[k]['spots']:,}" for k in ("safe tile is the best tile", "only safe tiles keep shanten")]
         out += [f"{half_up(fitted(FAR['costly'][block]['LuckyJ'], 10))}%" for block in ("1", "2+")]
-        mortal = REAL["mortal"]["far"]
-        out += [pct(mortal[band][who]) for band in ("under 15%", "over 75%") for who in ("Mortal", "LuckyJ", "Tokujou")]
+        # Mikiri on LuckyJ's seat, beside LuckyJ and the Tokujou humans on the published (all-games) rows
+        far = REAL["mortal"]["far"]
+        mikiri = MIKIRI["real_choices_mikiri"]["far"]
+        out += [pct(far[band][who]) for band in ("under 15%", "over 75%") for who in ("LuckyJ", "Tokujou")]
+        out += [pct(mikiri[band][who]) for band in ("under 15%", "over 75%") for who in ("Mikiri", "LuckyJ")]
+        out += [f"{mikiri[band]['n']:,}" for band in ("under 15%", "over 75%")]
+        out.append(str(MIKIRI["games_rated"]))
         dora = f["dora_pon"]
         out += [pct(v) for g in GROUPS for v in dora["live_cut_pct"][g] + dora["far_live_cut_pct"][g]]
-        out += [pct(v) for v in dora["mortal_live_cut_pct"] + dora["caller_tenpai_pct"] + [dora["dora_pon_share_pct"]]]
+        out += [pct(v) for v in dora["caller_tenpai_pct"] + [dora["dora_pon_share_pct"]]]
         out += [f"{v:,}" for v in dora["caller_win_value"] + dora["deal_in_cost"][1:]]
         out += [f"{half_up(v)}%" for v in dora["live_cut_pct"]["LuckyJ"] + dora["far_live_cut_pct"]["LuckyJ"] + dora["caller_tenpai_pct"]]
         out += [f"{round(dora['deal_in_cost'][0], -3):,}", f"{round(dora['deal_in_cost'][1], -2):,}"]
+        mdora = MIKIRI["dora_pon"]
+        out += [pct(v) for v in mdora["mikiri_live_cut_pct"] + mdora["luckyj_live_cut_pct"]] + [f"{v:,}" for v in mdora["n"]]
+        mpassed = MIKIRI["passed"]
+        out += [pct(mpassed["mikiri_cut_pct"]), pct(mpassed["luckyj_cut_pct"]), str(mpassed["n"])]
         passed = f["passed"]
         out += [pct(passed["cut_pct"][g]) for g in GROUPS] + [f"{passed['n'][g]:,}" for g in GROUPS]
-        out += [pct(passed["mortal_cut_pct"]), f"{passed['cuts']:,}"]
+        out += [f"{passed['cuts']:,}"]
         wait = f["half_wait"]
         out += [f"{wait['dilemmas'][g]:,}" for g in GROUPS]
         out += [pct(v) for g in GROUPS for v in wait["safe_pct_by_row"][g]]
-        out += [pct(v) for v in wait["mortal_safe_pct_by_row"] + wait["safe_pct_by_keep"]["LuckyJ"] + wait["live_tile_on_wait_pct_by_row"]]
+        out += [pct(v) for v in wait["safe_pct_by_keep"]["LuckyJ"] + wait["live_tile_on_wait_pct_by_row"]]
         out += [pct(wait["safe_pct_by_value"]["LuckyJ"][0]), pct(wait["safe_pct_by_value"]["LuckyJ"][2])]
         out += [f"+{wait['humans_net_by_row']['wide'][2]:,}", f"+{wait['humans_net_by_row']['safe'][2]:,}"]
-        out += [str(wait["closed_with_yaku_n_luckyj"]), pct(wait["closed_with_yaku_safe_pct_luckyj"]), pct(wait["mortal_closed_with_yaku_safe_pct"])]
+        out += [str(wait["closed_with_yaku_n_luckyj"]), pct(wait["closed_with_yaku_safe_pct_luckyj"])]
+        mwait = MIKIRI["half_wait"]
+        out += [pct(v) for v in mwait["mikiri_safe_pct_by_row"]] + [str(v) for v in mwait["n_by_row"]]
+        out += [pct(mwait["mikiri_closed_with_yaku_safe_pct"])]
         declare = f["riichi_open"]
         out += [str(declare["spots"][g]) for g in GROUPS]
         out += [pct(declare[key][g]) for key in ("declared_pct", "declared_wide_pct") for g in GROUPS]
-        out += [pct(declare["mortal_declared_pct"]), pct(declare["mortal_declared_wide_pct"])]
+        mdec = MIKIRI["riichi_open"]
+        out += [pct(mdec["mikiri_declared_pct"]), pct(mdec["mikiri_declared_wide_pct"]), str(mdec["mikiri_declared_n"])]
         return out
 
     def test_every_figure_matches_the_artifact_in_both_editions(self):

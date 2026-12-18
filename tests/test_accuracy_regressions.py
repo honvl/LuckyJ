@@ -6,6 +6,11 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# Rated by Mikiri, one showcased replay has no endorsement left: no NAGA head and not Mikiri sides with LuckyJ. The
+# examples were picked with Mortal's backing in view and are not re-picked; this one stays, and its card shows the
+# "unsupported" badge.
+KEPT_WITHOUT_ENDORSEMENT = {("point-09", 496)}
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import analyze_luckyj as analysis  # noqa: E402
@@ -54,7 +59,7 @@ class AccuracyRegressionTests(unittest.TestCase):
                 self.assertEqual(case["room"], "Tokujou")
                 self.assertEqual(case["room_code"], "0029")
                 self.assertIn(mortal.example_signature(point, case), mortal_rows)
-                if point != "point-12":
+                if point != "point-12" and (point, case["game"]) not in KEPT_WITHOUT_ENDORSEMENT:
                     self.assertNotIn(case["evidence_tier"], {"unsupported", "unverified"})
 
 

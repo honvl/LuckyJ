@@ -352,3 +352,26 @@ hand by choice: wide riichi +2,458, safe riichi +2,332, wide dama +1,906, safe d
   and the Tokujou humans' callers include LuckyJ.
 - Safety labels come from the caller's river and suji only; kabe, the passed tile and reads of the
   caller's yaku are not in the label, so "live" is a floor on what a strong player would call safe.
+
+## Mikiri on LuckyJ's own seat (17 December 2026)
+
+The book's Mortal figures above (Mortal's top choice, every seat of LuckyJ's games) were replaced in the
+text by Mikiri's, the reviewer since 17 December, on LuckyJ's own seat only; the Mortal rows above stay as the
+record of the first version. The Mikiri figures are in `analysis/open-callers-mikiri-2026-12-17.json`
+(`scripts/contrast/report/mikiri_open_callers.py`). The hero-only rating of LuckyJ's seat covered 408 of its
+games when the book was written, so the turn counts are smaller than Mortal's; each Mikiri figure is shown
+beside LuckyJ's own on the same turns, and LuckyJ's own published figures are reproduced there first.
+
+| | Mikiri | LuckyJ, same spots | Mortal (every seat) |
+|---|---|---|---|
+| far hand, real choices, caller under 15% (1,160 turns) | 85.8% live | 85.9% | 80.5% |
+| far hand, real choices, caller over 75% (33 turns) | 36.4% | 30.3% | 30.9% |
+| dora pon, first nine discards: three dora, the rest (84 and 4,950 spots) | 46.4%, 63.4% | 35.7%, 62.8% | 48.8%, 59.7% |
+| the passed tile (153 spots) | 44.4% | 58.2% | 50.3% |
+| safe tenpai, rows 1 to 3 (9, 117, 76 of the 202 spots) | 22.2%, 36.8%, 46.1% | 11.1%, 36.8%, 47.4% | 6.2%, 25.9%, 34.2% |
+| closed with a yaku, safe tenpai (37 spots) | 29.7% | 29.7% | 15.4% |
+| first closed tenpai, declared (44 spots) | 63.6% | 75.0% | 77.5% |
+| declared with the live tile (27 declarations) | 74.1% | 77.4% | 83.5% |
+
+Mikiri declares like the humans (62 to 69%), not like LuckyJ or Mortal, and it goes safe in the second and
+third rows exactly as often as LuckyJ does, where Mortal went safe about as often as the humans.
