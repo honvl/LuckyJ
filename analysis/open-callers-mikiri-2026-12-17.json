@@ -1,80 +1,80 @@
 {
  "source": "scripts/contrast/report/mikiri_open_callers.py",
  "reviewer": "Mikiri, bot C, LuckyJ's own seat",
- "games_rated": 408,
+ "games_rated": 1079,
  "luckyj_cuts": 49282,
- "cuts_rated": 18745,
- "unmatched": 1,
+ "cuts_rated": 49282,
+ "unmatched": 4,
  "mikiri_fold_line": {
   "far": {
    "under 15%": {
-    "Mikiri": 77.7,
-    "LuckyJ": 77.6,
-    "n": 1859
+    "Mikiri": 78.5,
+    "LuckyJ": 76.7,
+    "n": 4868
    },
    "over 75%": {
-    "Mikiri": 27.0,
-    "LuckyJ": 20.6,
-    "n": 63
+    "Mikiri": 27.8,
+    "LuckyJ": 23.9,
+    "n": 259
    }
   },
   "one_shanten": {
    "under 15%": {
-    "Mikiri": 62.3,
-    "LuckyJ": 59.6,
-    "n": 446
+    "Mikiri": 60.3,
+    "LuckyJ": 59.4,
+    "n": 1248
    },
    "over 75%": {
-    "Mikiri": 26.2,
-    "LuckyJ": 24.3,
-    "n": 103
+    "Mikiri": 29.5,
+    "LuckyJ": 27.7,
+    "n": 339
    }
   }
  },
  "real_choices_mikiri": {
   "far": {
    "under 15%": {
-    "Mikiri": 85.8,
-    "LuckyJ": 85.9,
-    "n": 1160
+    "Mikiri": 86.3,
+    "LuckyJ": 86.0,
+    "n": 3046
    },
    "over 75%": {
-    "Mikiri": 36.4,
-    "LuckyJ": 30.3,
-    "n": 33
+    "Mikiri": 35.2,
+    "LuckyJ": 29.7,
+    "n": 145
    }
   },
   "one_shanten": {
    "under 15%": {
-    "Mikiri": 76.7,
-    "LuckyJ": 74.0,
-    "n": 288
+    "Mikiri": 73.7,
+    "LuckyJ": 73.4,
+    "n": 867
    },
    "over 75%": {
-    "Mikiri": 43.9,
-    "LuckyJ": 43.9,
-    "n": 57
+    "Mikiri": 48.4,
+    "LuckyJ": 47.8,
+    "n": 184
    }
   }
  },
  "dora_pon": {
   "mikiri_live_cut_pct": [
-   63.4,
-   46.4
+   63.6,
+   50.6
   ],
   "luckyj_live_cut_pct": [
-   62.8,
-   35.7
+   62.2,
+   44.1
   ],
   "n": [
-   4950,
-   84
+   13127,
+   245
   ]
  },
  "passed": {
-  "mikiri_cut_pct": 44.4,
-  "luckyj_cut_pct": 58.2,
-  "n": 153,
+  "mikiri_cut_pct": 47.1,
+  "luckyj_cut_pct": 59.2,
+  "n": 397,
   "n_luckyj_all_games": 397
  },
  "half_wait": {
