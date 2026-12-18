@@ -14,7 +14,7 @@ rise consistently":
   it accepts, and what each deal-in class is worth if its points are handed back on the recorded final scores;
 - the deal-ins on a tile Mikiri rated under 25%, one by one: the hand's distance from tenpai after the cut and after
   Mikiri's tile, whether Mikiri's tile was a genbutsu, whether it would have dealt in too, and the replay turn.
-- the same classes under the replay page's flag (5%), and LuckyJ's own seat under the same reviewer (lj_hero.jsonl, first 45,000 rows):
+- the same classes under the replay page's flag (5%), and LuckyJ's own seat under the same reviewer (lj_hero_full.jsonl, all 1,079 games):
   how often it throws a tile rated under 25% or 5% from a hand not tenpai, and its deal-ins on such tiles a game.
 
 usage: mine_steady_rise.py OUT.json
@@ -49,8 +49,7 @@ PEAK = datetime.datetime(2026, 10, 1, 22, 21).timestamp()
 REPLAYS = ROOT / "site" / "replays"
 LOW = 0.25
 FLAG = 0.05  # the replay page's flag: under 5%
-LJ_ROWS = ROOT / "tmp" / "mikiri" / "lj_hero.jsonl"
-LJ_LINES = 45000  # LuckyJ's rated seat-games are still being added: the first 45,000 rows, without the game cut off at the end
+LJ_ROWS = ROOT / "tmp" / "mikiri" / "lj_hero_full.jsonl"
 LATE = 15
 PACES = (5, 14, 20, 27)  # you now, the floor of the discard lever added, LuckyJ in your seat, the ceiling
 HONOR = {"E": 41, "S": 42, "W": 43, "N": 44, "P": 45, "F": 46, "C": 47}
@@ -287,7 +286,7 @@ def luckyj_baseline() -> dict:
     lj = {g["uuid"]: g for g in json.loads(cc.LJ_MANIFEST.read_text(encoding="utf-8")) if g["mode"] == "tenhou-tokujou"}
     rows: dict[tuple, list] = {}
     order: list[str] = []
-    for line in LJ_ROWS.read_text().splitlines()[:LJ_LINES]:
+    for line in LJ_ROWS.read_text().splitlines():
         try:
             r = json.loads(line)
         except ValueError:
@@ -296,7 +295,6 @@ def luckyj_baseline() -> dict:
             order.append(r["g"])
         if r["kind"] == "discard" and r["next"] == "dahai" and len(r["p"]) >= 2:
             rows.setdefault((r["g"], r["li"]), []).append(r)
-    order = order[:-1]  # the last game may be cut off
     tot: Counter = Counter()
     dropped = 0
     for gid in order:
