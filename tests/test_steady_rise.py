@@ -133,14 +133,14 @@ class TheLeverTests(unittest.TestCase):
         b = DATA["luckyj_baseline"]
         self.assertEqual(b["you"], {"throws": 23789, "under_25_share_pct": 28.9, "under_5_share_pct": 15.6})
         l = b["luckyj"]
-        self.assertEqual((l["games"], l["hands_dropped"], l["under_25"]["share_pct"], l["under_5"]["share_pct"]), (281, 0, 17.7, 7.3))
-        self.assertEqual((l["under_25"]["deal_in_pct"], l["under_25"]["the_rest_deal_in_pct"], l["under_25"]["any_hand_deal_ins_a_game"], l["under_5"]["any_hand_deal_ins_a_game"]), (1.08, 0.29, 0.263, 0.203))
-        self.assertEqual(b["under_25_to_luckyjs_count"], {"deal_ins_a_game": 0.41, "luckyj_deal_ins_a_game": 0.263, "fewer_a_game": 0.15, "points_a_game": 851, "rank_points_a_game": 7.1})
+        self.assertEqual((l["games"], l["hands_dropped"], l["under_25"]["share_pct"], l["under_5"]["share_pct"]), (1079, 2, 17.7, 7.2))
+        self.assertEqual((l["under_25"]["deal_in_pct"], l["under_25"]["the_rest_deal_in_pct"], l["under_25"]["any_hand_deal_ins_a_game"], l["under_5"]["any_hand_deal_ins_a_game"]), (1.11, 0.28, 0.278, 0.218))
+        self.assertEqual(b["under_25_to_luckyjs_count"], {"deal_ins_a_game": 0.41, "luckyj_deal_ins_a_game": 0.278, "fewer_a_game": 0.13, "points_a_game": 764, "rank_points_a_game": 6.3})
         m5 = DATA["at_5_percent"]
         self.assertEqual([(m5["marker"]["not_tenpai"][k]["throws"], m5["marker"]["not_tenpai"][k]["deal_in_pct"], m5["marker"]["not_tenpai"][k]["points_a_throw"]) for k in ("disliked", "accepted")],
                          [(3717, 1.4, 82.7), (20072, 0.27, 13.5)])
-        self.assertEqual((m5["levers"]["classes"]["cut_disliked"]["a_game"], b["luckyj"]["under_5"]["any_hand_deal_ins_a_game"]), (0.35, 0.203))
-        self.assertEqual(b["under_5_to_luckyjs_count"]["rank_points_a_game"], 7.1)
+        self.assertEqual((m5["levers"]["classes"]["cut_disliked"]["a_game"], b["luckyj"]["under_5"]["any_hand_deal_ins_a_game"]), (0.35, 0.218))
+        self.assertEqual(b["under_5_to_luckyjs_count"]["rank_points_a_game"], 6.4)
 
 
 class TheExampleTests(unittest.TestCase):
@@ -217,12 +217,12 @@ class TheChapterTests(unittest.TestCase):
                        "error of 971", "1,030 on wins", "493 on deal-ins", "27.9% of these discards against 27.4%", "1,257 points a game against 756", "gap of 501 is 4.2 rank points",
                        "41 deal-ins in 1,132 throws", "1.5 standard errors", "8.60%", "986 a game", "9.04% and 1,161", "431 a game", "479",
                        "23,789 discards", "6,876 of them under 25%, 30.8 a game", "0.89%", "50.1 points a throw", "16,913 it accepted dealt in 0.27% and cost 13.8",
-                       "459", "6.54%", "438.6", "673 it accepted 1.63% at 117.5", "3,717 throws under 5%", "1.40% of the time", "82.7 points a throw", "0.27% at 13.5", "17.7% of its discards", "7.3% under 5%", "28.9%", "15.6%", "1.08% against 0.29%",
+                       "459", "6.54%", "438.6", "673 it accepted 1.63% at 117.5", "3,717 throws under 5%", "1.40% of the time", "82.7 points a throw", "0.27% at 13.5", "17.7% of its discards", "7.2% under 5%", "28.9%", "15.6%", "1.11% against 0.28%",
                        "Of the 248 deal-ins, 134 came on a tile or a riichi that Mikiri rated 25% or more", "22.0 rank points a game, which is a ceiling", "1,119 points a game, 9.3 rank points", "+14 and +27 rows",
-                       "0.26 deal-ins a game (0.20 under 5%) against your 0.41 (0.35)", "0.15 fewer a game, 851 points, 7.1 rank points",
+                       "0.28 deal-ins a game (0.22 under 5%) against your 0.41 (0.35)", "0.13 fewer a game, 764 points, 6.3 rank points",
                        "527,000 points", "Of the 91, 61", "32 at 1-shanten and 29 at 2-shanten or worse", "In 58 of the 91", "In the other 33", "34 times, and you held one 67 times", "dealt in 3 times",
                        "40 times (286,200 points)", "40 times (182,300)", "11 times (58,500)", "8 came on your 15th turn or later", "57,600 points", "hold 25 of them, 152,700 points, 14 from",
-                       "8,600", "79.9%", "20.1%", "26,000", "7,700", "70.8%", "17.1%", "12.1%", "9,700", "8,900", "98.3%", "1.2%", "0.5%", "0.35 a game now", "toward LuckyJ s 0.20", "0.41 against its 0.26", "303 games", "1,079 Tokujou games", "281 Tokujou games"):
+                       "8,600", "79.9%", "20.1%", "26,000", "7,700", "70.8%", "17.1%", "12.1%", "9,700", "8,900", "98.3%", "1.2%", "0.5%", "0.35 a game now", "toward LuckyJ s 0.22", "0.41 against its 0.28", "303 games", "1,079 Tokujou games", "all 1,079 Tokujou games", "Over its 1,079 Tokujou games"):
             self.assertIn(phrase, text, phrase)
 
     def test_the_japanese_keeps_every_number(self):
