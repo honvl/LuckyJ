@@ -19,7 +19,7 @@ selection is the same, so the rows match that miner's one for one; this one adds
 ``report`` sets the user's pushes of big hands on thin waits (3 han or more counting a closed hand's riichi, 3 live
 tiles or fewer) against LuckyJ's: results, where the deal-ins came, deal-ins on the push tile against LuckyJ's rate
 for a tile of the same kind, wins by wait (an honor alone or a number), how often the least dangerous tenpai tile was
-cut, Mortal's weights from the site's replays (on the tile cut and on keeping the tenpai), and how often LuckyJ's own
+cut, the reviewer's weights from the site's replays (on the tile cut and on keeping the tenpai), and how often LuckyJ's own
 rates give results as poor as the user's over the same pushes (``chance``: deal-ins on the push tile drawn at LuckyJ's
 rate for each tile's kind, and the points of as many of LuckyJ's pushes drawn at random). It lists the user's pushes and
 folds for the cards.
@@ -271,16 +271,17 @@ def expected_on_push(mine: list[dict], theirs: list[dict]) -> dict:
             "luckyj_expects": round(sum(rate.get(kind(r), 0) for r in mine), 1)}
 
 
-def mortal(r: dict) -> dict | None:
-    """Mortal's weights at the decision, from the site's replay: on the tile cut, and on keeping the tenpai."""
+def locate(r: dict) -> tuple[int, dict] | None:
+    """The replay's hand index and rated choice (``ai`` entry) at the decision of row ``r``, or None."""
     path = ROOT / "site/replays" / f"{r['game']}.json"
     if not path.exists():
         return None
     d = json.loads(path.read_text(encoding="utf-8"))
     hero = d["hero"]
-    h = next((h for h in d["hands"] if h["round"] == r["round"]), None)
-    if h is None:
+    hi = next((k for k, h in enumerate(d["hands"]) if h["round"] == r["round"]), None)
+    if hi is None:
         return None
+    h = d["hands"][hi]
     ais = {a["i"]: a for a in h["ai"]}
     turn, best = 0, None
     for i, x in enumerate(h["ev"]):
@@ -293,11 +294,20 @@ def mortal(r: dict) -> dict | None:
         return None
     i = best[1]
     a = ais.get(i - 1) or ais.get(i - 2) if h["ev"][i - 1][0] == "r" else ais.get(i - 1) or ais.get(i)
-    if a is None:
+    return None if a is None else (hi, a)
+
+
+def mortal(r: dict) -> dict | None:
+    """The reviewer's weights at the decision, from the site's replay (Mikiri's since 18 December 2026; the key keeps its
+    old name): on the tile cut, on keeping the tenpai, and on each tile that keeps it (``tiles``)."""
+    found = locate(r)
+    if found is None:
         return None
+    a = found[1]
     p = dict(a["p"])
     keep = sum(p.get(o["tile"], 0) for o in r["options"]) + p.get("riichi", 0)
     return {"cut": round(p.get(r["tile"], 0) + (p.get("riichi", 0) if r["chased"] else 0), 3), "keep_tenpai": round(keep, 3),
+            "tiles": {o["tile"]: round(p.get(o["tile"], 0), 3) for o in r["options"]} | {"riichi": round(p.get("riichi", 0), 3)},
             "top": [[t, round(q, 3)] for t, q in sorted(a["p"], key=lambda x: -x[1])[:3]]}
 
 
