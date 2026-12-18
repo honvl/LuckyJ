@@ -21,9 +21,13 @@ instead, and the row holds what the taken action gave up in that model's Q-value
     "low",                                                      # times the taken action was under 10% at T = 0.6
     and the same with a ``_d`` suffix for discards only ("nd" discards)
 
+With ``--mikiri BOT`` Mikiri scores the games (``mikiri_engine.py``; bot C prices places as Tenhou and Saint 3 do,
+bot B as Celestial points do). Its rows have the policy model's keys and ``low05``, the times the taken action was
+under 5%.
+
 The engines are built in ``mortal_engines.py`` (checkpoints are read with ``weights_only=True``).
 
-    .venv/bin/python scripts/mine_ladder_skill.py GROUP OUT.jsonl FILE...|@LIST [--procs P] [--qmodel CHECKPOINT]
+    .venv/bin/python scripts/mine_ladder_skill.py GROUP OUT.jsonl FILE...|@LIST [--procs P] [--qmodel CHECKPOINT | --mikiri BOT]
 """
 
 from __future__ import annotations
@@ -39,6 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ENGINE = None
 QMODEL = None  # path of a checkpoint with a value head; None scores with the policy model
+MIKIRI = None  # a Mikiri bot ID; None scores with a Mortal
 Q_TEMPS = (("lp005", 0.05), ("lp01", 0.1), ("lp02", 0.2), ("lp05", 0.5), ("lp06", 0.6), ("lp1", 1.0))
 
 TILES = [f"{n}{s}" for s in "mps" for n in range(1, 10)] + list("ESWNPFC")
@@ -50,11 +55,16 @@ def tile_action(pai: str) -> int:
     return RED_IDX.get(pai, TILE_IDX.get(pai, -1))
 
 
-def init(qmodel=None):
-    global ENGINE, QMODEL
+def init(qmodel=None, mikiri=None):
+    global ENGINE, QMODEL, MIKIRI
     import mortal_engines
-    QMODEL = qmodel  # workers are spawned, so the choice of model has to be handed over
-    ENGINE = mortal_engines.policy_engine() if QMODEL is None else mortal_engines.q_engine(QMODEL)
+    QMODEL, MIKIRI = qmodel, mikiri  # workers are spawned, so the choice of model has to be handed over
+    if MIKIRI:
+        import mikiri_engine
+        mortal_engines.install_libriichi_aliases()
+        ENGINE = mikiri_engine.MikiriReviewer(MIKIRI)
+    else:
+        ENGINE = mortal_engines.policy_engine() if QMODEL is None else mortal_engines.q_engine(QMODEL)
 
 
 def decision_stats(p: dict[int, float], a: int) -> dict[str, float]:
@@ -62,7 +72,10 @@ def decision_stats(p: dict[int, float], a: int) -> dict[str, float]:
     best = max(p.values())
     if QMODEL is None:
         pt = p[a]
-        return {"logp": math.log(max(pt, 1e-4)), "p": pt, "top": float(pt == best), "low": float(pt < 0.1)}
+        out = {"logp": math.log(max(pt, 1e-4)), "p": pt, "top": float(pt == best), "low": float(pt < 0.1)}
+        if MIKIRI:
+            out["low05"] = float(pt < 0.05)
+        return out
     loss = best - p[a]
     out = {"qloss": loss, "qloss2": loss * loss, "top": float(loss == 0),
            "big01": float(loss > 0.1), "big03": float(loss > 0.3), "big1": float(loss > 1)}
@@ -115,7 +128,7 @@ def places(final: list[int]) -> list[int]:
 
 
 def work(job):
-    from libriichi.mjai import Bot
+    from mortal_engines import new_bot as Bot  # libriichi's Bot for a Mortal, MikiriBot for Mikiri
     import tenhou6_to_mjai
 
     path, group = job
@@ -132,7 +145,7 @@ def work(job):
     rows = []
     for seat in range(4):
         bot = Bot(ENGINE, seat)
-        keys = ("logp", "p", "top", "low") if QMODEL is None else (
+        keys = (("logp", "p", "top", "low") + (("low05",) if MIKIRI else ())) if QMODEL is None else (
             "qloss", "qloss2", "top", "big01", "big03", "big1", "low", *(k for k, _ in Q_TEMPS))
         acc = {"n": 0.0, **{k: 0.0 for k in keys}, "nd": 0.0, **{k + "_d": 0.0 for k in keys}}
         try:
@@ -194,6 +207,10 @@ if __name__ == "__main__":
         i = args.index("--qmodel")
         QMODEL = os.path.expanduser(args[i + 1])
         del args[i:i + 2]
+    if "--mikiri" in args:
+        i = args.index("--mikiri")
+        MIKIRI = args[i + 1]
+        del args[i:i + 2]
     group, outp, files = args[0], args[1], args[2:]
     if len(files) == 1 and files[0].startswith("@"):  # @LIST: one path per line
         files = [l.strip() for l in open(files[0][1:]) if l.strip()]
@@ -202,7 +219,7 @@ if __name__ == "__main__":
         done = {json.loads(l)["file"] for l in open(outp) if l.strip()}
     jobs = [(f, group) for f in files if f not in done]
     n = 0
-    with Pool(procs, initializer=init, initargs=(QMODEL,)) as pool, open(outp, "a") as f:
+    with Pool(procs, initializer=init, initargs=(QMODEL, MIKIRI)) as pool, open(outp, "a") as f:
         for rows in pool.imap_unordered(work, jobs, chunksize=1):
             for r in rows:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")

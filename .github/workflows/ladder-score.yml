@@ -24,6 +24,12 @@ on:
       jobs:
         description: Number of runner jobs
         default: "40"
+      shares:
+        description: Which of those jobs to run, as FIRST-LAST (empty runs them all)
+        default: ""
+      model:
+        description: s42 (Mortal-S42), or mikiri:BOT (Mikiri with that bot, e.g. mikiri:C)
+        default: s42
 
 permissions:
   contents: read
@@ -31,6 +37,7 @@ permissions:
 env:
   MORTAL_COMMIT: 0cff2b52982be5b1163aa9a62fb01f03ce91e0d2 # Equim-chan/Mortal; the local libriichi is built from it
   TORCH_VERSION: "2.12.1"
+  MIKIRI_COMMIT: b60a57b7db9b3b7c559ee2616c01f5b613d0826f # nanomena/mikiri; weights from its v2612 release
 
 jobs:
   kit:
@@ -70,6 +77,21 @@ jobs:
           becdf99dd756f16c5cce052be423beb0aa1c9217189418901a20c59e42abbc61  kit/policy/model.py
           e5f6955b6f19007fd65315e53291b36994493046bc118b991b959e9dc596d660  kit/q/s42-inference.pth
           EOF
+      - name: Build Mikiri, fetch its weights
+        if: startsWith(inputs.model, 'mikiri:')
+        run: |
+          git clone https://github.com/nanomena/mikiri.git mikiri-src
+          git -C mikiri-src checkout "$MIKIRI_COMMIT"
+          cmake -S mikiri-src -B mikiri-src/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build mikiri-src/build -j "$(nproc)"
+          mkdir -p kit/mikiri
+          cp mikiri-src/build/libmikiri_c.so mikiri-src/build/mikiri.json kit/mikiri/
+          cp -R mikiri-src/bindings/python/mikiri kit/mikiri/
+          curl -sSfL -o kit/mikiri/riichi-4p-2612.safetensors \
+            https://github.com/nanomena/mikiri/releases/download/v2612/riichi-4p-2612.safetensors
+          sha256sum -c <<'EOF'
+          00c647edef44bccef45b5df36ee5f2181fc6070bd26253968461dcb3892bae04  kit/mikiri/riichi-4p-2612.safetensors
+          EOF
       - uses: actions/upload-artifact@v4
         with:
           name: ladder-kit
@@ -80,10 +102,14 @@ jobs:
         id: plan
         env:
           JOBS: ${{ inputs.jobs }}
+          SHARES: ${{ inputs.shares }}
         run: |
           python - <<'EOF' >> "$GITHUB_OUTPUT"
           import json, os
-          print("shares=" + json.dumps(list(range(int(os.environ["JOBS"])))))
+          first, last = 0, int(os.environ["JOBS"]) - 1
+          if os.environ["SHARES"].strip():
+              first, last = (int(x) for x in os.environ["SHARES"].split("-"))
+          print("shares=" + json.dumps(list(range(first, last + 1))))
           EOF
 
   score:
@@ -125,13 +151,19 @@ jobs:
           GROUP: ${{ inputs.group }}
           JOBS: ${{ inputs.jobs }}
           SHARE: ${{ matrix.share }}
+          MODEL: ${{ inputs.model }}
+          MIKIRI_DIR: ${{ github.workspace }}/kit/mikiri
         run: |
           # every JOBS-th game of the list, starting at this job's number
           awk -v n="$JOBS" -v s="$SHARE" '(NR - 1) % n == s' "$LIST" > share.txt
           wc -l < share.txt
           # the scorer's own output names nothing; the rows stay in the file
+          case "$MODEL" in
+            mikiri:*) model=(--mikiri "${MODEL#mikiri:}") ;;
+            *) model=(--qmodel kit/q/s42-inference.pth) ;;
+          esac
           python scripts/mine_ladder_skill.py "$GROUP" rows.jsonl @share.txt --procs "$(nproc)" \
-            --qmodel kit/q/s42-inference.pth | tail -1 | sed 's/.* \([0-9]* games\)$/\1/'
+            "${model[@]}" | tail -1 | sed 's/.* \([0-9]* games\)$/\1/'
           wc -l < rows.jsonl
       - name: Encrypt the rows
         if: always()

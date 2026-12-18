@@ -2559,6 +2559,18 @@ mark.guide-changed {
   scroll-margin-top: 96px;
 }
 
+/* A chapter recomputed with a new reviewer says so under its title. */
+.guide-rebuilt {
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 3px solid #c9a13b;
+  background: var(--highlight);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  scroll-margin-top: 96px;
+}
+
 .changed-tag {
   display: inline-flex;
   align-items: center;
