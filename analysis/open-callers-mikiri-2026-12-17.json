@@ -1,0 +1,122 @@
+{
+ "source": "scripts/contrast/report/mikiri_open_callers.py",
+ "reviewer": "Mikiri, bot C, LuckyJ's own seat",
+ "games_rated": 408,
+ "luckyj_cuts": 49282,
+ "cuts_rated": 18745,
+ "unmatched": 1,
+ "mikiri_fold_line": {
+  "far": {
+   "under 15%": {
+    "Mikiri": 77.7,
+    "LuckyJ": 77.6,
+    "n": 1859
+   },
+   "over 75%": {
+    "Mikiri": 27.0,
+    "LuckyJ": 20.6,
+    "n": 63
+   }
+  },
+  "one_shanten": {
+   "under 15%": {
+    "Mikiri": 62.3,
+    "LuckyJ": 59.6,
+    "n": 446
+   },
+   "over 75%": {
+    "Mikiri": 26.2,
+    "LuckyJ": 24.3,
+    "n": 103
+   }
+  }
+ },
+ "real_choices_mikiri": {
+  "far": {
+   "under 15%": {
+    "Mikiri": 85.8,
+    "LuckyJ": 85.9,
+    "n": 1160
+   },
+   "over 75%": {
+    "Mikiri": 36.4,
+    "LuckyJ": 30.3,
+    "n": 33
+   }
+  },
+  "one_shanten": {
+   "under 15%": {
+    "Mikiri": 76.7,
+    "LuckyJ": 74.0,
+    "n": 288
+   },
+   "over 75%": {
+    "Mikiri": 43.9,
+    "LuckyJ": 43.9,
+    "n": 57
+   }
+  }
+ },
+ "dora_pon": {
+  "mikiri_live_cut_pct": [
+   63.4,
+   46.4
+  ],
+  "luckyj_live_cut_pct": [
+   62.8,
+   35.7
+  ],
+  "n": [
+   4950,
+   84
+  ]
+ },
+ "passed": {
+  "mikiri_cut_pct": 44.4,
+  "luckyj_cut_pct": 58.2,
+  "n": 153,
+  "n_luckyj_all_games": 397
+ },
+ "half_wait": {
+  "dilemmas": 202,
+  "answered": 202,
+  "mikiri_safe_pct_by_row": [
+   22.2,
+   36.8,
+   46.1
+  ],
+  "luckyj_safe_pct_by_row": [
+   11.1,
+   36.8,
+   47.4
+  ],
+  "n_by_row": [
+   9,
+   117,
+   76
+  ],
+  "mikiri_closed_with_yaku_safe_pct": 29.7,
+  "closed_with_yaku_n": 37,
+  "luckyj_closed_with_yaku_safe_pct": 29.7,
+  "mikiri_agrees_with_luckyj_pct": 83.7
+ },
+ "riichi_open": {
+  "spots": 44,
+  "answered": 44,
+  "mikiri_declared_pct": 63.6,
+  "luckyj_declared_pct": 75.0,
+  "mikiri_declared_wide_pct": 74.1,
+  "mikiri_declared_n": 27,
+  "luckyj_declared_wide_pct": 77.4,
+  "mikiri_declared_safe_pct_by_keep": [
+   0.0,
+   23.8,
+   50.0
+  ],
+  "n_by_keep": [
+   2,
+   21,
+   4
+  ]
+ }
+}

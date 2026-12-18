@@ -1,12 +1,12 @@
 {
   "meta": {
-    "model": "Mortal policy model, local downloaded weights",
-    "library": "Equim-chan Mortal/libriichi local replay",
+    "model": "Mikiri (bot C, the Tenhou price on each place), local weights",
+    "library": "Miai Mahjong engine by nanomena (riichi.miai.moe), run through the local libriichi replay",
     "source": "Generated from local Mjai logs; raw logs and weights stay local.",
     "examples": 74,
     "matched": 74,
-    "reused_cached": 74,
-    "replayed": 0,
+    "reused_cached": 0,
+    "replayed": 74,
     "missing": []
   },
   "points": {
@@ -40,18 +40,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "3m",
-          "label": "Discard 3m"
+          "tile": "8m",
+          "label": "Discard 8m"
         },
-        "mortal_agrees_luckyj": false,
-        "mortal_agrees_naga": true,
+        "mortal_agrees_luckyj": true,
+        "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 2,
-            "label": "Discard 3m",
-            "probability": 0.974765,
+            "action_id": 7,
+            "label": "Discard 8m",
+            "probability": 0.704316,
             "type": "dahai",
-            "tile": "3m"
+            "tile": "8m"
           }
         ],
         "post_call_mortal": null,
@@ -86,19 +86,17 @@
           "label": "Discard 8p"
         },
         "mortal": {
-          "type": "dahai",
-          "tile": "8p",
-          "label": "Discard 8p"
+          "type": "reach",
+          "label": "Reach"
         },
-        "mortal_agrees_luckyj": true,
+        "mortal_agrees_luckyj": false,
         "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 16,
-            "label": "Discard 8p",
-            "probability": 0.61001,
-            "type": "dahai",
-            "tile": "8p"
+            "action_id": 37,
+            "label": "Reach",
+            "probability": 0.840729,
+            "type": "reach"
           }
         ],
         "post_call_mortal": null,
@@ -143,7 +141,7 @@
           {
             "action_id": 18,
             "label": "Discard 1s",
-            "probability": 0.594427,
+            "probability": 0.99541,
             "type": "dahai",
             "tile": "1s"
           }
@@ -190,7 +188,7 @@
           {
             "action_id": 29,
             "label": "Discard W",
-            "probability": 0.755848,
+            "probability": 0.956146,
             "type": "dahai",
             "tile": "W"
           }
@@ -239,7 +237,7 @@
           {
             "action_id": 1,
             "label": "Discard 2m",
-            "probability": 0.526507,
+            "probability": 0.96467,
             "type": "dahai",
             "tile": "2m"
           }
@@ -277,18 +275,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "N",
-          "label": "Discard N"
+          "tile": "8s",
+          "label": "Discard 8s"
         },
         "mortal_agrees_luckyj": false,
-        "mortal_agrees_naga": true,
+        "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 30,
-            "label": "Discard N",
-            "probability": 0.620319,
+            "action_id": 25,
+            "label": "Discard 8s",
+            "probability": 0.488417,
             "type": "dahai",
-            "tile": "N"
+            "tile": "8s"
           }
         ],
         "post_call_mortal": null,
@@ -333,7 +331,7 @@
           {
             "action_id": 12,
             "label": "Discard 4p",
-            "probability": 0.413174,
+            "probability": 0.986988,
             "type": "dahai",
             "tile": "4p"
           }
@@ -371,18 +369,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "6m",
-          "label": "Discard 6m"
+          "tile": "S",
+          "label": "Discard S"
         },
-        "mortal_agrees_luckyj": true,
-        "mortal_agrees_naga": false,
+        "mortal_agrees_luckyj": false,
+        "mortal_agrees_naga": true,
         "top_candidates": [
           {
-            "action_id": 5,
-            "label": "Discard 6m",
-            "probability": 0.279611,
+            "action_id": 28,
+            "label": "Discard S",
+            "probability": 0.26231,
             "type": "dahai",
-            "tile": "6m"
+            "tile": "S"
           }
         ],
         "post_call_mortal": null,
@@ -418,18 +416,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "4m",
-          "label": "Discard 4m"
+          "tile": "W",
+          "label": "Discard W"
         },
-        "mortal_agrees_luckyj": true,
-        "mortal_agrees_naga": false,
+        "mortal_agrees_luckyj": false,
+        "mortal_agrees_naga": true,
         "top_candidates": [
           {
-            "action_id": 3,
-            "label": "Discard 4m",
-            "probability": 0.692889,
+            "action_id": 29,
+            "label": "Discard W",
+            "probability": 0.707331,
             "type": "dahai",
-            "tile": "4m"
+            "tile": "W"
           }
         ],
         "post_call_mortal": null,
@@ -482,7 +480,7 @@
           {
             "action_id": 41,
             "label": "Pon",
-            "probability": 0.99303,
+            "probability": 0.9695,
             "type": "pon"
           }
         ],
@@ -524,22 +522,17 @@
           "label": "Chi 3p"
         },
         "mortal": {
-          "type": "chi",
-          "tile": "3p",
-          "consumed": [
-            "4p",
-            "5p"
-          ],
-          "label": "Chi 3p"
+          "type": "none",
+          "label": "Pass"
         },
-        "mortal_agrees_luckyj": true,
+        "mortal_agrees_luckyj": false,
         "mortal_agrees_naga": null,
         "top_candidates": [
           {
-            "action_id": 38,
-            "label": "Chi low",
-            "probability": 0.996205,
-            "type": "chi_low"
+            "action_id": 45,
+            "label": "Pass",
+            "probability": 0.569906,
+            "type": "pass"
           }
         ],
         "post_call_mortal": {
@@ -580,17 +573,22 @@
           "label": "Chi 1p"
         },
         "mortal": {
-          "type": "none",
-          "label": "Pass"
+          "type": "chi",
+          "tile": "1p",
+          "consumed": [
+            "2p",
+            "3p"
+          ],
+          "label": "Chi 1p"
         },
-        "mortal_agrees_luckyj": false,
+        "mortal_agrees_luckyj": true,
         "mortal_agrees_naga": null,
         "top_candidates": [
           {
-            "action_id": 45,
-            "label": "Pass",
-            "probability": 0.556821,
-            "type": "pass"
+            "action_id": 38,
+            "label": "Chi low",
+            "probability": 0.999976,
+            "type": "chi_low"
           }
         ],
         "post_call_mortal": {
@@ -631,22 +629,17 @@
           "label": "Chi 4s"
         },
         "mortal": {
-          "type": "chi",
-          "tile": "4s",
-          "consumed": [
-            "2s",
-            "3s"
-          ],
-          "label": "Chi 4s"
+          "type": "none",
+          "label": "Pass"
         },
-        "mortal_agrees_luckyj": true,
+        "mortal_agrees_luckyj": false,
         "mortal_agrees_naga": null,
         "top_candidates": [
           {
-            "action_id": 40,
-            "label": "Chi high",
-            "probability": 0.630644,
-            "type": "chi_high"
+            "action_id": 45,
+            "label": "Pass",
+            "probability": 0.908997,
+            "type": "pass"
           }
         ],
         "post_call_mortal": {
@@ -701,7 +694,7 @@
           {
             "action_id": 41,
             "label": "Pon",
-            "probability": 0.988515,
+            "probability": 0.999995,
             "type": "pon"
           }
         ],
@@ -759,16 +752,16 @@
           {
             "action_id": 41,
             "label": "Pon",
-            "probability": 0.993602,
+            "probability": 0.999835,
             "type": "pon"
           }
         ],
         "post_call_mortal": {
           "type": "dahai",
-          "tile": "S",
-          "label": "Discard S"
+          "tile": "8p",
+          "label": "Discard 8p"
         },
-        "post_call_agrees_luckyj": true,
+        "post_call_agrees_luckyj": false,
         "post_call_candidates": []
       },
       {
@@ -810,16 +803,16 @@
           {
             "action_id": 45,
             "label": "Pass",
-            "probability": 0.639149,
+            "probability": 0.999929,
             "type": "pass"
           }
         ],
         "post_call_mortal": {
           "type": "dahai",
-          "tile": "C",
-          "label": "Discard C"
+          "tile": "4m",
+          "label": "Discard 4m"
         },
-        "post_call_agrees_luckyj": true,
+        "post_call_agrees_luckyj": false,
         "post_call_candidates": []
       },
       {
@@ -852,22 +845,17 @@
           "label": "Chi 5p"
         },
         "mortal": {
-          "type": "chi",
-          "tile": "5p",
-          "consumed": [
-            "3p",
-            "4p"
-          ],
-          "label": "Chi 5p"
+          "type": "none",
+          "label": "Pass"
         },
-        "mortal_agrees_luckyj": true,
+        "mortal_agrees_luckyj": false,
         "mortal_agrees_naga": null,
         "top_candidates": [
           {
-            "action_id": 40,
-            "label": "Chi high",
-            "probability": 0.781272,
-            "type": "chi_high"
+            "action_id": 45,
+            "label": "Pass",
+            "probability": 0.966529,
+            "type": "pass"
           }
         ],
         "post_call_mortal": {
@@ -922,7 +910,7 @@
           {
             "action_id": 41,
             "label": "Pon",
-            "probability": 0.960878,
+            "probability": 0.99558,
             "type": "pon"
           }
         ],
@@ -965,18 +953,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "7p",
-          "label": "Discard 7p"
+          "tile": "1m",
+          "label": "Discard 1m"
         },
-        "mortal_agrees_luckyj": true,
+        "mortal_agrees_luckyj": false,
         "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 15,
-            "label": "Discard 7p",
-            "probability": 0.806107,
+            "action_id": 0,
+            "label": "Discard 1m",
+            "probability": 0.98552,
             "type": "dahai",
-            "tile": "7p"
+            "tile": "1m"
           }
         ],
         "post_call_mortal": null,
@@ -1012,18 +1000,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "2p",
-          "label": "Discard 2p"
+          "tile": "W",
+          "label": "Discard W"
         },
-        "mortal_agrees_luckyj": true,
-        "mortal_agrees_naga": false,
+        "mortal_agrees_luckyj": false,
+        "mortal_agrees_naga": true,
         "top_candidates": [
           {
-            "action_id": 10,
-            "label": "Discard 2p",
-            "probability": 0.74646,
+            "action_id": 29,
+            "label": "Discard W",
+            "probability": 0.874238,
             "type": "dahai",
-            "tile": "2p"
+            "tile": "W"
           }
         ],
         "post_call_mortal": null,
@@ -1059,18 +1047,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "9m",
-          "label": "Discard 9m"
+          "tile": "3p",
+          "label": "Discard 3p"
         },
-        "mortal_agrees_luckyj": false,
-        "mortal_agrees_naga": true,
+        "mortal_agrees_luckyj": true,
+        "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 8,
-            "label": "Discard 9m",
-            "probability": 0.967982,
+            "action_id": 11,
+            "label": "Discard 3p",
+            "probability": 0.578056,
             "type": "dahai",
-            "tile": "9m"
+            "tile": "3p"
           }
         ],
         "post_call_mortal": null,
@@ -1106,18 +1094,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "E",
-          "label": "Discard E"
+          "tile": "2s",
+          "label": "Discard 2s"
         },
-        "mortal_agrees_luckyj": false,
-        "mortal_agrees_naga": true,
+        "mortal_agrees_luckyj": true,
+        "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 27,
-            "label": "Discard E",
-            "probability": 0.518841,
+            "action_id": 19,
+            "label": "Discard 2s",
+            "probability": 0.445647,
             "type": "dahai",
-            "tile": "E"
+            "tile": "2s"
           }
         ],
         "post_call_mortal": null,
@@ -1164,7 +1152,7 @@
           {
             "action_id": 18,
             "label": "Discard 1s",
-            "probability": 0.656467,
+            "probability": 0.974008,
             "type": "dahai",
             "tile": "1s"
           }
@@ -1211,7 +1199,7 @@
           {
             "action_id": 32,
             "label": "Discard F",
-            "probability": 0.804881,
+            "probability": 0.847666,
             "type": "dahai",
             "tile": "F"
           }
@@ -1258,7 +1246,7 @@
           {
             "action_id": 16,
             "label": "Discard 8p",
-            "probability": 0.628816,
+            "probability": 0.983119,
             "type": "dahai",
             "tile": "8p"
           }
@@ -1296,18 +1284,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "6p",
-          "label": "Discard 6p"
+          "tile": "1p",
+          "label": "Discard 1p"
         },
-        "mortal_agrees_luckyj": false,
+        "mortal_agrees_luckyj": true,
         "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 14,
-            "label": "Discard 6p",
-            "probability": 0.836986,
+            "action_id": 9,
+            "label": "Discard 1p",
+            "probability": 0.664337,
             "type": "dahai",
-            "tile": "6p"
+            "tile": "1p"
           }
         ],
         "post_call_mortal": null,
@@ -1353,7 +1341,7 @@
           {
             "action_id": 37,
             "label": "Reach",
-            "probability": 0.99045,
+            "probability": 1.0,
             "type": "reach"
           }
         ],
@@ -1398,7 +1386,7 @@
           {
             "action_id": 37,
             "label": "Reach",
-            "probability": 0.896645,
+            "probability": 0.978395,
             "type": "reach"
           }
         ],
@@ -1443,7 +1431,7 @@
           {
             "action_id": 37,
             "label": "Reach",
-            "probability": 0.9709,
+            "probability": 0.999788,
             "type": "reach"
           }
         ],
@@ -1479,17 +1467,19 @@
           "label": "Reach, discard 7s"
         },
         "mortal": {
-          "type": "reach",
-          "label": "Reach"
+          "type": "dahai",
+          "tile": "3s",
+          "label": "Discard 3s"
         },
-        "mortal_agrees_luckyj": true,
+        "mortal_agrees_luckyj": false,
         "mortal_agrees_naga": true,
         "top_candidates": [
           {
-            "action_id": 37,
-            "label": "Reach",
-            "probability": 0.977584,
-            "type": "reach"
+            "action_id": 20,
+            "label": "Discard 3s",
+            "probability": 0.396691,
+            "type": "dahai",
+            "tile": "3s"
           }
         ],
         "post_call_mortal": null,
@@ -1533,7 +1523,7 @@
           {
             "action_id": 37,
             "label": "Reach",
-            "probability": 0.962952,
+            "probability": 1.0,
             "type": "reach"
           }
         ],
@@ -1572,18 +1562,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "1m",
-          "label": "Discard 1m"
+          "tile": "2p",
+          "label": "Discard 2p"
         },
-        "mortal_agrees_luckyj": true,
+        "mortal_agrees_luckyj": false,
         "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 0,
-            "label": "Discard 1m",
-            "probability": 0.387979,
+            "action_id": 10,
+            "label": "Discard 2p",
+            "probability": 0.539794,
             "type": "dahai",
-            "tile": "1m"
+            "tile": "2p"
           }
         ],
         "post_call_mortal": null,
@@ -1628,7 +1618,7 @@
           {
             "action_id": 27,
             "label": "Discard E",
-            "probability": 0.943237,
+            "probability": 0.999999,
             "type": "dahai",
             "tile": "E"
           }
@@ -1666,18 +1656,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "1m",
-          "label": "Discard 1m"
+          "tile": "9p",
+          "label": "Discard 9p"
         },
-        "mortal_agrees_luckyj": true,
-        "mortal_agrees_naga": false,
+        "mortal_agrees_luckyj": false,
+        "mortal_agrees_naga": true,
         "top_candidates": [
           {
-            "action_id": 0,
-            "label": "Discard 1m",
-            "probability": 0.763337,
+            "action_id": 17,
+            "label": "Discard 9p",
+            "probability": 0.234033,
             "type": "dahai",
-            "tile": "1m"
+            "tile": "9p"
           }
         ],
         "post_call_mortal": null,
@@ -1713,18 +1703,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "S",
-          "label": "Discard S"
+          "tile": "E",
+          "label": "Discard E"
         },
-        "mortal_agrees_luckyj": true,
-        "mortal_agrees_naga": false,
+        "mortal_agrees_luckyj": false,
+        "mortal_agrees_naga": true,
         "top_candidates": [
           {
-            "action_id": 28,
-            "label": "Discard S",
-            "probability": 0.764053,
+            "action_id": 27,
+            "label": "Discard E",
+            "probability": 0.360021,
             "type": "dahai",
-            "tile": "S"
+            "tile": "E"
           }
         ],
         "post_call_mortal": null,
@@ -1771,7 +1761,7 @@
           {
             "action_id": 27,
             "label": "Discard E",
-            "probability": 0.968739,
+            "probability": 0.999998,
             "type": "dahai",
             "tile": "E"
           }
@@ -1818,7 +1808,7 @@
           {
             "action_id": 22,
             "label": "Discard 5s",
-            "probability": 0.95951,
+            "probability": 0.623687,
             "type": "dahai",
             "tile": "5s"
           }
@@ -1865,7 +1855,7 @@
           {
             "action_id": 27,
             "label": "Discard E",
-            "probability": 0.997623,
+            "probability": 0.398525,
             "type": "dahai",
             "tile": "E"
           }
@@ -1903,18 +1893,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "8m",
-          "label": "Discard 8m"
+          "tile": "W",
+          "label": "Discard W"
         },
-        "mortal_agrees_luckyj": true,
-        "mortal_agrees_naga": false,
+        "mortal_agrees_luckyj": false,
+        "mortal_agrees_naga": true,
         "top_candidates": [
           {
-            "action_id": 7,
-            "label": "Discard 8m",
-            "probability": 0.938853,
+            "action_id": 29,
+            "label": "Discard W",
+            "probability": 0.999888,
             "type": "dahai",
-            "tile": "8m"
+            "tile": "W"
           }
         ],
         "post_call_mortal": null,
@@ -1950,18 +1940,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "E",
-          "label": "Discard E"
+          "tile": "9m",
+          "label": "Discard 9m"
         },
-        "mortal_agrees_luckyj": false,
-        "mortal_agrees_naga": true,
+        "mortal_agrees_luckyj": true,
+        "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 27,
-            "label": "Discard E",
-            "probability": 0.515427,
+            "action_id": 8,
+            "label": "Discard 9m",
+            "probability": 0.658639,
             "type": "dahai",
-            "tile": "E"
+            "tile": "9m"
           }
         ],
         "post_call_mortal": null,
@@ -2006,7 +1996,7 @@
           {
             "action_id": 6,
             "label": "Discard 7m",
-            "probability": 0.844655,
+            "probability": 1.0,
             "type": "dahai",
             "tile": "7m"
           }
@@ -2020,6 +2010,16 @@
       {
         "point": "point-11",
         "example_index": 1,
+        "kind": "draw-tenpai",
+        "input_signature": [
+          "point-11",
+          "2023052323gm-0029-0000-002024d7",
+          9,
+          15,
+          "dahai",
+          "2s",
+          null
+        ],
         "log_id": "2023052323gm-0029-0000-002024d7",
         "kyoku_index": 9,
         "event_index": 1128,
@@ -2045,24 +2045,14 @@
           {
             "action_id": 19,
             "label": "Discard 2s",
-            "probability": 0.665949,
+            "probability": 0.898452,
             "type": "dahai",
             "tile": "2s"
           }
         ],
         "post_call_mortal": null,
         "post_call_agrees_luckyj": null,
-        "post_call_candidates": [],
-        "input_signature": [
-          "point-11",
-          "2023052323gm-0029-0000-002024d7",
-          9,
-          15,
-          "dahai",
-          "2s",
-          null
-        ],
-        "kind": "draw-tenpai"
+        "post_call_candidates": []
       },
       {
         "point": "point-11",
@@ -2102,7 +2092,7 @@
           {
             "action_id": 24,
             "label": "Discard 7s",
-            "probability": 0.912217,
+            "probability": 0.834681,
             "type": "dahai",
             "tile": "7s"
           }
@@ -2149,7 +2139,7 @@
           {
             "action_id": 10,
             "label": "Discard 2p",
-            "probability": 0.971923,
+            "probability": 0.998752,
             "type": "dahai",
             "tile": "2p"
           }
@@ -2187,18 +2177,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "9p",
-          "label": "Discard 9p"
+          "tile": "N",
+          "label": "Discard N"
         },
-        "mortal_agrees_luckyj": true,
-        "mortal_agrees_naga": false,
+        "mortal_agrees_luckyj": false,
+        "mortal_agrees_naga": true,
         "top_candidates": [
           {
-            "action_id": 17,
-            "label": "Discard 9p",
-            "probability": 0.700746,
+            "action_id": 30,
+            "label": "Discard N",
+            "probability": 0.439067,
             "type": "dahai",
-            "tile": "9p"
+            "tile": "N"
           }
         ],
         "post_call_mortal": null,
@@ -2234,18 +2224,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "W",
-          "label": "Discard W"
+          "tile": "5p",
+          "label": "Discard 5p"
         },
-        "mortal_agrees_luckyj": false,
-        "mortal_agrees_naga": true,
+        "mortal_agrees_luckyj": true,
+        "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 29,
-            "label": "Discard W",
-            "probability": 0.927611,
+            "action_id": 13,
+            "label": "Discard 5p",
+            "probability": 0.999118,
             "type": "dahai",
-            "tile": "W"
+            "tile": "5p"
           }
         ],
         "post_call_mortal": null,
@@ -2292,7 +2282,7 @@
           {
             "action_id": 16,
             "label": "Discard 8p",
-            "probability": 0.716547,
+            "probability": 0.999999,
             "type": "dahai",
             "tile": "8p"
           }
@@ -2339,7 +2329,7 @@
           {
             "action_id": 20,
             "label": "Discard 3s",
-            "probability": 0.475709,
+            "probability": 0.503399,
             "type": "dahai",
             "tile": "3s"
           }
@@ -2377,18 +2367,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "F",
-          "label": "Discard F"
+          "tile": "C",
+          "label": "Discard C"
         },
-        "mortal_agrees_luckyj": false,
-        "mortal_agrees_naga": true,
+        "mortal_agrees_luckyj": true,
+        "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 32,
-            "label": "Discard F",
-            "probability": 0.850522,
+            "action_id": 33,
+            "label": "Discard C",
+            "probability": 0.813508,
             "type": "dahai",
-            "tile": "F"
+            "tile": "C"
           }
         ],
         "post_call_mortal": null,
@@ -2433,7 +2423,7 @@
           {
             "action_id": 27,
             "label": "Discard E",
-            "probability": 0.952753,
+            "probability": 0.401981,
             "type": "dahai",
             "tile": "E"
           }
@@ -2471,18 +2461,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "8s",
-          "label": "Discard 8s"
+          "tile": "7p",
+          "label": "Discard 7p"
         },
-        "mortal_agrees_luckyj": false,
-        "mortal_agrees_naga": true,
+        "mortal_agrees_luckyj": true,
+        "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 25,
-            "label": "Discard 8s",
-            "probability": 0.937109,
+            "action_id": 15,
+            "label": "Discard 7p",
+            "probability": 0.708235,
             "type": "dahai",
-            "tile": "8s"
+            "tile": "7p"
           }
         ],
         "post_call_mortal": null,
@@ -2529,7 +2519,7 @@
           {
             "action_id": 27,
             "label": "Discard E",
-            "probability": 0.931544,
+            "probability": 0.998295,
             "type": "dahai",
             "tile": "E"
           }
@@ -2567,18 +2557,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "9p",
-          "label": "Discard 9p"
+          "tile": "P",
+          "label": "Discard P"
         },
-        "mortal_agrees_luckyj": false,
-        "mortal_agrees_naga": true,
+        "mortal_agrees_luckyj": true,
+        "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 17,
-            "label": "Discard 9p",
-            "probability": 0.657265,
+            "action_id": 31,
+            "label": "Discard P",
+            "probability": 0.442187,
             "type": "dahai",
-            "tile": "9p"
+            "tile": "P"
           }
         ],
         "post_call_mortal": null,
@@ -2614,18 +2604,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "3m",
-          "label": "Discard 3m"
+          "tile": "P",
+          "label": "Discard P"
         },
-        "mortal_agrees_luckyj": false,
-        "mortal_agrees_naga": true,
+        "mortal_agrees_luckyj": true,
+        "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 2,
-            "label": "Discard 3m",
-            "probability": 0.718332,
+            "action_id": 31,
+            "label": "Discard P",
+            "probability": 0.810598,
             "type": "dahai",
-            "tile": "3m"
+            "tile": "P"
           }
         ],
         "post_call_mortal": null,
@@ -2670,7 +2660,7 @@
           {
             "action_id": 32,
             "label": "Discard F",
-            "probability": 0.508608,
+            "probability": 0.991382,
             "type": "dahai",
             "tile": "F"
           }
@@ -2719,7 +2709,7 @@
           {
             "action_id": 8,
             "label": "Discard 9m",
-            "probability": 0.512163,
+            "probability": 0.601837,
             "type": "dahai",
             "tile": "9m"
           }
@@ -2766,7 +2756,7 @@
           {
             "action_id": 11,
             "label": "Discard 3p",
-            "probability": 0.703362,
+            "probability": 0.999923,
             "type": "dahai",
             "tile": "3p"
           }
@@ -2813,7 +2803,7 @@
           {
             "action_id": 26,
             "label": "Discard 9s",
-            "probability": 0.59421,
+            "probability": 0.999958,
             "type": "dahai",
             "tile": "9s"
           }
@@ -2851,18 +2841,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "9p",
-          "label": "Discard 9p"
+          "tile": "6p",
+          "label": "Discard 6p"
         },
         "mortal_agrees_luckyj": false,
-        "mortal_agrees_naga": true,
+        "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 17,
-            "label": "Discard 9p",
-            "probability": 0.536666,
+            "action_id": 14,
+            "label": "Discard 6p",
+            "probability": 0.618307,
             "type": "dahai",
-            "tile": "9p"
+            "tile": "6p"
           }
         ],
         "post_call_mortal": null,
@@ -2898,18 +2888,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "9m",
-          "label": "Discard 9m"
+          "tile": "C",
+          "label": "Discard C"
         },
-        "mortal_agrees_luckyj": true,
-        "mortal_agrees_naga": false,
+        "mortal_agrees_luckyj": false,
+        "mortal_agrees_naga": true,
         "top_candidates": [
           {
-            "action_id": 8,
-            "label": "Discard 9m",
-            "probability": 0.57061,
+            "action_id": 33,
+            "label": "Discard C",
+            "probability": 0.608627,
             "type": "dahai",
-            "tile": "9m"
+            "tile": "C"
           }
         ],
         "post_call_mortal": null,
@@ -2956,7 +2946,7 @@
           {
             "action_id": 9,
             "label": "Discard 1p",
-            "probability": 0.822942,
+            "probability": 1.0,
             "type": "dahai",
             "tile": "1p"
           }
@@ -2994,18 +2984,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "4s",
-          "label": "Discard 4s"
+          "tile": "3p",
+          "label": "Discard 3p"
         },
         "mortal_agrees_luckyj": false,
-        "mortal_agrees_naga": true,
+        "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 21,
-            "label": "Discard 4s",
-            "probability": 0.676641,
+            "action_id": 11,
+            "label": "Discard 3p",
+            "probability": 0.99838,
             "type": "dahai",
-            "tile": "4s"
+            "tile": "3p"
           }
         ],
         "post_call_mortal": null,
@@ -3050,7 +3040,7 @@
           {
             "action_id": 33,
             "label": "Discard C",
-            "probability": 0.708672,
+            "probability": 0.972161,
             "type": "dahai",
             "tile": "C"
           }
@@ -3088,18 +3078,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "6m",
-          "label": "Discard 6m"
+          "tile": "9m",
+          "label": "Discard 9m"
         },
-        "mortal_agrees_luckyj": false,
-        "mortal_agrees_naga": true,
+        "mortal_agrees_luckyj": true,
+        "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 5,
-            "label": "Discard 6m",
-            "probability": 0.625032,
+            "action_id": 8,
+            "label": "Discard 9m",
+            "probability": 0.678017,
             "type": "dahai",
-            "tile": "6m"
+            "tile": "9m"
           }
         ],
         "post_call_mortal": null,
@@ -3137,18 +3127,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "9p",
-          "label": "Discard 9p"
+          "tile": "2p",
+          "label": "Discard 2p"
         },
-        "mortal_agrees_luckyj": true,
+        "mortal_agrees_luckyj": false,
         "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 17,
-            "label": "Discard 9p",
-            "probability": 0.959373,
+            "action_id": 10,
+            "label": "Discard 2p",
+            "probability": 0.9314,
             "type": "dahai",
-            "tile": "9p"
+            "tile": "2p"
           }
         ],
         "post_call_mortal": null,
@@ -3183,17 +3173,19 @@
           "label": "Discard 1m"
         },
         "mortal": {
-          "type": "reach",
-          "label": "Reach"
+          "type": "dahai",
+          "tile": "1m",
+          "label": "Discard 1m"
         },
-        "mortal_agrees_luckyj": false,
+        "mortal_agrees_luckyj": true,
         "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 37,
-            "label": "Reach",
-            "probability": 0.991095,
-            "type": "reach"
+            "action_id": 0,
+            "label": "Discard 1m",
+            "probability": 0.999998,
+            "type": "dahai",
+            "tile": "1m"
           }
         ],
         "post_call_mortal": null,
@@ -3238,7 +3230,7 @@
           {
             "action_id": 8,
             "label": "Discard 9m",
-            "probability": 0.627896,
+            "probability": 0.988784,
             "type": "dahai",
             "tile": "9m"
           }
@@ -3276,18 +3268,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "1m",
-          "label": "Discard 1m"
+          "tile": "2p",
+          "label": "Discard 2p"
         },
-        "mortal_agrees_luckyj": true,
+        "mortal_agrees_luckyj": false,
         "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 0,
-            "label": "Discard 1m",
-            "probability": 0.923246,
+            "action_id": 10,
+            "label": "Discard 2p",
+            "probability": 0.803687,
             "type": "dahai",
-            "tile": "1m"
+            "tile": "2p"
           }
         ],
         "post_call_mortal": null,
@@ -3323,18 +3315,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "6m",
-          "label": "Discard 6m"
+          "tile": "9p",
+          "label": "Discard 9p"
         },
-        "mortal_agrees_luckyj": false,
-        "mortal_agrees_naga": true,
+        "mortal_agrees_luckyj": true,
+        "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 5,
-            "label": "Discard 6m",
-            "probability": 0.989731,
+            "action_id": 17,
+            "label": "Discard 9p",
+            "probability": 0.857871,
             "type": "dahai",
-            "tile": "6m"
+            "tile": "9p"
           }
         ],
         "post_call_mortal": null,
@@ -3372,18 +3364,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "C",
-          "label": "Discard C"
+          "tile": "W",
+          "label": "Discard W"
         },
-        "mortal_agrees_luckyj": true,
+        "mortal_agrees_luckyj": false,
         "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 33,
-            "label": "Discard C",
-            "probability": 0.522539,
+            "action_id": 29,
+            "label": "Discard W",
+            "probability": 0.476646,
             "type": "dahai",
-            "tile": "C"
+            "tile": "W"
           }
         ],
         "post_call_mortal": null,
@@ -3419,18 +3411,18 @@
         },
         "mortal": {
           "type": "dahai",
-          "tile": "P",
-          "label": "Discard P"
+          "tile": "1p",
+          "label": "Discard 1p"
         },
-        "mortal_agrees_luckyj": true,
+        "mortal_agrees_luckyj": false,
         "mortal_agrees_naga": false,
         "top_candidates": [
           {
-            "action_id": 31,
-            "label": "Discard P",
-            "probability": 0.596486,
+            "action_id": 9,
+            "label": "Discard 1p",
+            "probability": 0.599736,
             "type": "dahai",
-            "tile": "P"
+            "tile": "1p"
           }
         ],
         "post_call_mortal": null,
@@ -3475,7 +3467,7 @@
           {
             "action_id": 25,
             "label": "Discard 8s",
-            "probability": 0.815947,
+            "probability": 0.367496,
             "type": "dahai",
             "tile": "8s"
           }
@@ -3522,7 +3514,7 @@
           {
             "action_id": 27,
             "label": "Discard E",
-            "probability": 0.951351,
+            "probability": 0.995169,
             "type": "dahai",
             "tile": "E"
           }
@@ -3569,7 +3561,7 @@
           {
             "action_id": 28,
             "label": "Discard S",
-            "probability": 0.787157,
+            "probability": 0.571894,
             "type": "dahai",
             "tile": "S"
           }

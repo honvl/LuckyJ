@@ -77,6 +77,14 @@ one more extractor and one exporter:
    `mortal_disc.parquet` beside it, writes `analysis/open-callers-2026-09-27.json`, which
    `tests/test_open_callers.py` pins. `scripts/build_open_callers_figure.py` draws the fold-line chart
    into the book from its `real_choices` block.
+6. `report/mikiri_open_callers.py HERO.jsonl OUT.json` (added 17 December 2026): the figures the book first took
+   from Mortal's top choice are now Mikiri's, on LuckyJ's own seat only (Mortal rated every seat of those games,
+   humans included, which is 3 to 4 times the engine work). It reads `callers_lj.*`, `choices_lj.jsonl` and
+   `riichi_open_lj.jsonl` of LuckyJ's games, the hero rows of `mortal_run.py --hero-only` (the reviewer is Mikiri,
+   bot C), and `mikiri_spots.jsonl` (`mortal_spots.py` on LuckyJ's 202 half-wait dilemmas, which also covers
+   the 44 riichi dilemmas). It needs pandas: run it in a scratch venv. It reproduces LuckyJ's published figures
+   on the same spots before it adds Mikiri's, and writes `analysis/open-callers-mikiri-2026-12-17.json`, which
+   `tests/test_open_callers.py` pins.
 
 The first run of `vs_callers.py` dropped every discard that was itself a riichi declaration, which left
 closed hands that declared out of the half-wait dilemmas. The cut rows still leave declarations out (they
