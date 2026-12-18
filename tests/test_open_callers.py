@@ -70,7 +70,7 @@ class FigureTests(unittest.TestCase):
         out += [pct(far[band][who]) for band in ("under 15%", "over 75%") for who in ("LuckyJ", "Tokujou")]
         out += [pct(mikiri[band][who]) for band in ("under 15%", "over 75%") for who in ("Mikiri", "LuckyJ")]
         out += [f"{mikiri[band]['n']:,}" for band in ("under 15%", "over 75%")]
-        out.append(str(MIKIRI["games_rated"]))
+        out.append(f"{MIKIRI['games_rated']:,}")
         dora = f["dora_pon"]
         out += [pct(v) for g in GROUPS for v in dora["live_cut_pct"][g] + dora["far_live_cut_pct"][g]]
         out += [pct(v) for v in dora["caller_tenpai_pct"] + [dora["dora_pon_share_pct"]]]
