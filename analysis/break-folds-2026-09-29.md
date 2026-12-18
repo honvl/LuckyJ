@@ -73,13 +73,14 @@ A ron cost the discarder, in LuckyJ's games: open hand 4,525 on average (2,944 w
 
 Against LuckyJ's curve: 1-shanten in reach 33 breaks where it expects 25.5, 2-shanten or worse 23 where it
 expects 16.8, tenpai in reach 4 where it expects 7.1; below a square of 40%, from 1-shanten or worse, 24
-where it expects 12.5. Mortal's weight on the safe tiles on your costly turns (site replays): under 40%,
-3.1% (tenpai, 68 turns), 2.5% (1-shanten, 250), 3.7% (2+, 212); 40% and over, 1.8% (132), 9.9% (162),
-15.1% (40).
+where it expects 12.5. Mikiri's weight on the safe tiles on your costly turns (site replays, rebuilt 18 December 2026; Mortal's in
+brackets): under 40%, 6.9% (tenpai, 69 turns; 3.1%), 3.5% (1-shanten, 250; 2.5%), 4.2% (2+, 212; 3.7%); 40% and
+over, 5.8% (131; 1.8%), 14.6% (160; 9.9%), 22.8% (40; 15.1%). 862 turns (Mortal's run had 864: a turn drops out
+when the model's first listed choice is a riichi or a call). The rest of this file never used a reviewer.
 
-Examples in the chapter: 260927-33c90769 East 2-0 turn 13 (square 35%, broke with 1s; Mortal 3m or 8s),
-260928-90620418 East 2-0 turn 8 (78%, broke with S holding two red fives; Mortal 6s 98.7%),
-260928-697dfc0f East 2-0 turn 11 (two callers, 60%; broke with N; Mortal N 99.3%).
+Examples in the chapter: 260927-33c90769 East 2-0 turn 13 (square 35%, broke with 1s; Mikiri 1s 65%, 2s 32%; Mortal 3m or 8s 99.8%),
+260928-90620418 East 2-0 turn 8 (78%, broke with S holding two red fives; Mikiri 6s 100%; Mortal 98.7%),
+260928-697dfc0f East 2-0 turn 11 (two callers, 60%; broke with N; Mikiri N 99.9%; Mortal 99.3%).
 
 ## Chapter 21: your extra breaks on quiet squares
 
@@ -99,11 +100,11 @@ Costly turns (every safe tile a shanten short of the best hand), 1-shanten or wo
 Honors do not explain it: in the first row with a live honor that keeps the hand, 3.8% against 0.8%; with
 none, 4.1% against 1.5%; when the hand was kept with an honor on offer, the honor was cut 51% (you) and
 55% (LuckyJ) of the time. Of your 12 first-row breaks, 7 were against two calls, 9 threw the caller's
-genbutsu, and on 8 Mortal put under 10% on the safe tiles (2.1% across all 309 first-row turns). Of your 6
-breaks from turn 12 on, Mortal backs 3. A scratch join to `contrast/choices.py` also found no acceptance
+genbutsu, and on 8 Mikiri put under 10% on the safe tiles (1.8% across all 309 first-row turns; Mortal 8 and 2.1%).
+Of your 6 breaks from turn 12 on, Mikiri backs 4 (Mortal 3). A scratch join to `contrast/choices.py` also found no acceptance
 difference that explains it.
 
 Examples (all 27 September, two-call callers in their first row, not ready): 260927-d8570927 South 4-1
-turn 3 (square 14%, threw 1s keeping lone E P C; Mortal E 90%), 260928-e154b24e South 2-1 turn 5 (21%,
-genbutsu 2s while leading by 9,700; Mortal 6m 65%), 260928-00109693 East 2-0 turn 6 (21%, split a dead
-hatsu pair; Mortal 3s or 1p).
+turn 3 (square 14%, threw 1s keeping lone E P C; Mikiri P 47%, C 38%; Mortal E 90%), 260928-e154b24e South 2-1
+turn 5 (21%, genbutsu 2s while leading by 9,700; Mikiri 6m 94%; Mortal 65%), 260928-00109693 East 2-0 turn 6 (21%,
+split a dead hatsu pair; Mikiri 3s 75%; Mortal 3s or 1p).
