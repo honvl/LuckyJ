@@ -51,11 +51,14 @@ class TheSpotTests(unittest.TestCase):
                                                "luckyj": {"with_a_choice": 93, "least_dangerous": 63}})
         self.assertEqual((DATA["you"]["wait_safe"]["share"], DATA["luckyj"]["wait_safe"]["share"]), (42.9, 41.8))
         m = DATA["mortal"]
-        self.assertEqual((m["pushes_rated"], half_up(100 * m["keep_tenpai"]), m["on_push_deal_ins"], m["on_push_backed"]), (42, 90, 9, 9))
-        self.assertEqual((m["other_tile_preferred"], m["folds_rated"], m["folds_mortal_keeps"]), (5, 15, 6))
+        # the reviewer is Mikiri since the 18 December rebuild; Mortal's read was 90%, 9 of 9, 5 and 6 of 15
+        self.assertEqual((m["pushes_rated"], half_up(100 * m["keep_tenpai"]), m["on_push_deal_ins"], m["on_push_backed"]), (42, 81, 9, 6))
+        self.assertEqual((m["other_tile_preferred"], m["folds_rated"], m["folds_mortal_keeps"]), (3, 15, 3))
+        # pushes where Mikiri puts under half its weight on keeping the tenpai (Mortal: 3)
+        self.assertEqual(sum(r["mortal"]["keep_tenpai"] < 0.5 for r in DATA["your_pushes"]), 8)
         tops = sorted(max(q for _, q in r["mortal"]["top"]) for r in DATA["your_pushes"]
                       if r["mortal"]["cut"] <= 0.2 and r["mortal"]["keep_tenpai"] >= 0.8)
-        self.assertEqual(half_up(100 * tops[0]), 84)
+        self.assertEqual(half_up(100 * tops[0]), 100)
 
     def test_the_luck(self):
         y, l = DATA["you"]["pushes"], DATA["luckyj"]["pushes"]
@@ -87,7 +90,9 @@ class TheCardsTests(unittest.TestCase):
             better = card["frames"][0]["better"]
             weight = dict(r["mortal"]["top"])[better]
             self.assertGreaterEqual(weight, 0.9, card["id"])
-            self.assertIn(f"{100 * weight:.0f}%" if weight < 0.95 or card is cards[1] else f"{100 * weight:.1f}%", card["luckyj"])
+            self.assertIn(f"{100 * weight:.0f}%" if weight < 0.95 or weight >= 0.995 or card is cards[1] else f"{100 * weight:.1f}%", card["luckyj"])
+            self.assertIn("Mikiri", card["luckyj"])
+            self.assertNotIn("Mortal", card["luckyj"])
 
     def test_the_dora_corrections(self):
         for card_id, wrong in (("dealer-pinfu-dama", "the dora [[3m]]"), ("chase-riichi-7700", "the dora [[4m]]")):
@@ -101,9 +106,9 @@ class TheChapterTests(unittest.TestCase):
     def test_the_prose_carries_the_figures(self):
         text = prose("en")
         for phrase in ("57 times", "42 of them", "1,820", "1,488", "618", "83% of the time to your 74%", "15 times in 22",
-                       "63 times in 93", "42.9%", "41.8%", "averaged 90%", "75% or more on all 9", "8,360 and 5,721",
+                       "63 times in 93", "42.9%", "41.8%", "averaged 81%", "75% or more on 6 of the 9", "8,360 and 5,721",
                        "8,996 and 5,597", "about 5.1 times", "9 times", "6.1%", "0.3%", "177 pushes won 31.6%", "20.9%",
-                       "+698", "32.4%, 21.0% and +499", "Five times", "84% or more", "35.3%", "20.4%", "6 of your 15",
+                       "+698", "32.4%, 21.0% and +499", "Three times", "99% or more", "35.3%", "20.4%", "3 of your 15",
                        "4 times in 5", "2 of its 5", "199 games", "1,255", "100,000"):
             self.assertIn(phrase, text, phrase)
 
@@ -112,6 +117,11 @@ class TheChapterTests(unittest.TestCase):
         figures = lambda text: Counter(n.replace(",", "") for n in number.findall(text))
         missing = figures(prose("en")) - figures(prose("ja"))
         self.assertFalse(missing, dict(missing))
+
+    def test_the_marks_are_numbered(self):
+        for lang in PAGES:
+            self.assertEqual(re.findall(r'<mark id="(fix-35-mikiri-\d+)"', section(lang)), ["fix-35-mikiri-1", "fix-35-mikiri-2"])
+        self.assertIn('id="mikiri-thin-pushes"', section("en"))
 
     def test_the_voice(self):
         for lang in PAGES:

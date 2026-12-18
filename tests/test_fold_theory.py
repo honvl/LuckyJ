@@ -80,7 +80,8 @@ class TheChapterTests(unittest.TestCase):
         for phrase in ("2.4 times", "1.9 times", "1.18% of the range against 1.11%", "0.1 rank points", "11.1% of the time against 6.5%",
                        "14.6% against 10.1%", "3.1 percentage points", "33.8% against 33.1%", "11.1% against 20.3%", "57.8", "18.5",
                        "about 2.3 rank points", "14.9%", "14.4%", "6 of your 30", "20.0%", "9.5%", "39.3% of the time to its 65.6%",
-                       "by 6.4", "gain 10.3", "lose 15.3", "3 to 13 rank points", "199 games", "1,079", "1,255"):
+                       "by 6.4", "gain 10.3", "lose 15.3", "3 to 13 rank points", "199 games", "1,079", "1,255",
+                       "push where Mikiri keeps the tenpai and fold where it folds", "Mortal played every seat in them"):
             self.assertIn(phrase, text, phrase)
 
     def test_the_japanese_keeps_every_number(self):
@@ -88,6 +89,12 @@ class TheChapterTests(unittest.TestCase):
         figures = lambda text: Counter(n.replace(",", "") for n in number.findall(text))
         missing = figures(prose("en")) - figures(prose("ja"))
         self.assertFalse(missing, dict(missing))
+
+    def test_the_marks_are_numbered(self):
+        for lang in PAGES:
+            ids = re.findall(r'<mark id="(fix-38-mikiri-\d+)"', section(lang))
+            self.assertEqual(ids, ["fix-38-mikiri-1", "fix-38-mikiri-2"])
+        self.assertNotIn("Mortal folds", prose("en"))
 
     def test_the_voice(self):
         for lang in PAGES:

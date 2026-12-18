@@ -51,7 +51,13 @@
    },
    "push_gain": 23.0,
    "push_gain_se": 7.5,
-   "fourth_change": -5.0
+   "fourth_change": -5.0,
+   "mikiri_keep": 0.318,
+   "mikiri_tile": "4s",
+   "mikiri_tiles": {
+    "4s": 0
+   },
+   "same_push_tile": true
   },
   {
    "game": "260920-3d2edaa5-5a07-4526-ab85-cf9cac0ca24a",
@@ -104,7 +110,13 @@
    },
    "push_gain": -0.8,
    "push_gain_se": 2.2,
-   "fourth_change": 0.4
+   "fourth_change": 0.4,
+   "mikiri_keep": 1.0,
+   "mikiri_tile": "6s",
+   "mikiri_tiles": {
+    "6s": 1.0
+   },
+   "same_push_tile": true
   },
   {
    "game": "260921-8c944457-0aef-4d65-81b0-b1f83b9852a0",
@@ -162,7 +174,14 @@
    },
    "push_gain": -95.1,
    "push_gain_se": 8.7,
-   "fourth_change": 25.6
+   "fourth_change": 25.6,
+   "mikiri_keep": 0,
+   "mikiri_tile": "6p",
+   "mikiri_tiles": {
+    "2m": 0.0,
+    "6p": 0.000107
+   },
+   "same_push_tile": true
   },
   {
    "game": "260921-accd073a-10e2-4b1d-a823-85433a792a61",
@@ -220,7 +239,14 @@
    },
    "push_gain": 4.1,
    "push_gain_se": 4.2,
-   "fourth_change": -0.4
+   "fourth_change": -0.4,
+   "mikiri_keep": 0,
+   "mikiri_tile": "6p",
+   "mikiri_tiles": {
+    "8m": 0.0,
+    "6p": 0.0
+   },
+   "same_push_tile": false
   },
   {
    "game": "260924-d22d9b1e-3c25-4ca4-aab2-1e34b898c132",
@@ -273,7 +299,13 @@
    },
    "push_gain": 36.2,
    "push_gain_se": 7.5,
-   "fourth_change": -7.6
+   "fourth_change": -7.6,
+   "mikiri_keep": 0,
+   "mikiri_tile": "3s",
+   "mikiri_tiles": {
+    "3s": 0
+   },
+   "same_push_tile": true
   },
   {
    "game": "260927-33c90769-b176-4d84-887e-a0570b689191",
@@ -326,7 +358,13 @@
    },
    "push_gain": 6.4,
    "push_gain_se": 3.9,
-   "fourth_change": -1.8
+   "fourth_change": -1.8,
+   "mikiri_keep": 0.0,
+   "mikiri_tile": "4p",
+   "mikiri_tiles": {
+    "4p": 0
+   },
+   "same_push_tile": true
   },
   {
    "game": "260927-d8570927-994f-4a15-aba1-054159a4045c",
@@ -379,7 +417,13 @@
    },
    "push_gain": -20.9,
    "push_gain_se": 7.0,
-   "fourth_change": 7.2
+   "fourth_change": 7.2,
+   "mikiri_keep": 0.0,
+   "mikiri_tile": "7s",
+   "mikiri_tiles": {
+    "7s": 0
+   },
+   "same_push_tile": true
   },
   {
    "game": "260930-e1e10294-47de-4a88-946f-78e8129ee6c7",
@@ -432,7 +476,13 @@
    },
    "push_gain": 1.4,
    "push_gain_se": 5.5,
-   "fourth_change": -1.6
+   "fourth_change": -1.6,
+   "mikiri_keep": 0.006,
+   "mikiri_tile": "5m",
+   "mikiri_tiles": {
+    "5m": 0.006
+   },
+   "same_push_tile": true
   },
   {
    "game": "261002-b0ec9f2d-52a2-4578-b351-df6475cc8b35",
@@ -490,7 +540,14 @@
    },
    "push_gain": 38.2,
    "push_gain_se": 7.4,
-   "fourth_change": -10.8
+   "fourth_change": -10.8,
+   "mikiri_keep": 1.0,
+   "mikiri_tile": "2m",
+   "mikiri_tiles": {
+    "2m": 1.0,
+    "8p": 0
+   },
+   "same_push_tile": true
   },
   {
    "game": "261002-fc3b2f83-39d9-48c2-99de-5d2bd2893cf0",
@@ -543,7 +600,13 @@
    },
    "push_gain": -37.1,
    "push_gain_se": 7.4,
-   "fourth_change": 10.6
+   "fourth_change": 10.6,
+   "mikiri_keep": 0.153,
+   "mikiri_tile": "S",
+   "mikiri_tiles": {
+    "S": 0.153
+   },
+   "same_push_tile": true
   },
   {
    "game": "261010-165003cb-bf9c-49f9-ae39-ac95a879ae5c",
@@ -596,7 +659,13 @@
    },
    "push_gain": -2.6,
    "push_gain_se": 3.0,
-   "fourth_change": 0.6
+   "fourth_change": 0.6,
+   "mikiri_keep": 0.0,
+   "mikiri_tile": "6s",
+   "mikiri_tiles": {
+    "6s": 0
+   },
+   "same_push_tile": true
   },
   {
    "game": "261010-201c40e5-64e7-42a9-b924-a127a6d2059f",
@@ -654,7 +723,14 @@
    },
    "push_gain": 1.8,
    "push_gain_se": 6.8,
-   "fourth_change": 2.6
+   "fourth_change": 2.6,
+   "mikiri_keep": 0.0,
+   "mikiri_tile": "5p",
+   "mikiri_tiles": {
+    "5p": 0.0,
+    "8p": 0.0
+   },
+   "same_push_tile": true
   },
   {
    "game": "261010-6323aa6f-7123-4acc-8b77-f1e3da50b6e8",
@@ -712,7 +788,14 @@
    },
    "push_gain": -42.8,
    "push_gain_se": 8.2,
-   "fourth_change": 13.0
+   "fourth_change": 13.0,
+   "mikiri_keep": 0.0,
+   "mikiri_tile": "1s",
+   "mikiri_tiles": {
+    "3m": 0.0,
+    "1s": 0.0
+   },
+   "same_push_tile": true
   },
   {
    "game": "261010-6ab8e503-8009-4782-a055-20690a2e2cd9",
@@ -765,7 +848,13 @@
    },
    "push_gain": 1.9,
    "push_gain_se": 3.5,
-   "fourth_change": 0.2
+   "fourth_change": 0.2,
+   "mikiri_keep": 0.979,
+   "mikiri_tile": "2p",
+   "mikiri_tiles": {
+    "2p": 0.979
+   },
+   "same_push_tile": true
   },
   {
    "game": "261012-7b808921-85b8-4758-a22e-194d7051e278",
@@ -823,7 +912,14 @@
    },
    "push_gain": 23.0,
    "push_gain_se": 3.4,
-   "fourth_change": -0.6
+   "fourth_change": -0.6,
+   "mikiri_keep": 0,
+   "mikiri_tile": "8s",
+   "mikiri_tiles": {
+    "6p": 0.0,
+    "8s": 0.0
+   },
+   "same_push_tile": true
   }
  ],
  "count": 15,
@@ -841,5 +937,49 @@
  "mortal_folded": {
   "folds": 9,
   "mean_push_gain": -13.9
+ },
+ "reviewer": {
+  "mikiri": {
+   "kept": {
+    "folds": 3,
+    "mean_push_gain": 13.1
+   },
+   "folded": {
+    "folds": 12,
+    "mean_push_gain": -8.5
+   },
+   "gap": 21.6,
+   "push_better_kept": 1,
+   "push_better": 4,
+   "fold_better_folded": 4,
+   "fold_better": 4,
+   "spearman": 0.21
+  },
+  "mortal": {
+   "kept": {
+    "folds": 6,
+    "mean_push_gain": 10.2
+   },
+   "folded": {
+    "folds": 9,
+    "mean_push_gain": -13.9
+   },
+   "gap": 24.1,
+   "push_better_kept": 3,
+   "push_better": 4,
+   "fold_better_folded": 3,
+   "fold_better": 4,
+   "spearman": 0.26
+  },
+  "mikiri_keeps": [
+   "260920-3d2edaa5 South 2-1",
+   "261002-b0ec9f2d South 3-0",
+   "261010-6ab8e503 South 3-0"
+  ],
+  "tile_choices": 6,
+  "same_push_tile": 14,
+  "differs": [
+   "260921-accd073a East 3-0"
+  ]
  }
 }
