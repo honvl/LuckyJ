@@ -192,18 +192,18 @@ class EarlyDiscardTests(unittest.TestCase):
             html = page(lang)
             self.assertIn('<li><a href="#early-discards"><span class="contents-num">58</span>', html)
             self.assertEqual(html.count('<li class="is-latest">'), 1)
-            newest = re.search(r'<li class="is-latest">.*?</li>', html, re.S).group(0)
-            self.assertIn('<a href="#early-discards">', newest)
-            self.assertIn('href="#add-57-early"', newest)
+            notice = next(item for item in re.findall(r"<li[^>]*>.*?</li>", html[:html.index('id="chapters-title"')], re.S)
+                          if '<a href="#early-discards">' in item)
+            self.assertIn('href="#add-57-early"', notice)
             self.assertEqual(html.count('id="add-57-early"'), 1)
             rebuild = html[html.index('<section class="point" id="mikiri-rebuild">'):html.index('<section class="point" id="early-discards">')]
             self.assertIn('id="add-57-early"', rebuild)
             self.assertIn('href="#early-discards"><span class="chapter-next-label">', rebuild)
             self.assertIn(f'aria-label="{after}"', html[html.index('<section class="point" id="early-discards">'):html.index('id="method"')])
             self.assertIn("mine_early_discards.py", html[html.index('id="method"'):])
-            self.assertIn("honver.css?v=20261218-early", html)
-        self.assertIn("Fifty-eight chapters", page("en"))
-        self.assertIn("58の章", page("ja"))
+            self.assertIn("honver.css?v=20261219-sure", html)
+        self.assertIn("Fifty-nine chapters", page("en"))
+        self.assertIn("59の章", page("ja"))
 
 
 if __name__ == "__main__":

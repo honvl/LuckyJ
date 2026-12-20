@@ -144,8 +144,8 @@ class MikiriRebuildTests(unittest.TestCase):
             edge = html[html.index('<section class="point" id="edge-split">'):]
             edge = edge[:edge.index("</section>")]
             self.assertIn('<a href="#mikiri-rebuild">', edge)
-        self.assertIn("Fifty-eight chapters", page("en"))
-        self.assertIn("58の章", page("ja"))
+        self.assertIn("Fifty-nine chapters", page("en"))
+        self.assertIn("59の章", page("ja"))
 
 
 if __name__ == "__main__":
