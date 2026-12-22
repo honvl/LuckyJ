@@ -197,16 +197,15 @@ class MikiriSureTests(unittest.TestCase):
             html = page(lang)
             self.assertIn('<li><a href="#sure-spots"><span class="contents-num">59</span>', html)
             self.assertEqual(html.count('<li class="is-latest">'), 1)
-            newest = re.search(r'<li class="is-latest">.*?</li>', html, re.S).group(0)
-            self.assertIn('<a href="#sure-spots">', newest)
+            self.assertIn('<a href="#sure-spots">', html[:html.index('id="chapters-title"')])
             before = html[html.index('<section class="point" id="early-discards">'):html.index('<section class="point" id="sure-spots">')]
             self.assertIn('href="#sure-spots"><span class="chapter-next-label">', before)
             self.assertNotIn(f'aria-label="{after}"', before)
             self.assertIn(f'aria-label="{after}"', html[html.index('<section class="point" id="sure-spots">'):html.index('id="method"')])
             self.assertIn("mine_mikiri_sure.py", html[html.index('id="method"'):])
-            self.assertIn("honver.css?v=20261219-sure", html)
-        self.assertIn("Fifty-nine chapters", page("en"))
-        self.assertIn("59の章", page("ja"))
+            self.assertIn("honver.css?v=20261222-order", html)
+        self.assertIn("Sixty chapters", page("en"))
+        self.assertIn("60の章", page("ja"))
 
 
 if __name__ == "__main__":

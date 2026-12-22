@@ -201,9 +201,9 @@ class EarlyDiscardTests(unittest.TestCase):
             self.assertIn('href="#early-discards"><span class="chapter-next-label">', rebuild)
             self.assertIn(f'aria-label="{after}"', html[html.index('<section class="point" id="early-discards">'):html.index('id="method"')])
             self.assertIn("mine_early_discards.py", html[html.index('id="method"'):])
-            self.assertIn("honver.css?v=20261219-sure", html)
-        self.assertIn("Fifty-nine chapters", page("en"))
-        self.assertIn("59の章", page("ja"))
+            self.assertIn("honver.css?v=20261222-order", html)
+        self.assertIn("Sixty chapters", page("en"))
+        self.assertIn("60の章", page("ja"))
 
 
 if __name__ == "__main__":

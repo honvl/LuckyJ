@@ -185,8 +185,8 @@ class EdgeSplitTests(unittest.TestCase):
             self.assertEqual(page.count('aria-label="After the chapters"') + page.count('aria-label="本編の後"'), 1)
             self.assertGreater(page.index('aria-label="After the chapters"' if lang == "en" else 'aria-label="本編の後"'),
                                page.index('id="edge-split"'))
-        self.assertIn("Fifty-nine chapters", PAGES["en"].read_text(encoding="utf-8"))
-        self.assertIn("59の章", PAGES["ja"].read_text(encoding="utf-8"))
+        self.assertIn("Sixty chapters", PAGES["en"].read_text(encoding="utf-8"))
+        self.assertIn("60の章", PAGES["ja"].read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

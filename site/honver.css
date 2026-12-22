@@ -1831,3 +1831,21 @@ section.point {
   width: 7.2em;
   white-space: normal;
 }
+
+/* Chapter 60: the order of the early discards. */
+.guide-data.order-table td:first-child {
+  text-align: left;
+}
+
+.guide-data.order-table .order-n {
+  display: block;
+  color: var(--ink-3, var(--ink-2));
+  font-size: 0.82em;
+  font-variant-numeric: tabular-nums;
+}
+
+.early-walk-table tr.order-hand th {
+  padding-top: 18px;
+  text-align: left;
+  white-space: normal;
+}
