@@ -1721,9 +1721,9 @@ section.point {
   }
 }
 
-/* Chapter 58's two charts: the early discards over the count of outside tiles in the hand
-   (scripts/build_early_discards.py). Vermilion is the player, jade LuckyJ, grey Mikiri; in the second chart
-   vermilion is an outside tile thrown and gold one kept, with LuckyJ's lines dashed. */
+/* Chapter 58's charts and tables: the early discards by the deal and by what is left in the hand
+   (scripts/build_early_discards.py). Vermilion is the player, jade LuckyJ, grey Mikiri. Chapter 59's chart uses
+   the same marks. */
 .point .early-figure {
   margin: 28px 0 8px;
 }
@@ -1735,8 +1735,6 @@ section.point {
 .early-figure .ed-you { --ed: var(--verm); --ed-tip: var(--verm-felt); }
 .early-figure .ed-luckyj { --ed: var(--jade-mark); --ed-tip: #5fc49a; }
 .early-figure .ed-mikiri { --ed: #8b857b; --ed-tip: #c9c2b6; }
-.early-figure .ed-threw { --ed: var(--verm); --ed-tip: var(--verm-felt); }
-.early-figure .ed-kept { --ed: var(--gold); --ed-tip: #e2c27a; }
 
 .early-figure .ed-fit {
   fill: none;
@@ -1746,18 +1744,9 @@ section.point {
   stroke-linejoin: round;
 }
 
-.early-figure .ed-fit.is-lj {
-  stroke-width: 1.75;
-  stroke-dasharray: 5 4;
-}
-
 .early-figure .ed-band {
   fill: var(--ed);
   fill-opacity: 0.12;
-}
-
-.early-figure .ed-band.is-lj {
-  fill-opacity: 0.07;
 }
 
 .early-figure .ed-dot {
@@ -1765,38 +1754,15 @@ section.point {
   fill-opacity: 0.5;
 }
 
-.early-figure .ed-dot.is-lj {
-  fill: var(--plate);
-  fill-opacity: 1;
-  stroke: var(--ed);
-  stroke-width: 1.1;
-}
-
-.early-figure .timing-key:is(.ed-you, .ed-luckyj, .ed-mikiri, .ed-threw, .ed-kept)::before {
+.early-figure .timing-key:is(.ed-you, .ed-luckyj, .ed-mikiri)::before {
   width: 22px;
   height: 3px;
   border-radius: 2px;
   background: var(--ed);
 }
 
-.early-figure .timing-key.ed-dash::before {
-  width: 22px;
-  height: 0;
-  border-top: 2px dashed var(--ink-2, var(--muted));
-}
-
-.early-figure .timing-tip b:is(.ed-you, .ed-luckyj, .ed-mikiri, .ed-threw, .ed-kept)::before {
+.early-figure .timing-tip b:is(.ed-you, .ed-luckyj, .ed-mikiri)::before {
   background: var(--ed-tip);
-}
-
-.early-figure .timing-tip b.is-lj::before {
-  background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--ed-tip);
-}
-
-.guide-data.early-kinds-table thead tr:first-child th[colspan] {
-  text-align: center;
-  border-bottom: 1px solid var(--hair);
 }
 
 .guide-data.is-text.early-walk-table td:first-child {
@@ -1832,19 +1798,19 @@ section.point {
   white-space: normal;
 }
 
-/* Chapter 60: the order of the early discards. */
+/* Chapter 58: shares with their counts, and the hands turn by turn. */
 .guide-data.order-table td:first-child {
   text-align: left;
 }
 
-.guide-data.order-table .order-n {
+.guide-data .order-n {
   display: block;
   color: var(--ink-3, var(--ink-2));
   font-size: 0.82em;
   font-variant-numeric: tabular-nums;
 }
 
-.early-walk-table tr.order-hand th {
+.guide-data tr.order-hand th {
   padding-top: 18px;
   text-align: left;
   white-space: normal;

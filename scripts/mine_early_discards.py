@@ -15,16 +15,19 @@ replays, rated by Mikiri bot C) and of LuckyJ's own seat in its Tokujou games (r
     .venv/bin/python scripts/mine_early_discards.py luckyj OUT.jsonl LJ_ROWS.jsonl MANIFEST.json
     .venv/bin/python scripts/mine_early_discards.py summary YOU.jsonl LUCKYJ.jsonl
 
-``summary`` turns the two row files into ``analysis/early-discards-2026-12-18.json``, the numbers of the personal
+``summary`` turns the two row files into ``analysis/early-discards-2026-12-22.json``, the numbers of the personal
 guide's chapter 58 (``scripts/build_early_discards.py`` draws them):
 
 - an *outside tile* is an honor or a terminal, an *inside tile* a 2 to 8; a tile is *loose* when it is a single
   honor, or a number with no neighbour beside it (a tile two away may be there);
-- a discard is *rated low* when Mikiri gives it under 5%;
+- every hand is sorted once, by the outside tiles among its 14 tiles at the first discard (*dealt* five, six, ...),
+  and keeps that label while its honors leave. The count still in the hand at a later turn is always called *left*.
+  The first version of the chapter counted afresh at every discard and read the result as a count at the deal;
+- a hand dealt 11 or more tiles in one suit and the honors is a *half-flush hand*, every other hand is *ordinary*;
 - a *quiet* decision is one with a closed hand, nobody in riichi and no other seat with two calls;
-- the *head-to-head* is every quiet decision of turns 1 to 6 where the hand holds both a loose outside tile and a
-  loose inside tile and one of the two goes: the share of times the outside one goes, one point per count of
-  outside tiles in the hand, with a fitted curve (``fit_series`` of ``mine_safe_tile_timing.py``).
+- the *head-to-head* is every quiet decision of turns 1 to 6 where the hand holds a loose outside tile of the kind
+  named and a loose inside tile and one of the two goes: how often it is the inside one;
+- a discard is *rated low* when Mikiri gives it under 5%.
 
 LuckyJ's logs and rows stay local; only aggregates made from these rows are published.
 """
@@ -36,7 +39,7 @@ import gzip
 import json
 import os
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from functools import lru_cache
 import multiprocessing
 from pathlib import Path
@@ -329,14 +332,17 @@ def work_luckyj(g: dict) -> tuple[list[dict], int, int]:
     return out, matched, total
 
 
-SUMMARY = ROOT / "analysis" / "early-discards-2026-12-18.json"
+SUMMARY = ROOT / "analysis" / "early-discards-2026-12-22.json"
 LOW = 0.05
 BANDS = {"1-6": (1, 6), "7-12": (7, 12)}
 OUTSIDE_KINDS = {"guest": ("guest wind",), "value": ("value honor",), "terminal": ("lone terminal", "gapped terminal")}
 LOOSE_OUTSIDE = tuple(k for kinds in OUTSIDE_KINDS.values() for k in kinds)
 LOOSE_INSIDE = ("lone 2/8", "gapped 2/8", "lone 3-7", "gapped 3-7")
 MIN_POINT = 150  # a count of outside tiles is drawn and fitted when the player has this many decisions there
+MIN_TURN_POINT = 50  # a line over the turns runs as far as it has this many decisions
+FLUSH = 11
 WHO = ("you", "luckyj")
+SERIES = (("you", "you", "x"), ("luckyj", "luckyj", "x"), ("mikiri", "you", "y"))  # Mikiri: its first choice on the player's hands
 
 
 def is_outside(tile: str) -> bool:
@@ -385,15 +391,58 @@ def direction(r: dict) -> str:
     return "both_outside" if r["xo"] else "both_inside"
 
 
-def head_to_head(rows: list[dict], key: str, outside: tuple) -> list[tuple[dict, int]]:
-    """Quiet decisions holding a loose outside tile of these kinds and a loose inside tile, where one of the two goes."""
+def group(kind: str) -> str:
+    """The loose tile's kind: guest, value, terminal or inside; anything in a pair or a shape is ``other``."""
+    for name, kinds in OUTSIDE_KINDS.items():
+        if kind in kinds:
+            return name
+    return "inside" if kind in LOOSE_INSIDE else "other"
+
+
+def follow_hands(rows: list[dict]) -> dict:
+    """Give every row its hand's labels from the first discard, and what the hand holds now."""
+    hands = defaultdict(dict)
+    for r in rows:
+        counts = [0] * 34
+        for t in r["hand"].split():
+            counts[TILES.index(t)] += 1
+        kinds = {t: tile_kind(counts, t, r["sw"], r["rw"]) for t in range(34) if counts[t]}
+        r["held"] = Counter(group(k) for k in kinds.values())
+        r["guests"] = {TILES[t] for t, k in kinds.items() if k == "guest wind"}
+        r["pair"] = any(counts[t] >= 2 and (t >= 31 or t - 27 in (r["sw"], r["rw"])) for t in range(27, 34))
+        r["one_suit"] = max(sum(counts[a:a + 9]) for a in (0, 9, 18)) + sum(counts[27:]) >= FLUSH
+        hands[(r["g"], r["h"])][r["turn"]] = r
+    for turns in hands.values():
+        first = turns.get(1)
+        for turn, r in turns.items():
+            r["dealt"] = first["outside"] if first else None
+            r["flush"] = first["one_suit"] if first else None
+            r["drawn"], before = None, turns.get(turn - 1)
+            if before:
+                old = Counter(before["hand"].split())
+                old[before["x"]["t"]] -= 1
+                new = [t for t, n in Counter(r["hand"].split()).items() if n > old[t]]
+                r["drawn"] = new[0] if len(new) == 1 else None
+    return hands
+
+
+def head_to_head(rows: list[dict], key: str, outside: tuple = tuple(OUTSIDE_KINDS), keep=lambda r: True) -> list[tuple[dict, int]]:
+    """Quiet decisions of turns 1 to 6 holding a loose tile of the kinds ``outside`` and a loose inside tile, where one of
+    the two goes, with 1 when it is the inside one."""
     out = []
     for r in rows:
-        if not r["quiet"] or not (r["kinds"] & set(outside)) or not (r["kinds"] & set(LOOSE_INSIDE)):
-            continue
-        kind = r[key]["kind"]
-        if kind in outside or kind in LOOSE_INSIDE:
-            out.append((r, int(kind in outside)))
+        if r["turn"] <= 6 and r["quiet"] and r["dealt"] is not None and r["held"]["inside"] and any(r["held"][o] for o in outside) and keep(r):
+            gone = group(r[key]["kind"])
+            if gone == "inside" or gone in outside:
+                out.append((r, int(gone == "inside")))
+    return out
+
+
+def inside_first(rows: dict, outside: tuple = tuple(OUTSIDE_KINDS), keep=lambda r: True) -> dict:
+    out = {}
+    for name, who, key in SERIES:
+        pairs = head_to_head(rows[who], key, outside, keep)
+        out[name], out[name + "_k"], out[name + "_n"] = per100(sum(h for _, h in pairs), len(pairs)), sum(h for _, h in pairs), len(pairs)
     return out
 
 
@@ -439,35 +488,74 @@ def example(rows: list[dict], game: str, rnd: str, turn: int) -> dict:
             "top": [[acts[int(a)], round(100 * q, 1)] for a, q in r["pp"][:3]]}
 
 
-EXAMPLES = {
-    "full": [("261116-4203", "South 1-0", 1), ("261119-c7d6", "East 3-0", 4), ("261104-f483", "East 2-0", 5)],
-    "clean_before": [("261119-c7d6", "South 3-0", 2), ("261119-c7d6", "South 3-0", 3)],
-    "clean": [("261119-c7d6", "South 3-0", t) for t in (4, 5, 6)],
-    "clean_more": [("261119-2b07", "South 1-0", 5)],
-    "late": [("261118-ce3b", "East 4-0", 9), ("261118-ce3b", "East 4-0", 10), ("261116-132d", "East 4-1", 10)],
+EXAMPLES = {  # (game, round, turns): the player's own hands the chapter walks through
+    "still_full": ("260921-4ddf", "East 4-0", (1, 2, 3, 4)),
+    "down_to_five": ("260930-f511", "East 1-1", (1, 2, 3, 4)),
+    "drawn": ("261010-1650", "East 3-1", (2, 3, 4)),
+    "honors": ("261116-d1d5", "South 2-0", (1, 2, 3, 4, 5)),
+    "pair_after": ("261103-2a23", "East 1-0", (1, 2, 3)),
+    "pair_first": ("261026-eda6", "East 4-0", (1,)),
+    "pair_seat": ("261119-2b07", "South 2-0", (1,)),
+    "flush": ("261117-cfbd", "East 3-0", (1, 2, 3, 4)),
+    "clean": ("261119-c7d6", "South 3-0", (4, 5, 6)),
+    "clean_more": ("261119-2b07", "South 1-0", (5,)),
+    "late": ("261116-132d", "East 4-1", (10,)),
+    "late_dora": ("261118-ce3b", "East 4-0", (9, 10)),
 }
+DEALT = {"five": lambda r: r["dealt"] <= 5, "six": lambda r: r["dealt"] >= 6}  # five or fewer, six or more
+
+
+def turn_curve(cells: dict[str, dict]) -> dict:
+    """One point per turn for each series, fitted as far as the series has enough decisions."""
+    import mine_safe_tile_timing as timing
+    out = {}
+    for name, _, _ in SERIES:
+        last = max(t for t in range(1, 7) if all(cells[str(u)][name + "_n"] >= MIN_TURN_POINT for u in range(1, t + 1)))
+        series = [{"turn": t, "lj_k": cells[str(t)][name + "_k"], "lj_n": cells[str(t)][name + "_n"]} for t in range(1, last + 1)]
+        fit = timing.fit_series(series, "lj", 1, last)
+        at = {round(t, 1): (p, a, b) for t, p, a, b in fit["grid"]}
+        out[name] = {"last": last, "points": [[c["turn"], c["lj_k"], c["lj_n"]] for c in series], "df": fit["df"],
+                     "grid": fit["grid"], "at": {str(t): list(at[float(t)]) for t in range(1, last + 1)}}
+    return out
+
+
+def left_or_dealt(rows: list[dict], key: str) -> dict:
+    """Which count tells turns 2 to 4 apart better: the outside tiles left in the hand, or the ones dealt. The gain in
+    log-likelihood of a logistic model over one that knows only the turn."""
+    import numpy as np
+    pairs = head_to_head(rows, key, keep=lambda r: 2 <= r["turn"] <= 4)
+    y = np.array([h for _, h in pairs], float)
+
+    def loglik(cols: tuple) -> float:
+        x = np.array([[1, r["turn"] == 3, r["turn"] == 4, *(r[c] for c in cols)] for r, _ in pairs], float)
+        b = np.zeros(x.shape[1])
+        for _ in range(30):
+            p = 1 / (1 + np.exp(-x @ b))
+            b += np.linalg.solve((x * (p * (1 - p))[:, None]).T @ x, x.T @ (y - p))
+        p = 1 / (1 + np.exp(-x @ b))
+        return float((y * np.log(p) + (1 - y) * np.log(1 - p)).sum())
+
+    base = loglik(())
+    return {"n": len(pairs), "left": round(loglik(("outside",)) - base, 1), "dealt": round(loglik(("dealt",)) - base, 1),
+            "both": round(loglik(("outside", "dealt")) - base, 1)}
 
 
 def summary(you_path: str, lj_path: str) -> dict:
     rows = {"you": load_rows(you_path), "luckyj": load_rows(lj_path)}
-    out = {"generated": "2026-12-18", "reviewer": "Mikiri, bot C (+30 / +15 / 0 / -45)", "low_means_under": LOW,
-           "min_decisions_per_point": MIN_POINT,
+    hands = {w: follow_hands(rows[w]) for w in WHO}
+    out = {"generated": "2026-12-22", "reviewer": "Mikiri, bot C (+30 / +15 / 0 / -45)", "low_means_under": LOW,
+           "min_decisions_per_point": MIN_POINT, "min_decisions_per_turn": MIN_TURN_POINT, "flush_from": FLUSH,
            "samples": {w: {"games": len({r["g"] for r in rows[w]}), "discards": len(rows[w]),
                            "low": per100(sum(r["low"] for r in rows[w]), len(rows[w]))} for w in WHO},
            "bands": {}}
     for band in BANDS:
         sel = {w: [r for r in rows[w] if r["band"] == band] for w in WHO}
-        quiet = {w: [r for r in sel[w] if r["quiet"]] for w in WHO}
-        b = {"discards": {w: len(sel[w]) for w in WHO}, "quiet": {w: len(quiet[w]) for w in WHO},
+        b = {"discards": {w: len(sel[w]) for w in WHO}, "quiet": {w: sum(r["quiet"] for r in sel[w]) for w in WHO},
              "low": {w: per100(sum(r["low"] for r in sel[w]), len(sel[w])) for w in WHO}}
         # speed: does the discard leave the most tiles at the fewest steps from tenpai?
-        widest = lambda r, key: [r[key]["sh"], r[key]["uk"]] == r["best"]
-        b["widest"] = {"you": per100(sum(widest(r, "x") for r in sel["you"]), len(sel["you"])),
-                       "luckyj": per100(sum(widest(r, "x") for r in sel["luckyj"]), len(sel["luckyj"])),
-                       "mikiri": per100(sum(widest(r, "y") for r in sel["you"]), len(sel["you"]))}
-        b["a_step_slower"] = {"you": per100(sum(r["x"]["sh"] > r["best"][0] for r in sel["you"]), len(sel["you"])),
-                              "luckyj": per100(sum(r["x"]["sh"] > r["best"][0] for r in sel["luckyj"]), len(sel["luckyj"])),
-                              "mikiri": per100(sum(r["y"]["sh"] > r["best"][0] for r in sel["you"]), len(sel["you"]))}
+        share = lambda test: {name: per100(sum(test(r, key) for r in sel[w]), len(sel[w])) for name, w, key in SERIES}
+        b["widest"] = share(lambda r, key: [r[key]["sh"], r[key]["uk"]] == r["best"])
+        b["a_step_slower"] = share(lambda r, key: r[key]["sh"] > r["best"][0])
         b["low_by_speed"] = {c: {w: per100(sum(r["low"] and efficiency(r) == c for r in sel[w]), len(sel[w])) for w in WHO}
                              for c in ("wider", "level", "narrower", "slower", "mikiri_steps_back")}
         b["low_by_tile"] = {d: {w: per100(sum(r["low"] and direction(r) == d for r in sel[w]), len(sel[w])) for w in WHO}
@@ -478,56 +566,61 @@ def summary(you_path: str, lj_path: str) -> dict:
                                                              for d in ("threw_outside", "kept_outside", "both_outside")) / gap, 1)
         b["gap_share_not_narrower"] = round(100 * sum(b["low_by_speed"][c]["you"] - b["low_by_speed"][c]["luckyj"]
                                                      for c in ("wider", "level")) / gap, 1)
-        # the head-to-head, pooled over every count, by which outside tile
-        b["head_to_head"] = {}
-        for name, kinds in {"any": LOOSE_OUTSIDE, **OUTSIDE_KINDS}.items():
-            mine, theirs = head_to_head(quiet["you"], "x", kinds), head_to_head(quiet["luckyj"], "x", kinds)
-            model = head_to_head(quiet["you"], "y", kinds)
-            b["head_to_head"][name] = {"you": per100(sum(h for _, h in mine), len(mine)), "you_n": len(mine),
-                                       "luckyj": per100(sum(h for _, h in theirs), len(theirs)), "luckyj_n": len(theirs),
-                                       "mikiri": per100(sum(h for _, h in model), len(model)), "mikiri_n": len(model)}
+        # which of a loose outside and a loose inside tile goes, over every hand: how often the outside one
+        cell = {}
+        for name, w, key in SERIES:
+            gone = [group(r[key]["kind"]) for r in sel[w] if r["quiet"] and r["held"]["inside"] and any(r["held"][o] for o in OUTSIDE_KINDS)]
+            gone = [g for g in gone if g != "other"]
+            cell[name], cell[name + "_n"] = per100(sum(g != "inside" for g in gone), len(gone)), len(gone)
+        b["outside_goes"] = cell
         out["bands"][band] = b
 
-    early = {w: [r for r in rows[w] if r["band"] == "1-6" and r["quiet"]] for w in WHO}
-    # one point per count of outside tiles: which of the two loose tiles goes
-    out["by_count"] = {}
-    for name, kinds in {"any": LOOSE_OUTSIDE, **OUTSIDE_KINDS}.items():
-        out["by_count"][name] = count_curves({
-            "you": [(r["outside"], h) for r, h in head_to_head(early["you"], "x", kinds)],
-            "luckyj": [(r["outside"], h) for r, h in head_to_head(early["luckyj"], "x", kinds)],
-            "mikiri": [(r["outside"], h) for r, h in head_to_head(early["you"], "y", kinds)],
-        }, "you")
-    # one point per count: the low-rated discards of each direction, per 100 quiet discards
-    # (a hand with no outside tile can go neither way, so the counts start at one)
-    out["low_by_count"] = {d: count_curves({w: [(r["outside"], int(r["low"] and direction(r) == d)) for r in early[w] if r["outside"]]
-                                            for w in WHO}, "you") for d in ("threw_outside", "kept_outside")}
-    # the same head-to-head by how far the hand is from tenpai, in hands with six or more outside tiles
-    full = {w: [r for r in early[w] if r["outside"] >= 6] for w in WHO}
-    out["full_hands_by_distance"] = []
-    for away in range(1, 6):
-        cell = {"away": away}
-        for name, pairs in (("you", head_to_head([r for r in full["you"] if r["best"][0] == away], "x", LOOSE_OUTSIDE)),
-                            ("luckyj", head_to_head([r for r in full["luckyj"] if r["best"][0] == away], "x", LOOSE_OUTSIDE)),
-                            ("mikiri", head_to_head([r for r in full["you"] if r["best"][0] == away], "y", LOOSE_OUTSIDE))):
-            cell[name] = per100(sum(h for _, h in pairs), len(pairs))
-            cell[name + "_n"] = len(pairs)
-        out["full_hands_by_distance"].append(cell)
-    # what the low-rated discards at the two ends were
-    group = lambda k: ("value honor" if k == "value honor" else "guest wind" if k == "guest wind" else
-                       "lone terminal" if k == "lone terminal" else "terminal in a shape" if k.endswith("terminal") else "other")
-    clean = {w: [r for r in early[w] if r["outside"] <= 2] for w in WHO}
-    out["ends"] = {
-        "full": {"min_outside": 6, "decisions": {w: len(full[w]) for w in WHO},
-                 "threw_outside_low": {w: per100(sum(r["low"] and direction(r) == "threw_outside" for r in full[w]), len(full[w])) for w in WHO},
-                 "your_tile": {g: {w: per100(sum(r["low"] and direction(r) == "threw_outside" and group(r["x"]["kind"]) == g for r in full[w]), len(full[w]))
-                                   for w in WHO} for g in ("value honor", "guest wind", "lone terminal", "terminal in a shape")},
-                 "wider_or_level_share": {w: per100(sum(efficiency(r) in ("wider", "level") for r in full[w] if r["low"] and direction(r) == "threw_outside"),
-                                                    sum(1 for r in full[w] if r["low"] and direction(r) == "threw_outside")) for w in WHO}},
-        "clean": {"max_outside": 2, "decisions": {w: len(clean[w]) for w in WHO},
-                  "kept_outside_low": {w: per100(sum(r["low"] and direction(r) == "kept_outside" for r in clean[w]), len(clean[w])) for w in WHO},
-                  "mikiri_tile": {g: {w: per100(sum(r["low"] and direction(r) == "kept_outside" and group(r["y"]["kind"]) == g for r in clean[w]), len(clean[w]))
-                                      for w in WHO} for g in ("value honor", "guest wind", "lone terminal", "terminal in a shape")}},
-    }
+    # one point per count of outside tiles at the first discard, turns 1 to 6 together
+    out["by_dealt"] = count_curves({name: [(r["dealt"], h) for r, h in head_to_head(rows[w], key)] for name, w, key in SERIES}, "you")
+    # how the count falls: the mean left at each turn, and the share of hands that still have the number they need
+    out["left"] = {w: {str(d): {str(t): round(sum(c) / len(c), 2) for t in range(1, 7)
+                                if (c := [r["outside"] for r in rows[w] if r["dealt"] == d and r["turn"] == t and r["quiet"]])}
+                       for d in range(4, 9)} for w in WHO}
+    out["dealt_hands"] = {w: {k: sum(1 for ts in hands[w].values() if 1 in ts and test(ts[1])) for k, test in DEALT.items()} for w in WHO}
+    out["by_left"] = {name: {str(t): inside_first(rows, keep=lambda r: r["turn"] == t and test(r["outside"])) for t in (2, 3, 4)}
+                      for name, test in (("four", lambda n: n <= 4), ("five", lambda n: n == 5), ("six", lambda n: n >= 6))}
+    out["left_or_dealt"] = {name: left_or_dealt(rows[w], key) for name, w, key in SERIES}
+    # the order, in ordinary hands: what goes first, and the inside tile against each kind by turn
+    out["first_discard"] = {}
+    for deal, test in DEALT.items():
+        out["first_discard"][deal] = {}
+        for name, w, key in SERIES:
+            gone = Counter(group(r[key]["kind"]) for r in rows[w] if r["turn"] == 1 and r["quiet"] and test(r) and not r["flush"]
+                           and r["held"]["guest"] and r["held"]["inside"])
+            n = sum(gone.values())
+            out["first_discard"][deal][name] = {g: per100(gone[g], n) for g in ("guest", "terminal", "value", "inside", "other")} | {"n": n}
+    out["by_turn"] = {deal: {kind: {str(t): inside_first(rows, (kind,), lambda r: test(r) and not r["flush"] and r["turn"] == t)
+                                    for t in range(1, 7)} for kind in OUTSIDE_KINDS} for deal, test in DEALT.items()}
+    out["wind_curve"] = turn_curve(out["by_turn"]["six"]["guest"])
+    out["wind_by_left"] = {name: {str(t): inside_first(rows, ("guest",), lambda r: r["dealt"] >= 6 and not r["flush"] and r["turn"] == t and test(r["outside"]))
+                                  for t in (3, 4)} for name, test in (("five", lambda n: n == 5), ("six", lambda n: n >= 6))}
+    one = lambda r, t: r["dealt"] >= 6 and not r["flush"] and len(r["guests"]) == 1 and r["turn"] == t and r["drawn"] is not None
+    out["wind_drawn_or_held"] = {str(t): {"drawn": inside_first(rows, ("guest",), lambda r: one(r, t) and r["drawn"] in r["guests"]),
+                                          "held": inside_first(rows, ("guest",), lambda r: one(r, t) and r["drawn"] not in r["guests"])} for t in (2, 3)}
+    # with no loose guest wind left: the inside tile against the lone value honors, by how many and whether one is paired
+    lone = lambda pair, n, test: inside_first(rows, ("value",), lambda r: test(r) and not r["flush"] and not r["guests"]
+                                              and r["pair"] == pair and r["held"]["value"] == n)
+    out["value_no_wind"] = {"no_pair": {str(n): lone(False, n, DEALT["six"]) for n in (1, 2, 3)},
+                            "pair_six": {str(n): lone(True, n, DEALT["six"]) for n in (1, 2)},
+                            "pair_five": {str(n): lone(True, n, DEALT["five"]) for n in (1, 2)}}
+    first = lambda keep: inside_first(rows, ("guest",), lambda r: r["turn"] == 1 and keep(r))
+    out["wind_on_turn_1"] = {"no_pair": first(lambda r: not r["flush"] and not r["pair"]), "pair": first(lambda r: not r["flush"] and r["pair"]),
+                             "flush": first(lambda r: r["flush"])}
+    # hands dealt six or more, by how far they are from tenpai at the discard
+    out["by_distance"] = [{"away": a} | inside_first(rows, keep=lambda r: r["dealt"] >= 6 and r["best"][0] == a) for a in range(1, 6)]
+    # the low-rated discards of a hand with at most two outside tiles left
+    clean = {w: [r for r in rows[w] if r["band"] == "1-6" and r["quiet"] and r["outside"] <= 2] for w in WHO}
+    tile = lambda k: ("value honor" if k == "value honor" else "guest wind" if k == "guest wind" else
+                      "lone terminal" if k == "lone terminal" else "terminal in a shape" if k.endswith("terminal") else "other")
+    out["clean"] = {"max_left": 2, "decisions": {w: len(clean[w]) for w in WHO},
+                    "kept_outside_low": {w: per100(sum(r["low"] and direction(r) == "kept_outside" for r in clean[w]), len(clean[w])) for w in WHO},
+                    "mikiri_tile": {g: {w: per100(sum(r["low"] and direction(r) == "kept_outside" and tile(r["y"]["kind"]) == g for r in clean[w]), len(clean[w]))
+                                        for w in WHO} for g in ("value honor", "guest wind", "lone terminal", "terminal in a shape")}}
     # a loose dora: how often it is the tile thrown when the hand holds one (quiet decisions; red fives left out)
     loose = set(LOOSE_OUTSIDE + LOOSE_INSIDE)
 
@@ -539,13 +632,18 @@ def summary(you_path: str, lj_path: str) -> dict:
     out["loose_dora"] = {}
     for band in BANDS:
         cell = {}
-        for name, w, key in (("you", "you", "x"), ("luckyj", "luckyj", "x"), ("mikiri", "you", "y")):
+        for name, w, key in SERIES:
             held = [(r, loose_doras(r)) for r in rows[w] if r["band"] == band and r["quiet"]]
             held = [(r, d) for r, d in held if d]
             cell[name] = per100(sum(1 for r, d in held if r[key]["t"] in d), len(held))
             cell[name + "_n"] = len(held)
         out["loose_dora"][band] = cell
-    out["examples"] = {name: [example(rows["you"], *spot) for spot in spots] for name, spots in EXAMPLES.items()}
+    out["examples"] = {}
+    for name, (game, rnd, turns) in EXAMPLES.items():
+        spots = [r for r in rows["you"] if r["g"].startswith(game) and r["round"] == rnd]
+        by_turn = {r["turn"]: r for r in spots}
+        out["examples"][name] = [example(rows["you"], game, rnd, t) | {"dealt": by_turn[t]["dealt"], "drawn": by_turn[t]["drawn"],
+                                 "same": by_turn[t]["x"]["t"] == by_turn[t]["y"]["t"]} for t in turns]
     return out
 
 

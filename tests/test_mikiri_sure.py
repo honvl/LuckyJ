@@ -203,9 +203,9 @@ class MikiriSureTests(unittest.TestCase):
             self.assertNotIn(f'aria-label="{after}"', before)
             self.assertIn(f'aria-label="{after}"', html[html.index('<section class="point" id="sure-spots">'):html.index('id="method"')])
             self.assertIn("mine_mikiri_sure.py", html[html.index('id="method"'):])
-            self.assertIn("honver.css?v=20261222-order", html)
-        self.assertIn("Sixty chapters", page("en"))
-        self.assertIn("60の章", page("ja"))
+            self.assertIn("honver.css?v=20261222-dealt", html)
+        self.assertIn("Fifty-nine chapters", page("en"))
+        self.assertIn("59の章", page("ja"))
 
 
 if __name__ == "__main__":

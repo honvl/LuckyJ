@@ -148,8 +148,8 @@ class ThroneStrategyTests(unittest.TestCase):
             self.assertIn('href="#throne-strategy"><span class="chapter-next-label">', page)
             self.assertIn("mine_throne_strategy.py", page)
             self.assertEqual(page.count('aria-label="After the chapters"') + page.count('aria-label="本編の後"'), 1)
-        self.assertIn("Sixty chapters", PAGES["en"].read_text(encoding="utf-8"))
-        self.assertIn("60の章", PAGES["ja"].read_text(encoding="utf-8"))
+        self.assertIn("Fifty-nine chapters", PAGES["en"].read_text(encoding="utf-8"))
+        self.assertIn("59の章", PAGES["ja"].read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
